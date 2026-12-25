@@ -45,6 +45,15 @@ interface RooftopNodeRef {
   readonly isTrim: boolean;
 }
 
+export interface CityPartSnapshot {
+  readonly node: SceneNode;
+  readonly mesh: MeshKind;
+  readonly handle: InstanceId;
+  pickId: number;
+  tint: [number, number, number];
+  style: [number, number, number, number];
+}
+
 export interface CampusCity {
   readonly root: SceneNode;
   readonly collections: Readonly<Record<MeshKind, CityInstances>>;
@@ -60,6 +69,7 @@ export interface CampusCity {
   activeCategoryMask: number;
   updateHeightScale(multiplier: number): void;
   updateBuildingCategory(pickId: number, category: CategoryId): void;
+  getPartsSnapshot(): readonly CityPartSnapshot[];
   sync(): number;
 }
 
@@ -136,6 +146,8 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
   };
 
   const rooftopRefs: RooftopNodeRef[] = [];
+  const allParts: CityPartSnapshot[] = [];
+  const partByHandle = new Map<string, CityPartSnapshot>();
   let roofPartCount = 0;
 
   function addInstancedPart(
@@ -156,6 +168,16 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
     parent.add(node);
     const handle = collections[mesh].add({ pickId, tint, style });
     collections[mesh].bindWorld(handle, () => node.worldMatrix);
+    const snap: CityPartSnapshot = {
+      node,
+      mesh,
+      handle,
+      pickId,
+      tint: [tint[0] ?? 0, tint[1] ?? 0, tint[2] ?? 0],
+      style: [style[0], style[1], style[2], style[3]],
+    };
+    allParts.push(snap);
+    partByHandle.set(`${mesh}:${handle}`, snap);
     return { node, handle };
   }
 
@@ -696,12 +718,27 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
       const wallCol = srgb(pal.wallHex);
       for (const ref of rooftopRefs) {
         if (ref.pickId !== pickId) continue;
+        const nextStyle: [number, number, number, number] = [
+          ref.mesh === "roof" ? MATERIAL.roof : MATERIAL.plain,
+          99,
+          catIdx,
+          pickId,
+        ];
+        const nextTint = ref.isTrim ? trimCol : ref.isCrown ? wallCol : undefined;
         collections[ref.mesh].set(ref.handle, {
-          style: [ref.mesh === "roof" ? MATERIAL.roof : MATERIAL.plain, 99, catIdx, pickId],
-          ...(ref.isTrim ? { tint: trimCol } : ref.isCrown ? { tint: wallCol } : {}),
+          style: nextStyle,
+          ...(nextTint ? { tint: nextTint } : {}),
         });
+        const snap = partByHandle.get(`${ref.mesh}:${ref.handle}`);
+        if (snap) {
+          snap.style = nextStyle;
+          if (nextTint) snap.tint = [nextTint[0] ?? 0, nextTint[1] ?? 0, nextTint[2] ?? 0];
+        }
       }
       dirty = true;
+    },
+    getPartsSnapshot() {
+      return allParts;
     },
     sync() {
       if (!dirty) return 0;
