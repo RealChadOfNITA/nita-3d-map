@@ -975,7 +975,7 @@ export default function App() {
               </span>
               Get Android App
               <span className={`font-mono text-[10px] font-medium ${isNight ? "text-[#94a3b8]" : "text-stone-500"}`}>
-                18.7 MB
+                18.2 MB
               </span>
             </button>
           )}
@@ -1013,7 +1013,7 @@ export default function App() {
         <AndroidDownloadModal
           isNight={isNight}
           glassClass={glassClass}
-          apkSizeLabel="18.7 MB"
+          apkSizeLabel="18.2 MB"
           onClose={() => setShowDownloadModal(false)}
         />
       )}
