@@ -1,6 +1,7 @@
 import { App as CapApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { Geolocation } from "@capacitor/geolocation";
+import { Download } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -27,6 +28,7 @@ import {
   type SearchItem,
   type SelectedEntity,
 } from "./campus/types";
+import { AndroidDownloadModal } from "./components/AndroidDownloadModal";
 import { ControlsBar } from "./components/ControlsBar";
 import { DevDrawer } from "./components/DevDrawer";
 import { FilterPills } from "./components/FilterPills";
@@ -105,6 +107,8 @@ export default function App() {
   const [isSharingLive, setIsSharingLive] = useState(false);
   const [showLiveModal, setShowLiveModal] = useState(false);
   const [showSosModal, setShowSosModal] = useState(false);
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
+  const isNativeApp = Capacitor.isNativePlatform();
   const [myDisplayName, setMyDisplayName] = useState("NITA Student");
   const [toast, setToast] = useState<string | null>(null);
 
@@ -949,39 +953,69 @@ export default function App() {
         onCancelSelfSos={() => handleCancelSos(selfActiveSos?.id)}
       />
 
-      {/* Frosted-glass connectivity / mesh mode status pill */}
+      {/* Frosted-glass bottom-left stack: Website-only Android APK download + connectivity pill */}
       {!selected && (
         <div
           style={{
             bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
             left: "calc(env(safe-area-inset-left, 0px) + 12px)",
           }}
-          className={`pointer-events-none fixed z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium shadow-md md:bottom-5 md:left-5 ${glassClass} ${
-            isNight ? "text-[#f8fafc]" : "text-stone-800"
-          }`}
+          className="pointer-events-none fixed z-20 flex flex-col items-start gap-2 md:bottom-5 md:left-5"
         >
-          <span
-            className={`h-2 w-2 rounded-full ${
-              isSharingLive
-                ? "animate-pulse bg-emerald-500"
-                : meshStatus === "online"
-                ? "bg-emerald-500"
-                : meshStatus === "p2p_mesh"
-                ? "bg-sky-500"
-                : meshStatus === "local_demo"
-                ? "bg-amber-500"
-                : "bg-stone-400"
+          {!isNativeApp && (
+            <button
+              type="button"
+              onClick={() => setShowDownloadModal(true)}
+              className={`pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold shadow-lg transition hover:scale-[1.02] active:scale-95 md:min-h-[38px] ${glassClass} ${
+                isNight ? "text-[#f8fafc] hover:bg-white/14" : "text-stone-900 hover:bg-white/95"
+              }`}
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-white">
+                <Download className="h-3.5 w-3.5" />
+              </span>
+              Get Android App
+              <span className={`font-mono text-[10px] font-medium ${isNight ? "text-[#94a3b8]" : "text-stone-500"}`}>
+                18.7 MB
+              </span>
+            </button>
+          )}
+          <div
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium shadow-md ${glassClass} ${
+              isNight ? "text-[#f8fafc]" : "text-stone-800"
             }`}
-          />
-          {meshStatus === "online"
-            ? "Online"
-            : meshStatus === "p2p_mesh"
-            ? `Offline P2P Mesh${peerCount > 0 ? ` · ${peerCount}` : ""}`
-            : meshStatus === "local_demo"
-            ? "Local Demo"
-            : "Offline"}
-          {isSharingLive ? ` · LIVE (${liveUsers.length})` : ""}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                isSharingLive
+                  ? "animate-pulse bg-emerald-500"
+                  : meshStatus === "online"
+                  ? "bg-emerald-500"
+                  : meshStatus === "p2p_mesh"
+                  ? "bg-sky-500"
+                  : meshStatus === "local_demo"
+                  ? "bg-amber-500"
+                  : "bg-stone-400"
+              }`}
+            />
+            {meshStatus === "online"
+              ? "Online"
+              : meshStatus === "p2p_mesh"
+              ? `Offline P2P Mesh${peerCount > 0 ? ` · ${peerCount}` : ""}`
+              : meshStatus === "local_demo"
+              ? "Local Demo"
+              : "Offline"}
+            {isSharingLive ? ` · LIVE (${liveUsers.length})` : ""}
+          </div>
         </div>
+      )}
+
+      {!isNativeApp && showDownloadModal && (
+        <AndroidDownloadModal
+          isNight={isNight}
+          glassClass={glassClass}
+          apkSizeLabel="18.7 MB"
+          onClose={() => setShowDownloadModal(false)}
+        />
       )}
 
       {showLiveModal && (

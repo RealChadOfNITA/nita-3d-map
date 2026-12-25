@@ -58,7 +58,11 @@ jobs:
 
       - name: Build web assets and sync Capacitor Android
         working-directory: nita-map-vgpu
-        run: npm run build && npx cap sync android
+        run: |
+          npm run build
+          # Prevent the Android APK from bundling a copy of the website-hosted APK inside itself
+          rm -rf dist/downloads
+          npx cap sync android
 
       - name: Build debug APK with Gradle
         working-directory: nita-map-vgpu/android
