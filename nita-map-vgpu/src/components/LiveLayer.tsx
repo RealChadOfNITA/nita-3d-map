@@ -67,7 +67,7 @@ export const LiveLayer = forwardRef<LiveLayerHandle, LiveLayerProps>(function Li
             style={{ opacity: 0, willChange: "transform, opacity" }}
             className="absolute left-0 top-0 flex flex-col items-center gap-0.5"
           >
-            <span className="flex items-center gap-1 whitespace-nowrap rounded-full border border-white/85 bg-slate-900/88 px-2 py-0.5 text-[10px] font-bold text-white shadow-lg backdrop-blur-md">
+            <span className="flex items-center gap-1 whitespace-nowrap rounded-full border border-white/85 bg-slate-950/92 px-2 py-0.5 text-[10px] font-bold text-white shadow-lg">
               <Radio className="h-2.5 w-2.5 text-emerald-400" />
               {u.name}
               {isSelf ? " (You)" : ""}

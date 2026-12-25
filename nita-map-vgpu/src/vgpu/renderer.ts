@@ -109,9 +109,14 @@ const HERO_CAMERA_PRESETS: Record<string, CameraPreset> = {
 };
 
 const IDLE_ORBIT_SPEED = 0.032;
-const CAMERA_TIME_CONSTANT = 0.14;
+const CAMERA_TIME_CONSTANT = 0.18;
 const FIT_ASPECT = 1.25;
 const MAX_FIT = 2.25;
+
+const isTouchOnlyDevice = (): boolean =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(hover: none)").matches;
 
 export function createCampusRenderer(
   canvas: HTMLCanvasElement,
@@ -135,6 +140,7 @@ export function createCampusRenderer(
 
   let idleOrbit = false;
   let userHasInteracted = false;
+  let flyActive = false;
   let gpsWorldXZ: [number, number] | null = null;
   let liveMarkers: { id: string; wx: number; wz: number; isSos: boolean }[] = [];
   let lastHoverCss: { x: number; y: number } | null = null;
@@ -192,6 +198,14 @@ export function createCampusRenderer(
   }
 
   function handleHover(event: HoverEvent | null): void {
+    if (isTouchOnlyDevice() || (event && event.pointerType !== "mouse")) {
+      lastHoverCss = null;
+      if (city && city.hoveredBuilding !== 0) {
+        city.hoveredBuilding = 0;
+        callbacks.onHoverBuilding(null);
+      }
+      return;
+    }
     if (!event) {
       lastHoverCss = null;
       if (city) city.hoveredBuilding = 0;
@@ -263,6 +277,7 @@ export function createCampusRenderer(
     goal.distance = Math.max(12, Math.min(180, distance));
     goal.pitch = pitch;
     if (yaw !== undefined) goal.yaw = yaw;
+    flyActive = true;
   }
 
   function flyToLandmark(key: string, wx: number, wz: number, fallbackDistance = 26): void {
@@ -354,6 +369,14 @@ export function createCampusRenderer(
       onHover: handleHover,
       onUserInteract: () => {
         userHasInteracted = true;
+        if (flyActive) {
+          flyActive = false;
+          goal.target.set(current.target);
+          goal.pan.set(current.pan);
+          goal.yaw = current.yaw;
+          goal.pitch = current.pitch;
+          goal.distance = current.distance;
+        }
       },
     });
     motion?.addEventListener("change", onMotionChange);
@@ -379,6 +402,14 @@ export function createCampusRenderer(
       }
       pipeline.stepMood(dt, firstFrame || reducedMotion);
       smoothRig(current, goal, dt, { timeConstant: firstFrame || reducedMotion ? 0 : CAMERA_TIME_CONSTANT });
+      if (flyActive) {
+        const rem =
+          Math.abs(goal.target[0]! - current.target[0]!) +
+          Math.abs(goal.target[2]! - current.target[2]!) +
+          Math.abs(goal.distance - current.distance) +
+          Math.abs(goal.yaw - current.yaw) * 4;
+        if (rem < 0.08) flyActive = false;
+      }
 
       const w = Math.max(1, canvas.clientWidth);
       const h = Math.max(1, canvas.clientHeight);
@@ -455,6 +486,7 @@ export function createCampusRenderer(
       goal.yaw = HOME_VIEW.yaw;
       goal.pitch = HOME_VIEW.pitch;
       goal.distance = HOME_VIEW.distance;
+      flyActive = true;
     },
     setMood(mood) {
       pipeline?.setMood(mood);

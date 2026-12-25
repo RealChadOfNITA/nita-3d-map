@@ -79,32 +79,42 @@ interface MoodPreset {
 }
 
 const MOOD_PRESETS: Record<MoodId, MoodPreset> = {
+  morning: {
+    sunDirection: normalize([0.78, 0.34, 0.50]), // Low eastern sunrise casting long crisp morning shadows
+    sunColor: [2.75, 2.15, 1.72],
+    skyColor: [0.58, 0.72, 0.92],
+    fogColor: [0.87, 0.86, 0.90], // Soft peach-blue airy morning mist
+    highlightColor: srgb("#ff4d2e") as [number, number, number],
+    exposure: 0.96,
+    nightBlend: 0,
+    goldenBlend: 0.22,
+  },
   day: {
-    sunDirection: normalize([-0.34, 0.78, 0.52]),
-    sunColor: [2.7, 2.38, 2.0],
-    skyColor: [0.5, 0.58, 0.7],
-    fogColor: [0.86, 0.83, 0.78],
-    highlightColor: srgb("#ff4d2e") as [number, number, number], // Vivid signal vermilion for sunlit contrast!
-    exposure: 0.95,
+    sunDirection: normalize([-0.22, 0.88, 0.42]), // High overhead midday sun
+    sunColor: [2.85, 2.66, 2.38],
+    skyColor: [0.50, 0.68, 0.92],
+    fogColor: [0.83, 0.89, 0.95], // Clear crisp sky-tinted daylight horizon
+    highlightColor: srgb("#ff4d2e") as [number, number, number],
+    exposure: 0.94,
     nightBlend: 0,
     goldenBlend: 0,
   },
   golden: {
-    sunDirection: normalize([-0.78, 0.30, 0.54]),
-    sunColor: [3.2, 1.85, 1.05],
-    skyColor: [0.46, 0.42, 0.58],
-    fogColor: [0.88, 0.73, 0.58],
-    highlightColor: srgb("#22f3ff") as [number, number, number], // Vibrant neon cyan against warm dusk!
+    sunDirection: normalize([-0.82, 0.25, 0.48]), // Low western sunset golden hour
+    sunColor: [3.25, 1.68, 0.96],
+    skyColor: [0.46, 0.34, 0.54], // Amber-coral-violet dusk sky
+    fogColor: [0.86, 0.63, 0.52],
+    highlightColor: srgb("#22f3ff") as [number, number, number],
     exposure: 0.98,
-    nightBlend: 0.14,
+    nightBlend: 0.20,
     goldenBlend: 1,
   },
   night: {
-    sunDirection: normalize([0.36, 0.72, -0.58]),
-    sunColor: [0.42, 0.58, 1.05],
-    skyColor: [0.12, 0.17, 0.30],
-    fogColor: [0.06, 0.08, 0.14],
-    highlightColor: srgb("#22f3ff") as [number, number, number], // Electric cyan neon at night!
+    sunDirection: normalize([0.38, 0.72, -0.58]), // Cool pale-blue moonlight
+    sunColor: [0.56, 0.71, 1.0],
+    skyColor: [0.14, 0.21, 0.38],
+    fogColor: [0.03, 0.05, 0.10], // Deep midnight-navy
+    highlightColor: srgb("#22f3ff") as [number, number, number],
     exposure: 1.08,
     nightBlend: 1,
     goldenBlend: 0,

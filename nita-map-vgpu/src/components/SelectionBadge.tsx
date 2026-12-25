@@ -26,8 +26,8 @@ export const SelectionBadge = forwardRef<SelectionBadgeHandle, SelectionBadgePro
           return;
         }
         el.style.opacity = "1";
-        el.style.left = `${p.x.toFixed(1)}px`;
-        el.style.top = `${p.y.toFixed(1)}px`;
+        // Pure GPU-composited transform (never mutates left/top layout properties!)
+        el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
       },
     }));
 
@@ -37,30 +37,32 @@ export const SelectionBadge = forwardRef<SelectionBadgeHandle, SelectionBadgePro
     return (
       <div
         ref={elRef}
-        style={{ opacity: 0, willChange: "left, top, opacity" }}
-        className="selection-pin-pulse pointer-events-none fixed z-15 flex flex-col items-center"
+        style={{ opacity: 0, willChange: "transform, opacity" }}
+        className="pointer-events-none fixed left-0 top-0 z-15"
       >
-        <div
-          className={`font-display flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-tight backdrop-blur-md ${
-            isDark
-              ? "border-2 border-cyan-300 bg-slate-950/92 text-cyan-50 shadow-[0_0_22px_rgba(34,243,255,0.65)]"
-              : "border-2 border-[#ff4d2e] bg-stone-950/95 text-white shadow-[0_10px_28px_rgba(15,23,42,0.42)]"
-          }`}
-        >
+        <div className="selection-pin-float flex flex-col items-center">
+          <div
+            className={`font-display flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-tight ${
+              isDark
+                ? "border-2 border-cyan-300 bg-[#0a0e18]/94 text-[#f8fafc] shadow-[0_0_20px_rgba(34,243,255,0.55)]"
+                : "border-2 border-[#ff4d2e] bg-stone-950/95 text-white shadow-[0_10px_24px_rgba(15,23,42,0.40)]"
+            }`}
+          >
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{ backgroundColor: isDark ? meta.trimHex : "#ff4d2e" }}
+            />
+            <span>{entity.displayName}</span>
+          </div>
+          {/* Crisp downward pointer tail */}
           <span
-            className="h-2 w-2 shrink-0 rounded-full"
-            style={{ backgroundColor: isDark ? meta.trimHex : "#ff4d2e" }}
+            className={`-mt-1 h-2.5 w-2.5 rotate-45 ${
+              isDark
+                ? "border-b-2 border-r-2 border-cyan-300 bg-[#0a0e18]"
+                : "border-b-2 border-r-2 border-[#ff4d2e] bg-stone-950"
+            }`}
           />
-          <span>{entity.displayName}</span>
         </div>
-        {/* Crisp downward pointer tail */}
-        <span
-          className={`-mt-1 h-2.5 w-2.5 rotate-45 ${
-            isDark
-              ? "border-b-2 border-r-2 border-cyan-300 bg-slate-950"
-              : "border-b-2 border-r-2 border-[#ff4d2e] bg-stone-950"
-          }`}
-        />
       </div>
     );
   }

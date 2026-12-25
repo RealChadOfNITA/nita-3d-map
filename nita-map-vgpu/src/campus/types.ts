@@ -12,14 +12,26 @@ export type CategoryId =
   | "other";
 
 export type FilterPillId = "all" | "academics" | "hostels" | "food_shops" | "sports" | "admin" | "medical";
-export type MoodId = "day" | "golden" | "night";
+export type MoodId = "morning" | "day" | "golden" | "night";
 export type MoodMode = "auto" | MoodId;
 
 export function resolveAutoMood(date = new Date()): MoodId {
   const mins = date.getHours() * 60 + date.getMinutes();
-  if (mins >= 6 * 60 && mins < 16 * 60 + 30) return "day";
+  if (mins >= 5 * 60 + 30 && mins < 10 * 60 + 30) return "morning";
+  if (mins >= 10 * 60 + 30 && mins < 16 * 60 + 30) return "day";
   if (mins >= 16 * 60 + 30 && mins < 19 * 60) return "golden";
   return "night";
+}
+
+export const MOOD_LABELS: Record<MoodId, string> = {
+  morning: "Morning",
+  day: "Day",
+  golden: "Evening",
+  night: "Night",
+};
+
+export function isDarkHudMood(mood: MoodId): boolean {
+  return mood === "night" || mood === "golden";
 }
 
 export const CATEGORY_ORDER: readonly CategoryId[] = [

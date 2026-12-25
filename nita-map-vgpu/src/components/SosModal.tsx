@@ -11,6 +11,7 @@ import {
 
 interface SosModalProps {
   readonly isNight: boolean;
+  readonly glassClass: string;
   readonly meshStatus: MeshStatus;
   readonly hasActiveSelfSos: boolean;
   readonly currentCoords: { lat: number; lon: number } | null;
@@ -23,6 +24,7 @@ const SOS_TAGS: readonly SosTag[] = ["Medical", "Safety", "Need Help"];
 
 export function SosModal({
   isNight,
+  glassClass,
   meshStatus,
   hasActiveSelfSos,
   currentCoords,
@@ -38,14 +40,20 @@ export function SosModal({
   const smsHref = buildOfflineSmsUri(tag, smsCoords.lat, smsCoords.lon, note);
   const nearestLabel = nearestBuildingName(smsCoords.lat, smsCoords.lon);
 
-  const glass = isNight ? "glass-dark text-slate-100" : "glass-light text-stone-900";
-  const muted = isNight ? "text-slate-400" : "text-stone-500";
+  const glass = `${glassClass} ${isNight ? "text-[#f8fafc]" : "text-stone-900"}`;
+  const muted = isNight ? "text-[#94a3b8]" : "text-stone-500";
   const inputCls = isNight
-    ? "border-white/15 bg-white/8 text-slate-100 placeholder:text-slate-400"
+    ? "border-white/18 bg-white/10 text-[#f8fafc] placeholder:text-[#94a3b8]"
     : "border-stone-900/15 bg-white/85 text-stone-900 placeholder:text-stone-400";
 
   return (
-    <div className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs">
+    <div
+      style={{
+        paddingTop: "calc(env(safe-area-inset-top, 0px) + 16px)",
+        paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)",
+      }}
+      className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/55 px-4 backdrop-blur-[6px]"
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -58,7 +66,7 @@ export function SosModal({
               <ShieldAlert className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="font-display text-base font-bold text-red-600 dark:text-red-400">
+              <h2 className={`font-display text-base font-bold ${isNight ? "text-red-400" : "text-red-600"}`}>
                 {hasActiveSelfSos ? "SOS Alert Active" : "Send Nearby SOS"}
               </h2>
               <p className={`text-[11px] ${muted}`}>
@@ -76,7 +84,9 @@ export function SosModal({
             type="button"
             onClick={onClose}
             aria-label="Close SOS modal"
-            className={`rounded-full p-1.5 transition ${isNight ? "hover:bg-white/10" : "hover:bg-stone-900/10"}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition ${
+              isNight ? "bg-white/8 text-[#f8fafc] hover:bg-white/16" : "hover:bg-stone-900/10"
+            }`}
           >
             <X className="h-4 w-4" />
           </button>
@@ -84,7 +94,7 @@ export function SosModal({
 
         {hasActiveSelfSos ? (
           <div className="mb-4 rounded-2xl border border-red-500/30 bg-red-500/10 p-3.5 text-center">
-            <p className="text-xs font-semibold text-red-600 dark:text-red-300">
+            <p className={`text-xs font-semibold ${isNight ? "text-red-300" : "text-red-700"}`}>
               Your red pulsing SOS beacon is live on the campus map.
             </p>
             <button
@@ -194,9 +204,11 @@ export function SosModal({
                   href={`tel:${c.phone}`}
                   className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${
                     c.id === "india_112"
-                      ? "bg-red-600/12 text-red-700 hover:bg-red-600/20 dark:text-red-300"
+                      ? isNight
+                        ? "bg-red-500/20 text-red-200 hover:bg-red-500/30"
+                        : "bg-red-600/12 text-red-700 hover:bg-red-600/20"
                       : isNight
-                      ? "bg-white/6 text-slate-100 hover:bg-white/12"
+                      ? "bg-white/10 text-[#f8fafc] hover:bg-white/16"
                       : "bg-stone-900/6 text-stone-900 hover:bg-stone-900/10"
                   }`}
                 >

@@ -10,7 +10,14 @@ export const ORBIT_LIMITS = {
 const PAN_LIMIT = 56;
 // Strict mobile-friendly tap criteria: prevents accidental selection while panning/pinching.
 const TAP_DISTANCE = 8;
-const TAP_DURATION = 250;
+const TAP_DURATION = 220;
+
+const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
+
+const isTouchOnlyDevice = (): boolean =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(hover: none)").matches;
 
 export interface TapEvent {
   readonly clientX: number;
@@ -110,6 +117,9 @@ export function installOrbitInput(
       multiTouch = true;
       ({ distance: pinchDistance, angle: pinchAngle, x: pinchX, y: pinchY } = pinchState());
     }
+    if (value.pointerType === "touch") {
+      options.onHover?.(null);
+    }
     options.onUserInteract?.();
   };
 
@@ -117,39 +127,40 @@ export function installOrbitInput(
     const value = event as PointerEvent;
     const pointer = pointers.get(value.pointerId);
     if (!pointer) {
-      if (value.pointerType === "mouse") {
+      if (value.pointerType === "mouse" && !isTouchOnlyDevice()) {
         options.onHover?.({ clientX: value.clientX, clientY: value.clientY, pointerType: value.pointerType });
       }
       return;
     }
-    const deltaX = value.clientX - pointer.x;
-    const deltaY = value.clientY - pointer.y;
+    const deltaX = clamp(value.clientX - pointer.x, -48, 48);
+    const deltaY = clamp(value.clientY - pointer.y, -48, 48);
     pointer.x = value.clientX;
     pointer.y = value.clientY;
 
     if (pointers.size >= 2) {
       const next = pinchState();
-      // 2-finger pinch zoom centered toward midpoint
+      // 2-finger pinch zoom centered toward midpoint (capped against violent spikes)
       if (pinchDistance > 8 && next.distance > 8) {
-        const zoomFactor = pinchDistance / next.distance;
+        const zoomFactor = clamp(pinchDistance / next.distance, 0.85, 1.18);
         dolly(goal, zoomFactor, ORBIT_LIMITS);
       }
       // 2-finger twist (bearing / yaw) + 2-finger vertical drag (tilt / pitch)
-      const dAngle = wrapAngle(next.angle - pinchAngle);
-      const dMidY = next.y - pinchY;
-      orbit(goal, dAngle * 0.95, dMidY * 0.0045, ORBIT_LIMITS);
+      const dAngle = clamp(wrapAngle(next.angle - pinchAngle), -0.18, 0.18);
+      const dMidY = clamp(next.y - pinchY, -36, 36);
+      orbit(goal, dAngle * 0.78, dMidY * 0.0030, ORBIT_LIMITS);
       // Gentle midpoint pan tracking finger centroid
-      const scale = goal.distance * 0.0014;
-      panGround(goal, -(next.x - pinchX) * scale, 0);
+      const scale = goal.distance * 0.0011;
+      const dMidX = clamp(next.x - pinchX, -36, 36);
+      panGround(goal, -dMidX * scale, 0);
       ({ distance: pinchDistance, angle: pinchAngle, x: pinchX, y: pinchY } = next);
       return;
     }
 
     if (pointer.pan) {
-      const scale = goal.distance * (pointer.type === "touch" ? 0.0018 : 0.0016);
+      const scale = goal.distance * (pointer.type === "touch" ? 0.00135 : 0.00145);
       panGround(goal, -deltaX * scale, deltaY * scale);
     } else {
-      orbit(goal, -deltaX * 0.005, deltaY * 0.004, ORBIT_LIMITS);
+      orbit(goal, -deltaX * 0.0044, deltaY * 0.0034, ORBIT_LIMITS);
     }
   };
 
@@ -178,7 +189,7 @@ export function installOrbitInput(
   const wheel: EventListener = (event) => {
     const value = event as WheelEvent;
     value.preventDefault();
-    dolly(goal, Math.exp(value.deltaY * 0.0012), ORBIT_LIMITS);
+    dolly(goal, Math.exp(value.deltaY * 0.0011), ORBIT_LIMITS);
     options.onUserInteract?.();
   };
   const touchPrevent: EventListener = (event) => {
@@ -186,7 +197,7 @@ export function installOrbitInput(
   };
   const contextMenu: EventListener = (event) => event.preventDefault();
   const pointerEnter: EventListener = (event) => {
-    if ((event as PointerEvent).pointerType === "mouse") hovering = true;
+    if ((event as PointerEvent).pointerType === "mouse" && !isTouchOnlyDevice()) hovering = true;
   };
   const pointerLeave: EventListener = () => {
     hovering = false;

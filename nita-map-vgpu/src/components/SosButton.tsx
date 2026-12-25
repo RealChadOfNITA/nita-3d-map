@@ -62,17 +62,25 @@ export function SosButton({
     }
   };
 
-  const posCls = hasOpenSheet
-    ? "bottom-[258px] right-3 md:bottom-14 md:right-5"
-    : "bottom-12 right-3 md:bottom-14 md:right-5";
+  const posStyle = hasOpenSheet
+    ? {
+        bottom: "calc(env(safe-area-inset-bottom, 0px) + 276px)",
+        right: "calc(env(safe-area-inset-right, 0px) + 12px)",
+      }
+    : {
+        bottom: "calc(env(safe-area-inset-bottom, 0px) + 52px)",
+        right: "calc(env(safe-area-inset-right, 0px) + 12px)",
+      };
+  const posCls = "md:bottom-14 md:right-5";
 
   if (hasActiveSelfSos) {
     return (
       <button
         type="button"
         onClick={onCancelSelfSos}
+        style={posStyle}
         aria-label="I'm safe — cancel SOS"
-        className={`pointer-events-auto fixed z-30 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-xl ring-2 ring-emerald-300/70 transition-all hover:bg-emerald-500 active:scale-95 ${posCls}`}
+        className={`pointer-events-auto fixed z-30 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-xl ring-2 ring-emerald-300/70 transition-all hover:bg-emerald-500 active:scale-95 ${posCls}`}
       >
         <CheckCircle2 className="h-4 w-4" />
         I&apos;m Safe / Cancel SOS
@@ -93,6 +101,7 @@ export function SosButton({
       onPointerLeave={cancelHold}
       aria-label="Emergency SOS — tap or hold 1.5 seconds"
       title="Tap or hold 1.5s to open SOS alert"
+      style={posStyle}
       className={`pointer-events-auto fixed z-30 flex h-14 w-14 touch-none select-none flex-col items-center justify-center rounded-full bg-red-600 text-white shadow-xl ring-4 ring-red-500/25 transition-all hover:bg-red-500 active:scale-95 ${posCls}`}
     >
       {holdProgress > 0 && (

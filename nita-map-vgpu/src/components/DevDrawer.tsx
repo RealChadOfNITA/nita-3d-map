@@ -6,6 +6,7 @@ import { CATEGORY_META, CATEGORY_ORDER, type CategoryId, type MoodId, type Selec
 
 interface DevDrawerProps {
   readonly isNight: boolean;
+  readonly glassClass: string;
   readonly mood: MoodId;
   readonly tiltShift: number;
   readonly idleOrbit: boolean;
@@ -28,6 +29,7 @@ interface DevDrawerProps {
 
 export function DevDrawer({
   isNight,
+  glassClass,
   mood,
   tiltShift,
   idleOrbit,
@@ -57,18 +59,22 @@ export function DevDrawer({
     }
   }, [selected?.id, selected?.rawName, selected?.category, selected?.kind]);
 
-  const glass = isNight ? "glass-dark text-slate-100" : "glass-light text-stone-900";
-  const muted = isNight ? "text-slate-400" : "text-stone-500";
+  const glass = `${glassClass} ${isNight ? "text-[#f8fafc]" : "text-stone-900"}`;
+  const muted = isNight ? "text-[#94a3b8]" : "text-stone-500";
   const inputCls = isNight
-    ? "w-full rounded-xl border border-white/15 bg-slate-900/70 px-2.5 py-1.5 text-xs text-slate-100 outline-none focus:border-amber-400"
-    : "w-full rounded-xl border border-stone-900/15 bg-white/85 px-2.5 py-1.5 text-xs text-stone-900 outline-none focus:border-stone-900";
+    ? "w-full rounded-xl border border-white/18 bg-slate-900/85 px-2.5 py-2 text-xs text-[#f8fafc] outline-none focus:border-cyan-400"
+    : "w-full rounded-xl border border-stone-900/15 bg-white/85 px-2.5 py-2 text-xs text-stone-900 outline-none focus:border-stone-900";
 
   const patchCount = Object.keys(overrides).length;
 
   return (
     <section
       aria-label="Developer Naming and Tuning Panel"
-      className={`pointer-events-auto fixed right-4 bottom-4 z-40 max-h-[82vh] w-[300px] overflow-y-auto rounded-3xl p-4 ${glass}`}
+      style={{
+        bottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)",
+        right: "calc(env(safe-area-inset-right, 0px) + 16px)",
+      }}
+      className={`pointer-events-auto fixed z-40 max-h-[82vh] w-[300px] overflow-y-auto rounded-3xl p-4 ${glass}`}
     >
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -155,22 +161,29 @@ export function DevDrawer({
       <div className="space-y-3 text-xs">
         <div>
           <div className={`mb-1.5 text-[11px] font-semibold uppercase tracking-wider ${muted}`}>Lighting Mood</div>
-          <div className="grid grid-cols-3 gap-1.5">
-            {(["day", "golden", "night"] as MoodId[]).map((m) => (
+          <div className="grid grid-cols-2 gap-1.5">
+            {(
+              [
+                { id: "morning", label: "Morning" },
+                { id: "day", label: "Day" },
+                { id: "golden", label: "Evening" },
+                { id: "night", label: "Night" },
+              ] as const
+            ).map((m) => (
               <button
-                key={m}
+                key={m.id}
                 type="button"
-                onClick={() => onSetMood(m)}
-                className={`flex items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold capitalize transition ${
-                  mood === m
-                    ? "bg-amber-500 text-slate-950"
+                onClick={() => onSetMood(m.id)}
+                className={`flex min-h-[40px] items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold transition ${
+                  mood === m.id
+                    ? "bg-cyan-400 text-slate-950"
                     : isNight
-                    ? "bg-white/8 hover:bg-white/14"
+                    ? "bg-white/10 text-[#f8fafc] hover:bg-white/16"
                     : "bg-stone-900/6 hover:bg-stone-900/12"
                 }`}
               >
-                {m === "golden" && <Sunset className="h-3 w-3" />}
-                {m}
+                {m.id === "golden" && <Sunset className="h-3 w-3" />}
+                {m.label}
               </button>
             ))}
           </div>

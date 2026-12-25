@@ -12,7 +12,9 @@ import {
 import {
   CAMPUS_DATA,
   CATEGORY_META,
+  MOOD_LABELS,
   gpsToWorldXZ,
+  isDarkHudMood,
   isWithinCampusBounds,
   metersToWorldXZ,
   resolveAutoMood,
@@ -250,6 +252,14 @@ export default function App() {
         getHandle()?.selectBuilding(pickId, true);
       },
       onHoverBuilding: (payload: HoverPayload | null) => {
+        if (
+          typeof window !== "undefined" &&
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(hover: none)").matches
+        ) {
+          setHoverInfo(null);
+          return;
+        }
         if (!payload) {
           setHoverInfo(null);
           return;
@@ -646,17 +656,15 @@ export default function App() {
     rendererRef.current?.setMood(nextMood);
   };
 
-  const handleCycleMoodMode = () => {
-    const order: readonly MoodMode[] = ["auto", "day", "golden", "night"];
-    const nextMode = order[(order.indexOf(moodMode) + 1) % order.length]!;
+  const handleSelectMoodMode = (nextMode: MoodMode) => {
     setMoodMode(nextMode);
     const resolved = nextMode === "auto" ? resolveAutoMood() : nextMode;
     setMood(resolved);
     rendererRef.current?.setMood(resolved);
     const label =
       nextMode === "auto"
-        ? `Lighting: Auto (${resolved === "golden" ? "Evening" : resolved === "night" ? "Night" : "Day"})`
-        : `Lighting: ${nextMode === "golden" ? "Evening" : nextMode === "night" ? "Night" : "Day"}`;
+        ? `Lighting: Auto (${MOOD_LABELS[resolved]})`
+        : `Lighting: ${MOOD_LABELS[nextMode]}`;
     showToast(label);
   };
 
@@ -743,7 +751,15 @@ export default function App() {
     showToast("Cleared local naming overrides.");
   };
 
-  const isNight = mood === "night" || mood === "golden";
+  const isNight = isDarkHudMood(mood);
+  const glassClass =
+    mood === "night"
+      ? "glass-dark"
+      : mood === "golden"
+      ? "glass-evening"
+      : mood === "morning"
+      ? "glass-morning"
+      : "glass-light";
 
   if (fatalError) {
     return <WebGpuFallback reason={fatalError} />;
@@ -792,7 +808,7 @@ export default function App() {
         onCancelSelf={(id) => handleCancelSos(id)}
       />
 
-      {/* Compact hover tooltip on named buildings */}
+      {/* Compact hover tooltip on named buildings (desktop mouse only) */}
       {hoverInfo && !devMode && (
         <HoverTooltip
           label={hoverInfo.label}
@@ -800,6 +816,7 @@ export default function App() {
           x={hoverInfo.x}
           y={hoverInfo.y}
           isNight={isNight}
+          glassClass={glassClass}
         />
       )}
 
@@ -810,13 +827,18 @@ export default function App() {
       <header
         onPointerDown={(e) => e.stopPropagation()}
         onTouchStart={(e) => e.stopPropagation()}
-        className="pointer-events-none fixed inset-x-0 top-0 z-20 flex flex-col gap-2.5 p-3 md:flex-row md:items-start md:justify-between md:p-5"
+        style={{
+          paddingTop: "calc(env(safe-area-inset-top, 0px) + 12px)",
+          paddingLeft: "calc(env(safe-area-inset-left, 0px) + 12px)",
+          paddingRight: "calc(env(safe-area-inset-right, 0px) + 12px)",
+        }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-20 flex flex-col gap-2 pb-2 md:flex-row md:items-start md:justify-between md:p-5"
       >
-        <div className="flex w-full flex-col gap-2 pr-13 md:max-w-[calc(100vw-88px)] md:pr-0">
-          <div className="flex items-center gap-2.5">
+        <div className="flex w-full flex-col gap-2 pr-[56px] md:max-w-[calc(100vw-88px)] md:pr-0">
+          <div className="flex items-center gap-2">
             <div
-              className={`pointer-events-auto flex shrink-0 items-center gap-2 rounded-2xl px-3 py-2 ${
-                isNight ? "glass-dark text-slate-100" : "glass-light text-stone-900"
+              className={`pointer-events-auto flex min-h-[44px] shrink-0 items-center gap-2 rounded-2xl px-3 py-2 ${glassClass} ${
+                isNight ? "text-[#f8fafc]" : "text-stone-900"
               }`}
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#c96a42] text-[11px] font-bold text-white">
@@ -826,21 +848,28 @@ export default function App() {
                 NIT Agartala
               </span>
             </div>
-            <SearchBar items={searchItems} isNight={isNight} onSelect={handleSelectSearch} />
+            <SearchBar items={searchItems} isNight={isNight} glassClass={glassClass} onSelect={handleSelectSearch} />
           </div>
-          <FilterPills active={activeFilter} isNight={isNight} onChange={handleCategoryChange} />
+          <FilterPills active={activeFilter} isNight={isNight} glassClass={glassClass} onChange={handleCategoryChange} />
         </div>
       </header>
 
       {/* Right-hand floating controls bar */}
-      <div className="pointer-events-none fixed right-3 top-3 z-20 md:right-5 md:top-5">
+      <div
+        style={{
+          top: "calc(env(safe-area-inset-top, 0px) + 12px)",
+          right: "calc(env(safe-area-inset-right, 0px) + 12px)",
+        }}
+        className="pointer-events-none fixed z-20 md:right-5 md:top-5"
+      >
         <ControlsBar
           moodMode={moodMode}
           resolvedMood={mood}
+          glassClass={glassClass}
           locating={locating}
           isSharingLive={isSharingLive}
           devMode={devMode}
-          onCycleMoodMode={handleCycleMoodMode}
+          onSelectMoodMode={handleSelectMoodMode}
           onResetView={() => {
             setSelected(null);
             rendererRef.current?.selectBuilding(0, false);
@@ -855,7 +884,7 @@ export default function App() {
         />
       </div>
 
-      {/* Responsive Info Panel (bottom sheet on mobile / side card on desktop) */}
+      {/* Responsive Info Panel (draggable bottom sheet on mobile / side card on desktop) */}
       {selected && (
         <div
           onPointerDown={(e) => e.stopPropagation()}
@@ -864,6 +893,7 @@ export default function App() {
           <InfoPanel
             entity={selected}
             isNight={isNight}
+            glassClass={glassClass}
             devMode={devMode}
             onClose={() => {
               setSelected(null);
@@ -877,6 +907,7 @@ export default function App() {
       {devMode && (
         <DevDrawer
           isNight={isNight}
+          glassClass={glassClass}
           mood={mood}
           tiltShift={tiltShift}
           idleOrbit={idleOrbit}
@@ -921,8 +952,12 @@ export default function App() {
       {/* Frosted-glass connectivity / mesh mode status pill */}
       {!selected && (
         <div
-          className={`pointer-events-none fixed bottom-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium shadow-md md:bottom-5 md:left-5 ${
-            isNight ? "glass-dark text-slate-200" : "glass-light text-stone-700"
+          style={{
+            bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
+            left: "calc(env(safe-area-inset-left, 0px) + 12px)",
+          }}
+          className={`pointer-events-none fixed z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium shadow-md md:bottom-5 md:left-5 ${glassClass} ${
+            isNight ? "text-[#f8fafc]" : "text-stone-800"
           }`}
         >
           <span
@@ -952,6 +987,7 @@ export default function App() {
       {showLiveModal && (
         <LiveShareModal
           isNight={isNight}
+          glassClass={glassClass}
           meshStatus={meshStatus}
           defaultName={myDisplayName}
           onConfirm={(n, d) => {
@@ -964,6 +1000,7 @@ export default function App() {
       {showSosModal && (
         <SosModal
           isNight={isNight}
+          glassClass={glassClass}
           meshStatus={meshStatus}
           hasActiveSelfSos={Boolean(selfActiveSos)}
           currentCoords={localGps}
@@ -979,8 +1016,12 @@ export default function App() {
       {renderMode === "webgl2" && ready && (
         <div
           title={fallbackReason || "Running on Three.js WebGL2 fallback"}
-          className={`pointer-events-auto fixed bottom-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide opacity-85 transition hover:opacity-100 md:bottom-5 md:right-5 ${
-            isNight ? "glass-dark text-sky-200" : "glass-light text-stone-700"
+          style={{
+            bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
+            right: "calc(env(safe-area-inset-right, 0px) + 12px)",
+          }}
+          className={`pointer-events-auto fixed z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide opacity-90 transition hover:opacity-100 md:bottom-5 md:right-5 ${glassClass} ${
+            isNight ? "text-sky-200" : "text-stone-800"
           }`}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
@@ -991,8 +1032,8 @@ export default function App() {
       {/* Minimal loading pill before first frame */}
       {!ready && (
         <div
-          className={`pointer-events-none fixed left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 rounded-full px-4 py-2 text-xs font-semibold ${
-            isNight ? "glass-dark text-slate-100" : "glass-light text-stone-800"
+          className={`pointer-events-none fixed left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 rounded-full px-4 py-2 text-xs font-semibold ${glassClass} ${
+            isNight ? "text-[#f8fafc]" : "text-stone-900"
           }`}
         >
           {renderMode === "webgl2"
@@ -1004,8 +1045,9 @@ export default function App() {
       {/* Toast notifications */}
       {toast && (
         <div
-          className={`pointer-events-none fixed left-1/2 top-28 z-40 -translate-x-1/2 rounded-full px-4 py-1.5 text-xs font-semibold shadow-lg md:top-20 ${
-            isNight ? "glass-dark text-amber-200" : "glass-light text-stone-900"
+          style={{ top: "calc(env(safe-area-inset-top, 0px) + 124px)" }}
+          className={`pointer-events-none fixed left-1/2 z-40 -translate-x-1/2 rounded-full px-4 py-1.5 text-xs font-semibold shadow-lg md:top-20 ${glassClass} ${
+            isNight ? "text-cyan-200" : "text-stone-900"
           }`}
         >
           {toast}

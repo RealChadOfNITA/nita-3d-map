@@ -5,6 +5,7 @@ import type { MeshStatus } from "../services/realtimeMesh";
 
 interface LiveShareModalProps {
   readonly isNight: boolean;
+  readonly glassClass: string;
   readonly meshStatus: MeshStatus;
   readonly defaultName: string;
   readonly onConfirm: (name: string, useDemoLocation: boolean) => void;
@@ -13,6 +14,7 @@ interface LiveShareModalProps {
 
 export function LiveShareModal({
   isNight,
+  glassClass,
   meshStatus,
   defaultName,
   onConfirm,
@@ -21,14 +23,20 @@ export function LiveShareModal({
   const [name, setName] = useState(defaultName);
   const [useDemo, setUseDemo] = useState(false);
 
-  const glass = isNight ? "glass-dark text-slate-100" : "glass-light text-stone-900";
-  const muted = isNight ? "text-slate-400" : "text-stone-500";
+  const glass = `${glassClass} ${isNight ? "text-[#f8fafc]" : "text-stone-900"}`;
+  const muted = isNight ? "text-[#94a3b8]" : "text-stone-500";
   const inputCls = isNight
-    ? "border-white/15 bg-white/8 text-slate-100 placeholder:text-slate-400"
-    : "border-stone-900/15 bg-white/80 text-stone-900 placeholder:text-stone-400";
+    ? "border-white/18 bg-white/10 text-[#f8fafc] placeholder:text-[#94a3b8]"
+    : "border-stone-900/15 bg-white/85 text-stone-900 placeholder:text-stone-400";
 
   return (
-    <div className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-xs">
+    <div
+      style={{
+        paddingTop: "calc(env(safe-area-inset-top, 0px) + 16px)",
+        paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)",
+      }}
+      className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-black/55 px-4 backdrop-blur-[6px]"
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -57,7 +65,9 @@ export function LiveShareModal({
             type="button"
             onClick={onClose}
             aria-label="Cancel live sharing"
-            className={`rounded-full p-1.5 transition ${isNight ? "hover:bg-white/10" : "hover:bg-stone-900/10"}`}
+            className={`flex h-11 w-11 items-center justify-center rounded-full transition ${
+              isNight ? "bg-white/8 text-[#f8fafc] hover:bg-white/16" : "hover:bg-stone-900/10"
+            }`}
           >
             <X className="h-4 w-4" />
           </button>
@@ -103,8 +113,10 @@ export function LiveShareModal({
           <button
             type="button"
             onClick={onClose}
-            className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-              isNight ? "border-white/15 hover:bg-white/10" : "border-stone-900/15 hover:bg-stone-900/6"
+            className={`min-h-[44px] flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+              isNight
+                ? "border-white/18 text-[#f8fafc] hover:bg-white/12"
+                : "border-stone-900/15 hover:bg-stone-900/6"
             }`}
           >
             Cancel
@@ -112,7 +124,7 @@ export function LiveShareModal({
           <button
             type="button"
             onClick={() => onConfirm(name.trim() || "NITA Student", useDemo)}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow transition hover:bg-emerald-500"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow transition hover:bg-emerald-500"
           >
             <Radio className="h-3.5 w-3.5" />
             Go Live

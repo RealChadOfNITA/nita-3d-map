@@ -25,7 +25,8 @@ export function SosAlertBanner({ items, onLocate, onCancelSelf }: SosAlertBanner
     <div
       role="alert"
       aria-live="assertive"
-      className="pointer-events-auto fixed left-1/2 top-[116px] z-30 w-[calc(100vw-24px)] max-w-lg -translate-x-1/2 rounded-2xl border border-red-400/60 bg-red-600/95 p-3 text-white shadow-2xl backdrop-blur-md md:top-[106px]"
+      style={{ top: "calc(env(safe-area-inset-top, 0px) + 128px)" }}
+      className="pointer-events-auto fixed left-1/2 z-30 w-[calc(100vw-24px)] max-w-lg -translate-x-1/2 rounded-2xl border border-red-400/60 bg-red-600/95 p-3 text-white shadow-2xl backdrop-blur-[10px] md:top-[106px]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">

@@ -6,6 +6,7 @@ import {
   applyCategoryDim,
   applySelectionHaloColor,
   finish,
+  moonlitWallTint,
   selectionHalo,
   shade,
   sunShadow,
@@ -205,29 +206,33 @@ fn fs_main(input: CampusVarying) -> @location(0) vec4f {
     let rnd = cellHash(cellId, seed);
     let litProb = windowLitProbability(scene.nightBlend, scene.goldenBlend);
     let lit = select(0.0, 1.0, rnd.x < litProb);
-    let glowHue = mix(vec3f(1.0, 0.72, 0.40), vec3f(0.76, 0.90, 1.0), select(0.0, 0.32, rnd.z > 0.74));
+    let glowHue = mix(vec3f(1.0, 0.78, 0.48), vec3f(0.68, 0.85, 1.0), select(0.0, 0.45, rnd.z > 0.58));
+    // Fade window emissive when zoomed out so filtered cell average never turns whole walls yellow!
+    let cellDensity = max(uvFp.x / max(cell.x, 1e-4), uvFp.y / max(cell.y, 1e-4));
+    let zoomEmissiveFade = mix(1.0, 0.26, saturate(cellDensity * 2.2 - 0.35));
+    let wallBase = moonlitWallTint(input.tint, scene.nightBlend);
 
     if (mat == MATERIAL_GLASS) {
       let mullion = cellRect(coord, vec2f(cell.x * 0.5, floorHeight), vec2f(cell.x * 0.22, floorHeight * 0.40), uvFp);
-      albedo = mix(input.tint * 0.52 + vec3f(0.05), input.tint * 0.20, mullion);
-      albedo = mix(albedo, input.trimTint * 0.95, cornice);
+      albedo = mix(wallBase * 0.55 + vec3f(0.04, 0.05, 0.08), wallBase * 0.22, mullion);
+      albedo = mix(albedo, input.trimTint * mix(0.95, 0.72, scene.nightBlend), cornice);
       specular = mix(0.35, 0.92, mullion);
-      emission = glowHue * lit * mullion * windowEmissionStrength(scene.nightBlend, scene.goldenBlend, 0.38);
+      emission = glowHue * lit * mullion * windowEmissionStrength(scene.nightBlend, scene.goldenBlend, 0.36) * zoomEmissiveFade;
     } else {
-      let glassColor = mix(vec3f(0.14, 0.19, 0.24), vec3f(0.22, 0.26, 0.30), rnd.y);
-      albedo = mix(input.tint, glassColor, windowMask);
+      let glassColor = mix(vec3f(0.11, 0.16, 0.24), vec3f(0.18, 0.23, 0.30), rnd.y);
+      albedo = mix(wallBase, glassColor, windowMask);
       // Category-colored top cornice band gives crisp insti.app readability inside Modular City walls!
-      albedo = mix(albedo, input.trimTint, cornice * 0.92);
+      albedo = mix(albedo, input.trimTint * mix(1.0, 0.68, scene.nightBlend), cornice * 0.90);
       // Dark grounded stone plinth at base
-      albedo = mix(albedo, input.tint * 0.56, plinth);
+      albedo = mix(albedo, wallBase * 0.56, plinth);
       specular = windowMask * 0.55;
-      emission = glowHue * lit * windowMask * windowEmissionStrength(scene.nightBlend, scene.goldenBlend, 0.62);
+      emission = glowHue * lit * windowMask * windowEmissionStrength(scene.nightBlend, scene.goldenBlend, 0.55) * zoomEmissiveFade;
 
-      // Warm glowing shopfront awnings & signage on restaurants/shops (Gate 2 Market + canteens)!
+      // Subtle warm shopfront awnings & signage on restaurants/shops (Gate 2 Market + canteens)!
       if (facade == FACADE_STOREFRONT) {
         let awning = (1.0 - smoothstep(0.08, 0.28 + uvFp.y, v)) * smoothstep(0.03, 0.08 + uvFp.y, v);
-        albedo = mix(albedo, input.trimTint, awning * 0.72);
-        emission += mix(vec3f(1.0, 0.76, 0.40), input.trimTint * 1.25, 0.45) * awning * mix(0.08, 1.35, scene.nightBlend);
+        albedo = mix(albedo, input.trimTint * mix(1.0, 0.75, scene.nightBlend), awning * 0.72);
+        emission += mix(vec3f(1.0, 0.78, 0.48), input.trimTint * 1.15, 0.50) * awning * mix(0.05, 0.52, scene.nightBlend) * zoomEmissiveFade;
       }
 
       // Subtle storey line between floors
@@ -239,8 +244,8 @@ fn fs_main(input: CampusVarying) -> @location(0) vec4f {
     // Subtle crisp accent strip just under the roof cornice on named landmarks!
     if (isNamed) {
       let strip = 1.0 - smoothstep(0.018, 0.028 + uvFp.y, abs(topDist - 0.105));
-      emission += input.trimTint * strip * mix(0.14, 0.85, scene.nightBlend);
-      albedo = mix(albedo, input.trimTint * 1.15, strip * 0.6);
+      emission += input.trimTint * strip * mix(0.10, 0.48, scene.nightBlend);
+      albedo = mix(albedo, input.trimTint * 1.08, strip * 0.58);
     }
 
     occlusion = mix(0.55, 1.0, smoothstep(0.0, 0.45, v));
@@ -256,7 +261,7 @@ fn fs_main(input: CampusVarying) -> @location(0) vec4f {
       }
       occlusion = 0.96;
     } else {
-      let deckBase = mix(vec3f(0.56, 0.55, 0.52), vec3f(0.22, 0.25, 0.31), scene.nightBlend) * (0.93 + 0.12 * gravel);
+      let deckBase = mix(vec3f(0.56, 0.55, 0.52), vec3f(0.12, 0.16, 0.24), scene.nightBlend) * (0.93 + 0.12 * gravel);
       // Subtle category tint wash so roofs echo building category harmoniously
       albedo = mix(deckBase, input.trimTint * 0.72, 0.14);
       occlusion = 0.88;
@@ -292,7 +297,7 @@ fn fs_main(input: CampusVarying) -> @location(0) vec4f {
     let roadKind = input.extra.w;
     if (roadKind > 0.5 && scene.nightBlend > 0.05) {
       let pool = 0.5 + 0.5 * sin(input.wallUv.x * 1.45);
-      emission += vec3f(1.0, 0.78, 0.42) * scene.nightBlend * pow(pool, 6.0) * 0.16;
+      emission += vec3f(0.86, 0.82, 0.68) * scene.nightBlend * pow(pool, 7.0) * 0.09;
     }
     occlusion = 0.96;
   } else if (mat == MATERIAL_ROAD_STRIPE) {

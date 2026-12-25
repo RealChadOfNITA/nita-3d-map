@@ -7,6 +7,7 @@ import {
   applyCategoryDim,
   axisLengths,
   finish,
+  moonlitWallTint,
   shade,
   sunShadow,
   windowEmissionStrength,
@@ -212,19 +213,22 @@ fn facadeSurface(
   let random = cellHash(id, cellSeed);
   let litProb = windowLitProbability(nightBlend, goldenBlend);
   let lit = select(0.0, 1.0, random.x < litProb);
-  let warmGlow = mix(vec3f(1.0, 0.72, 0.42), vec3f(0.82, 0.92, 1.0), select(0.0, 0.35, random.z > 0.78));
+  let warmGlow = mix(vec3f(1.0, 0.78, 0.48), vec3f(0.68, 0.85, 1.0), select(0.0, 0.45, random.z > 0.58));
+  let cellDensity = max(footprint.x / max(cell.x, 1e-4), footprint.y / max(cell.y, 1e-4));
+  let zoomEmissiveFade = mix(1.0, 0.26, saturate(cellDensity * 2.2 - 0.35));
+  let wallBase = moonlitWallTint(base, nightBlend);
 
   if (glass) {
     let mullion = cellRect(coord, vec2f(cell.x * 0.5, floorHeight), vec2f(cell.x * 0.23, floorHeight * 0.42), footprint);
-    surface.albedo = mix(base * 0.55 + vec3f(0.06), base * 0.22, mullion);
+    surface.albedo = mix(wallBase * 0.55 + vec3f(0.04, 0.05, 0.08), wallBase * 0.22, mullion);
     surface.specular = mix(0.35, 0.9, mullion);
-    surface.emission = warmGlow * lit * mullion * windowEmissionStrength(nightBlend, goldenBlend, 0.35);
+    surface.emission = warmGlow * lit * mullion * windowEmissionStrength(nightBlend, goldenBlend, 0.35) * zoomEmissiveFade;
   } else {
-    let glassColor = mix(vec3f(0.16, 0.2, 0.23), vec3f(0.22, 0.25, 0.27), random.y);
-    surface.albedo = mix(base, glassColor, windowMask);
-    surface.albedo = mix(surface.albedo, base * 1.08 + vec3f(0.04), cornice);
+    let glassColor = mix(vec3f(0.11, 0.16, 0.24), vec3f(0.18, 0.23, 0.30), random.y);
+    surface.albedo = mix(wallBase, glassColor, windowMask);
+    surface.albedo = mix(surface.albedo, wallBase * 1.08 + vec3f(0.03), cornice);
     surface.specular = windowMask * 0.5;
-    surface.emission = warmGlow * lit * windowMask * windowEmissionStrength(nightBlend, goldenBlend, 0.65);
+    surface.emission = warmGlow * lit * windowMask * windowEmissionStrength(nightBlend, goldenBlend, 0.55) * zoomEmissiveFade;
     let floorPhase = fract(v / floorHeight);
     let floorLine = 1.0 - smoothstep(0.012, 0.03 + footprint.y, min(floorPhase, 1.0 - floorPhase) * floorHeight);
     surface.albedo *= 1.0 - floorLine * 0.12 * (1.0 - windowMask);
@@ -280,7 +284,7 @@ fn fs_main(input: PartVarying) -> @location(0) vec4f {
       let edge = min(dims.x * 0.5 - abs(local.x * dims.x), dims.z * 0.5 - abs(local.z * dims.z));
       let parapet = 1.0 - smoothstep(0.04, 0.06 + footprint.x, edge);
       let parapetColor = mix(input.tint, vec3f(dot(input.tint, vec3f(0.3, 0.59, 0.11))), 0.35) * 0.72;
-      surface.albedo = mix(vec3f(0.56, 0.55, 0.52), parapetColor, parapet);
+      surface.albedo = mix(mix(vec3f(0.56, 0.55, 0.52), vec3f(0.12, 0.16, 0.24), scene.nightBlend), parapetColor, parapet);
       surface.occlusion = mix(0.8, 1.0, smoothstep(0.06, 0.4, edge));
     }
   } else if (material == MATERIAL_ROOF) {

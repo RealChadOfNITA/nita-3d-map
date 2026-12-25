@@ -37,34 +37,67 @@
   font-variant-numeric: tabular-nums;
 }
 
-.selection-pin-pulse {
+.selection-pin-float {
   animation: selPinFloat 1.9s ease-in-out infinite;
 }
 
 @keyframes selPinFloat {
-  0%, 100% { transform: translate(-50%, -100%) translateY(0px); }
-  50% { transform: translate(-50%, -100%) translateY(-4px); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
 }
 
-/* Tactile Frosted Glass HUD Surfaces */
+/* Tactile Frosted Glass HUD Surfaces — GPU-friendly blur(10px) on Android WebView */
+.glass-light,
+.glass-morning,
+.glass-evening,
+.glass-dark {
+  backdrop-filter: blur(10px) saturate(145%);
+  -webkit-backdrop-filter: blur(10px) saturate(145%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
 .glass-light {
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.76);
   box-shadow:
-    0 12px 32px rgba(15, 23, 42, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 10px 26px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-morning {
+  background: rgba(255, 250, 244, 0.78);
+  border: 1px solid rgba(255, 232, 214, 0.85);
+  box-shadow:
+    0 10px 26px rgba(45, 58, 86, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.glass-evening {
+  background: rgba(36, 20, 30, 0.80);
+  border: 1px solid rgba(255, 196, 150, 0.28);
+  box-shadow:
+    0 14px 30px rgba(12, 6, 14, 0.45),
+    inset 0 1px 0 rgba(255, 212, 178, 0.14);
 }
 
 .glass-dark {
-  background: rgba(14, 18, 28, 0.64);
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 14, 24, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 16px 38px rgba(0, 0, 0, 0.44),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    0 14px 32px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-light,
+  .glass-morning,
+  .glass-evening,
+  .glass-dark {
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -136,12 +136,12 @@ export const PoiMarkers = forwardRef<PoiMarkersHandle, PoiMarkersProps>(function
               opacity: 0,
               willChange: "transform, opacity",
             }}
-            className={`absolute left-0 top-0 flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-1 text-[11px] font-semibold shadow-md backdrop-blur-md transition-colors ${
+            className={`absolute left-0 top-0 flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-md transition-colors ${
               isSelected
                 ? "border-amber-400 bg-amber-400 text-slate-950"
                 : isNight
-                ? "border-white/20 bg-slate-900/78 text-slate-100 hover:bg-slate-800/95"
-                : "border-white/80 bg-white/88 text-stone-800 hover:bg-white"
+                ? "border-white/22 bg-[#0a0e18]/90 text-[#f8fafc] hover:bg-slate-800/95"
+                : "border-white/90 bg-white/92 text-stone-800 hover:bg-white"
             }`}
           >
             <MapPin

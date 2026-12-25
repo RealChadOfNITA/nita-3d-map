@@ -177,9 +177,17 @@ export fn finish(radiance: vec3f, worldPosition: vec3f, fogColor: vec3f, exposur
 }
 
 export fn windowLitProbability(nightBlend: f32, goldenBlend: f32) -> f32 {
-  return mix(mix(0.14, 0.36, goldenBlend), 0.68, nightBlend);
+  return mix(mix(0.12, 0.28, goldenBlend), 0.42, nightBlend);
 }
 
 export fn windowEmissionStrength(nightBlend: f32, goldenBlend: f32, baseDay: f32) -> f32 {
-  return mix(mix(baseDay, baseDay * 1.9, goldenBlend), baseDay * 3.1, nightBlend);
+  return mix(mix(baseDay * 0.55, baseDay * 1.18, goldenBlend), baseDay * 1.42, nightBlend);
+}
+
+export fn moonlitWallTint(base: vec3f, nightBlend: f32) -> vec3f {
+  // Cool slate/indigo walls at night (#1e293b - #334155 feel) — never flat yellow!
+  let luma = dot(base, vec3f(0.299, 0.587, 0.114));
+  let coolSlate = mix(vec3f(0.11, 0.16, 0.26), vec3f(0.20, 0.26, 0.36), saturate(luma * 1.15));
+  let preserved = mix(coolSlate, base * vec3f(0.42, 0.50, 0.68), 0.28);
+  return mix(base, preserved, saturate(nightBlend));
 }

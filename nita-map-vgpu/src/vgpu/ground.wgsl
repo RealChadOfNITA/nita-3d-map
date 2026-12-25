@@ -45,8 +45,8 @@ fn fs_main(input: GroundVarying) -> @location(0) vec4f {
   let plinthNight = vec3f(0.14, 0.16, 0.21);
   let plinth = mix(plinthDay, plinthNight, scene.nightBlend);
 
-  let floorDay = vec3f(0.84, 0.80, 0.74);
-  let floorNight = vec3f(0.06, 0.08, 0.13);
+  let floorDay = mix(vec3f(0.84, 0.87, 0.91), vec3f(0.95, 0.78, 0.64), scene.goldenBlend * 0.65);
+  let floorNight = vec3f(0.04, 0.06, 0.12);
   let studioFloor = mix(floorDay, floorNight, scene.nightBlend);
 
   let baseMix = smoothstep(-footprint, footprint, edgeDist);

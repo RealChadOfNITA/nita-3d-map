@@ -55,50 +55,85 @@ interface MoodStyle {
   readonly nightEmissive: number;
 }
 
-const MOOD_STYLES: Record<MoodId, MoodStyle> = {
-  day: {
-    bg: "#dbd4c8",
-    fog: "#dbd4c8",
-    fogNear: 1100,
-    fogFar: 3200,
-    sunColor: "#fff1d9",
-    sunIntensity: 2.35,
-    sunPos: [-420, 720, 520],
-    skyColor: "#9dc0ea",
-    groundColor: "#8a7860",
-    hemiIntensity: 1.05,
-    exposure: 1.05,
+const MOOD_STYLES: Record<MoodId, MoodStyle & { readonly skyTop: string; readonly skyHorizon: string; readonly windowGlow: number; readonly wallCoolMix: number }> = {
+  morning: {
+    bg: "#dbe6f0",
+    fog: "#e8dfd8",
+    fogNear: 1050,
+    fogFar: 3000,
+    sunColor: "#ffd8b0",
+    sunIntensity: 2.15,
+    sunPos: [760, 320, 480], // Low eastern sunrise casting long crisp shadows
+    skyColor: "#9cc4ee",
+    groundColor: "#7e808a",
+    hemiIntensity: 1.0,
+    exposure: 1.02,
     nightEmissive: 0,
+    skyTop: "#7aaee3",
+    skyHorizon: "#f5d7bd",
+    windowGlow: 0.0,
+    wallCoolMix: 0.0,
+  },
+  day: {
+    bg: "#cde0f5",
+    fog: "#d8e5f2",
+    fogNear: 1200,
+    fogFar: 3400,
+    sunColor: "#fff8eb",
+    sunIntensity: 2.45,
+    sunPos: [-220, 860, 420], // High overhead midday sun
+    skyColor: "#8ec0f5",
+    groundColor: "#7f827c",
+    hemiIntensity: 1.08,
+    exposure: 1.03,
+    nightEmissive: 0,
+    skyTop: "#5fa0e6",
+    skyHorizon: "#dceaf7",
+    windowGlow: 0.0,
+    wallCoolMix: 0.0,
   },
   golden: {
-    bg: "#e0ba94",
-    fog: "#e0ba94",
-    fogNear: 1000,
-    fogFar: 2900,
-    sunColor: "#ffb86c",
+    bg: "#7a4d62",
+    fog: "#d99272",
+    fogNear: 950,
+    fogFar: 2800,
+    sunColor: "#ff9b54",
     sunIntensity: 2.65,
-    sunPos: [-780, 320, 520],
-    skyColor: "#b48fa8",
-    groundColor: "#635042",
-    hemiIntensity: 0.9,
+    sunPos: [-820, 250, 480], // Low western golden-hour sunset
+    skyColor: "#a06d91",
+    groundColor: "#463540",
+    hemiIntensity: 0.88,
     exposure: 1.04,
-    nightEmissive: 0.14,
+    nightEmissive: 0,
+    skyTop: "#4d3464",
+    skyHorizon: "#f09968",
+    windowGlow: 0.42,
+    wallCoolMix: 0.14,
   },
   night: {
-    bg: "#0f1524",
-    fog: "#0f1524",
-    fogNear: 900,
+    bg: "#070c18",
+    fog: "#0b1224",
+    fogNear: 950,
     fogFar: 2700,
-    sunColor: "#6f92db",
-    sunIntensity: 0.55,
-    sunPos: [360, 620, -480],
-    skyColor: "#243354",
-    groundColor: "#0c111d",
-    hemiIntensity: 0.52,
-    exposure: 1.05,
-    nightEmissive: 0.32,
+    sunColor: "#8fb4ff", // Cool pale-blue moonlight (no yellow tint!)
+    sunIntensity: 0.92,
+    sunPos: [380, 680, -520],
+    skyColor: "#2d4570",
+    groundColor: "#0e1526",
+    hemiIntensity: 0.72,
+    exposure: 1.08,
+    nightEmissive: 0,
+    skyTop: "#060a14",
+    skyHorizon: "#162440",
+    windowGlow: 1.0,
+    wallCoolMix: 0.78,
   },
 };
+
+const isTouchOnlyDevice = (): boolean =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(hover: none)").matches;
 
 const HIGHLIGHT_DAY = new THREE.Color("#ff4d2e");
 const HIGHLIGHT_DARK = new THREE.Color("#22f3ff");
@@ -152,6 +187,14 @@ export function createThreeFallbackRenderer(
   let dracoLoader: DRACOLoader | undefined;
   let sunLight: THREE.DirectionalLight | undefined;
   let hemiLight: THREE.HemisphereLight | undefined;
+  let skyUniforms: {
+    uTopColor: { value: THREE.Color };
+    uHorizonColor: { value: THREE.Color };
+    uBottomColor: { value: THREE.Color };
+  } | undefined;
+  const nightWindowUniforms = {
+    uWindowGlow: { value: 0 },
+  };
   let gpsMesh: THREE.Mesh | undefined;
   let liveGroup: THREE.Group | undefined;
   let selRingOuterDark: THREE.Mesh | undefined;
@@ -161,6 +204,8 @@ export function createThreeFallbackRenderer(
   let liveMarkers: { id: string; gx: number; gz: number; isSos: boolean }[] = [];
   const sosPulseMeshes: THREE.Mesh[] = [];
   let pointerDownTime = 0;
+  const activePointers = new Set<number>();
+  let hadMultiTouch = false;
 
   const records: BuildingMeshRecord[] = [];
   const meshesByPickId = new Map<number, BuildingMeshRecord[]>();
@@ -194,13 +239,71 @@ export function createThreeFallbackRenderer(
     z: p.pos_xz[1],
   }));
 
+  function attachNightWindowShader(mat: THREE.MeshStandardMaterial): void {
+    mat.customProgramCacheKey = () => "nita-night-windows-v1";
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uWindowGlow = nightWindowUniforms.uWindowGlow;
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          "#include <common>",
+          `#include <common>
+           varying vec3 vNitaWp;
+           varying vec3 vNitaWn;`
+        )
+        .replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>
+           vec4 nitaWorldPos = modelMatrix * vec4(transformed, 1.0);
+           vNitaWp = nitaWorldPos.xyz;
+           vNitaWn = normalize(mat3(modelMatrix) * objectNormal);`
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          `#include <common>
+           uniform float uWindowGlow;
+           varying vec3 vNitaWp;
+           varying vec3 vNitaWn;
+           float nitaHash21(vec2 p) {
+             p = fract(p * vec2(123.34, 456.21));
+             p += dot(p, p + 45.32);
+             return fract(p.x * p.y);
+           }`
+        )
+        .replace(
+          "#include <emissivemap_fragment>",
+          `#include <emissivemap_fragment>
+           if (uWindowGlow > 0.01 && abs(vNitaWn.y) < 0.35 && vNitaWp.y > 1.8) {
+             float wallAxis = abs(vNitaWn.z) > 0.5 ? vNitaWp.x : vNitaWp.z;
+             vec2 cellUv = vec2(wallAxis / 4.8, vNitaWp.y / 3.8);
+             vec2 cellId = floor(cellUv);
+             vec2 f = abs(fract(cellUv) - 0.5);
+             float winX = 1.0 - smoothstep(0.24, 0.31, f.x);
+             float winY = 1.0 - smoothstep(0.18, 0.26, f.y);
+             float rnd = nitaHash21(cellId + vec2(dot(floor(vNitaWn.xz * 2.0 + 0.5), vec2(7.1, 13.7))));
+             float lit = step(0.62, rnd);
+             float hueMix = step(0.84, rnd);
+             vec3 winCol = mix(vec3(1.0, 0.78, 0.45), vec3(0.66, 0.85, 1.0), hueMix);
+             float fw = max(fwidth(cellUv.x), fwidth(cellUv.y));
+             float distFade = 1.0 - smoothstep(0.32, 0.85, fw);
+             totalEmissiveRadiance += winCol * (winX * winY * lit * uWindowGlow * distFade * 0.92);
+           }`
+        );
+    };
+  }
+
   function updateMaterialStates(): void {
     const mood = MOOD_STYLES[activeMood];
     const isNight = activeMood === "night";
-    const isDay = activeMood === "day";
-    const accent = isDay ? HIGHLIGHT_DAY : HIGHLIGHT_DARK;
+    const isGolden = activeMood === "golden";
+    const isLight = activeMood === "day" || activeMood === "morning";
+    const accent = isLight ? HIGHLIGHT_DAY : HIGHLIGHT_DARK;
     const dimTarget = isNight ? DIM_NIGHT : DIM_DAY;
+    const slateCool = new THREE.Color("#223047");
+    const duskCool = new THREE.Color("#4e465c");
     const temp = new THREE.Color();
+
+    nightWindowUniforms.uWindowGlow.value = mood.windowGlow;
 
     for (const rec of records) {
       const catBit = 1 << CATEGORY_INDEX[rec.category];
@@ -209,39 +312,36 @@ export function createThreeFallbackRenderer(
       const isHovered = hoveredPickId > 0 && rec.building.pick_id === hoveredPickId;
 
       if (matches || isSelected || isHovered) {
-        if (selectedPickId > 0 && !isSelected && !isHovered) {
-          const luma = rec.baseColor.r * 0.299 + rec.baseColor.g * 0.587 + rec.baseColor.b * 0.114;
-          const cool = isDay ? new THREE.Color("#8e9bad") : new THREE.Color("#141a28");
-          temp.setRGB(luma, luma, luma).lerp(rec.baseColor, isDay ? 0.55 : 0.72).lerp(cool, isDay ? 0.30 : 0.18);
-          rec.material.color.copy(temp);
-        } else {
-          rec.material.color.copy(rec.baseColor);
+        temp.copy(rec.baseColor);
+        // Cool moonlit slate/indigo walls at night — never yellow!
+        if (mood.wallCoolMix > 0) {
+          const targetWall = isNight ? slateCool : duskCool;
+          temp.lerp(targetWall, mood.wallCoolMix * (isSelected ? 0.35 : 0.76));
         }
+        if (selectedPickId > 0 && !isSelected && !isHovered) {
+          const luma = temp.r * 0.299 + temp.g * 0.587 + temp.b * 0.114;
+          const cool = isLight ? new THREE.Color("#8e9bad") : new THREE.Color("#141d2e");
+          temp.setRGB(luma, luma, luma).lerp(temp, isLight ? 0.55 : 0.72).lerp(cool, isLight ? 0.30 : 0.24);
+        }
+        rec.material.color.copy(temp);
       } else {
         const luma = rec.baseColor.r * 0.299 + rec.baseColor.g * 0.587 + rec.baseColor.b * 0.114;
-        temp.setRGB(luma, luma, luma).lerp(rec.baseColor, 0.22).lerp(dimTarget, 0.62);
+        temp.setRGB(luma, luma, luma).lerp(rec.baseColor, 0.18).lerp(dimTarget, 0.68);
         rec.material.color.copy(temp);
       }
 
       if (isSelected) {
         rec.material.emissive.copy(accent);
-        rec.material.emissiveIntensity = isDay ? 0.42 : 0.62;
+        rec.material.emissiveIntensity = isLight ? 0.24 : 0.28;
         rec.mesh.position.y = 3.8;
       } else if (isHovered) {
         rec.material.emissive.copy(accent);
-        rec.material.emissiveIntensity = 0.28;
-        rec.mesh.position.y = 0;
-      } else if (mood.nightEmissive > 0 && matches && rec.isNamed) {
-        rec.material.emissive.set("#f2b66d");
-        rec.material.emissiveIntensity = mood.nightEmissive;
-        rec.mesh.position.y = 0;
-      } else if (mood.nightEmissive > 0 && matches) {
-        rec.material.emissive.set("#9ab4d9");
-        rec.material.emissiveIntensity = mood.nightEmissive * 0.36;
+        rec.material.emissiveIntensity = 0.26;
         rec.mesh.position.y = 0;
       } else {
+        // Keep full building walls completely free of flat yellow emissive (windows glow via shader strip!)
         rec.material.emissive.copy(rec.baseEmissive);
-        rec.material.emissiveIntensity = rec.baseEmissiveIntensity;
+        rec.material.emissiveIntensity = isNight || isGolden ? 0 : rec.baseEmissiveIntensity;
         rec.mesh.position.y = 0;
       }
     }
@@ -256,12 +356,12 @@ export function createThreeFallbackRenderer(
         const r = Math.max(24, Math.min(84, Math.sqrt(selB.area_m2) * 0.78));
         selRingOuterDark.position.set(selB.center_xz[0], 2.2, selB.center_xz[1]);
         selRingOuterDark.scale.set(r * 1.10, r * 1.10, 1);
-        (selRingOuterDark.material as THREE.MeshBasicMaterial).color.set(isDay ? "#14181f" : "#22f3ff");
+        (selRingOuterDark.material as THREE.MeshBasicMaterial).color.set(isLight ? "#14181f" : "#22f3ff");
         selRingOuterDark.visible = true;
 
         selRingInner.position.set(selB.center_xz[0], 2.5, selB.center_xz[1]);
         selRingInner.scale.set(r, r, 1);
-        (selRingInner.material as THREE.MeshBasicMaterial).color.set(isDay ? "#ffffff" : "#9df8ff");
+        (selRingInner.material as THREE.MeshBasicMaterial).color.set(isLight ? "#ffffff" : "#9df8ff");
         selRingInner.visible = true;
 
         selRingPulse.position.set(selB.center_xz[0], 2.7, selB.center_xz[1]);
@@ -277,6 +377,11 @@ export function createThreeFallbackRenderer(
     if (scene) {
       scene.background = new THREE.Color(style.bg);
       scene.fog = new THREE.Fog(style.fog, style.fogNear, style.fogFar);
+    }
+    if (skyUniforms) {
+      skyUniforms.uTopColor.value.set(style.skyTop);
+      skyUniforms.uHorizonColor.value.set(style.skyHorizon);
+      skyUniforms.uBottomColor.value.set(style.fog);
     }
     if (sunLight) {
       sunLight.color.set(style.sunColor);
@@ -325,26 +430,54 @@ export function createThreeFallbackRenderer(
   }
 
   const onPointerDown = (e: PointerEvent) => {
+    activePointers.add(e.pointerId);
+    if (activePointers.size >= 2) hadMultiTouch = true;
     pointerDownPos = { x: e.clientX, y: e.clientY };
     pointerDownTime = e.timeStamp;
+    flyGoalTarget = null;
+    flyGoalPos = null;
+    if (e.pointerType === "touch" && hoveredPickId !== 0) {
+      hoveredPickId = 0;
+      updateMaterialStates();
+      callbacks.onHoverBuilding(null);
+    }
+  };
+
+  const onTouchStart = () => {
     flyGoalTarget = null;
     flyGoalPos = null;
   };
 
   const onPointerUp = (e: PointerEvent) => {
-    if (!pointerDownPos) return;
+    activePointers.delete(e.pointerId);
+    if (!pointerDownPos) {
+      if (activePointers.size === 0) hadMultiTouch = false;
+      return;
+    }
     const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
     const elapsed = e.timeStamp - pointerDownTime;
-    pointerDownPos = null;
-    if (dist >= 8 || elapsed >= 250) return;
+    const isMulti = hadMultiTouch;
+    if (activePointers.size === 0) {
+      pointerDownPos = null;
+      hadMultiTouch = false;
+    }
+    if (isMulti || dist >= 8 || elapsed >= 220) return;
     const pickId = pickAtClientPos(e.clientX, e.clientY);
     selectedPickId = pickId;
     updateMaterialStates();
     callbacks.onSelectBuilding(pickId);
   };
 
+  const onPointerCancel = (e: PointerEvent) => {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size === 0) {
+      pointerDownPos = null;
+      hadMultiTouch = false;
+    }
+  };
+
   const onPointerMove = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || isTouchOnlyDevice()) return;
     const now = performance.now();
     if (now - lastHoverAt < 60) return;
     lastHoverAt = now;
@@ -388,8 +521,10 @@ export function createThreeFallbackRenderer(
     cancelAnimationFrame(rafId);
     canvas.removeEventListener("pointerdown", onPointerDown);
     canvas.removeEventListener("pointerup", onPointerUp);
+    canvas.removeEventListener("pointercancel", onPointerCancel);
     canvas.removeEventListener("pointermove", onPointerMove);
     canvas.removeEventListener("pointerleave", onPointerLeave);
+    canvas.removeEventListener("touchstart", onTouchStart);
     canvas.removeEventListener("wheel", onWheel);
     window.removeEventListener("resize", onResize);
     controls?.dispose();
@@ -412,7 +547,7 @@ export function createThreeFallbackRenderer(
       antialias: true,
       powerPreference: "default",
     });
-    nextRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    nextRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouchOnlyDevice() ? 1.75 : 2));
     nextRenderer.toneMapping = THREE.ACESFilmicToneMapping;
     nextRenderer.toneMappingExposure = MOOD_STYLES.day.exposure;
     nextRenderer.shadowMap.enabled = true;
@@ -433,10 +568,13 @@ export function createThreeFallbackRenderer(
     const nextControls = new OrbitControls(nextCamera, canvas);
     nextControls.target.copy(homeTarget);
     nextControls.enableDamping = true;
-    nextControls.dampingFactor = 0.08;
-    nextControls.maxPolarAngle = Math.PI * 0.47;
-    nextControls.minDistance = 85;
-    nextControls.maxDistance = 2200;
+    nextControls.dampingFactor = 0.065;
+    nextControls.panSpeed = 0.72;
+    nextControls.rotateSpeed = 0.58;
+    nextControls.zoomSpeed = 0.82;
+    nextControls.maxPolarAngle = Math.PI * 0.46;
+    nextControls.minDistance = 90;
+    nextControls.maxDistance = 2100;
     nextControls.screenSpacePanning = false;
     nextControls.touches = {
       ONE: THREE.TOUCH.PAN,
@@ -444,6 +582,43 @@ export function createThreeFallbackRenderer(
     };
     nextControls.update();
     controls = nextControls;
+
+    // 4-stage atmospheric sky dome gradient (Morning / Day / Evening / Night)
+    skyUniforms = {
+      uTopColor: { value: new THREE.Color(MOOD_STYLES.day.skyTop) },
+      uHorizonColor: { value: new THREE.Color(MOOD_STYLES.day.skyHorizon) },
+      uBottomColor: { value: new THREE.Color(MOOD_STYLES.day.fog) },
+    };
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(3200, 24, 16),
+      new THREE.ShaderMaterial({
+        uniforms: skyUniforms,
+        side: THREE.BackSide,
+        depthWrite: false,
+        fog: false,
+        vertexShader: `
+          varying vec3 vSkyDir;
+          void main() {
+            vSkyDir = normalize(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uTopColor;
+          uniform vec3 uHorizonColor;
+          uniform vec3 uBottomColor;
+          varying vec3 vSkyDir;
+          void main() {
+            float h = vSkyDir.y;
+            vec3 col = h >= 0.0
+              ? mix(uHorizonColor, uTopColor, pow(clamp(h, 0.0, 1.0), 0.52))
+              : mix(uHorizonColor, uBottomColor, clamp(-h * 3.0, 0.0, 1.0));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      })
+    );
+    nextScene.add(skyDome);
 
     const nextHemi = new THREE.HemisphereLight("#9dc0ea", "#8a7860", 1.05);
     nextScene.add(nextHemi);
@@ -459,7 +634,8 @@ export function createThreeFallbackRenderer(
     nextSun.shadow.camera.bottom = -950;
     nextSun.shadow.camera.near = 100;
     nextSun.shadow.camera.far = 2200;
-    nextSun.shadow.bias = -0.0008;
+    nextSun.shadow.bias = -0.00035;
+    nextSun.shadow.normalBias = 2.2;
     nextScene.add(nextSun);
     sunLight = nextSun;
 
@@ -543,12 +719,14 @@ export function createThreeFallbackRenderer(
         const matched = matchBuildingForMesh(obj.name, center, byMeshName, byOsmId, CAMPUS_DATA.buildings);
         if (!matched) return;
 
-        // Clone material so per-building dimming & amber highlight don't leak across buildings
+        // Clone material so per-building dimming & highlight don't leak across buildings,
+        // and share one compiled night window-strip shader across every building!
         const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
         const cloned =
           origMat instanceof THREE.MeshStandardMaterial
             ? origMat.clone()
             : new THREE.MeshStandardMaterial({ color: "#e8e0d2", roughness: 0.72 });
+        attachNightWindowShader(cloned);
         obj.material = cloned;
 
         const ov = overrides[matched.mesh_name];
@@ -593,6 +771,7 @@ export function createThreeFallbackRenderer(
       geom.rotateX(-Math.PI / 2);
       const wallCol = b.wall_hex || "#c8ccd0";
       const mat = new THREE.MeshStandardMaterial({ color: wallCol, roughness: 0.72, metalness: 0.08 });
+      attachNightWindowShader(mat);
       const mesh = new THREE.Mesh(geom, mat);
       mesh.name = b.mesh_name;
       mesh.castShadow = true;
@@ -620,8 +799,10 @@ export function createThreeFallbackRenderer(
 
     canvas.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("pointerup", onPointerUp);
+    canvas.addEventListener("pointercancel", onPointerCancel);
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerleave", onPointerLeave);
+    canvas.addEventListener("touchstart", onTouchStart, { passive: true });
     canvas.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("resize", onResize);
 

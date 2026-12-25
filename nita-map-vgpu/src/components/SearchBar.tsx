@@ -7,10 +7,11 @@ import { CATEGORY_META, type SearchItem } from "../campus/types";
 interface SearchBarProps {
   readonly items: readonly SearchItem[];
   readonly isNight: boolean;
+  readonly glassClass: string;
   readonly onSelect: (item: SearchItem) => void;
 }
 
-export function SearchBar({ items, isNight, onSelect }: SearchBarProps) {
+export function SearchBar({ items, isNight, glassClass, onSelect }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -58,13 +59,13 @@ export function SearchBar({ items, isNight, onSelect }: SearchBarProps) {
     setOpen(false);
   };
 
-  const glass = isNight ? "glass-dark text-slate-100" : "glass-light text-stone-900";
-  const muted = isNight ? "text-slate-400" : "text-stone-500";
-  const rowHover = isNight ? "bg-white/10" : "bg-stone-900/6";
+  const glass = `${glassClass} ${isNight ? "text-[#f8fafc]" : "text-stone-900"}`;
+  const muted = isNight ? "text-[#94a3b8]" : "text-stone-500";
+  const rowHover = isNight ? "bg-white/12" : "bg-stone-900/6";
 
   return (
     <div ref={wrapRef} className="relative w-full max-w-md pointer-events-auto">
-      <div className={`flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 transition-colors ${glass}`}>
+      <div className={`flex min-h-[44px] items-center gap-2.5 rounded-2xl px-3.5 py-1.5 transition-colors ${glass}`}>
         <Search className={`h-4 w-4 shrink-0 ${muted}`} />
         <input
           type="text"
@@ -92,7 +93,7 @@ export function SearchBar({ items, isNight, onSelect }: SearchBarProps) {
           placeholder="Search NITA (KC, RNT, Gargi, CSE, Admin…)"
           aria-label="Search campus buildings"
           className={`w-full bg-transparent text-sm outline-none ${
-            isNight ? "placeholder:text-slate-400" : "placeholder:text-stone-500"
+            isNight ? "text-[#f8fafc] placeholder:text-[#94a3b8]" : "text-stone-900 placeholder:text-stone-500"
           }`}
         />
         {query && (
@@ -103,7 +104,9 @@ export function SearchBar({ items, isNight, onSelect }: SearchBarProps) {
               setOpen(false);
             }}
             aria-label="Clear search"
-            className={`rounded-full p-0.5 transition hover:opacity-80 ${muted}`}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition hover:opacity-85 ${muted} ${
+              isNight ? "hover:bg-white/10" : "hover:bg-stone-900/8"
+            }`}
           >
             <X className="h-4 w-4" />
           </button>
@@ -125,16 +128,19 @@ export function SearchBar({ items, isNight, onSelect }: SearchBarProps) {
                   aria-selected={idx === activeIdx}
                   onMouseEnter={() => setActiveIdx(idx)}
                   onClick={() => pickItem(item)}
-                  className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition ${
+                  className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition ${
                     idx === activeIdx ? rowHover : ""
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg"
-                      style={{ backgroundColor: meta.badgeBg, color: meta.badgeText }}
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+                      style={{
+                        backgroundColor: isNight ? "rgba(255,255,255,0.12)" : meta.badgeBg,
+                        color: isNight ? "#f8fafc" : meta.badgeText,
+                      }}
                     >
-                      <MapPin className="h-3.5 w-3.5" />
+                      <MapPin className="h-3.5 w-3.5" style={{ color: isNight ? meta.trimHex : undefined }} />
                     </span>
                     <div className="min-w-0">
                       <div className="truncate font-medium">{item.displayName}</div>
@@ -146,8 +152,8 @@ export function SearchBar({ items, isNight, onSelect }: SearchBarProps) {
                   <span
                     className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium"
                     style={{
-                      backgroundColor: isNight ? "rgba(255,255,255,0.08)" : meta.badgeBg,
-                      color: isNight ? "#dbeafe" : meta.badgeText,
+                      backgroundColor: isNight ? "rgba(255,255,255,0.12)" : meta.badgeBg,
+                      color: isNight ? "#e2e8f0" : meta.badgeText,
                     }}
                   >
                     {meta.shortLabel}
