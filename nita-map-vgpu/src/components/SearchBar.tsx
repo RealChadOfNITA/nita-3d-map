@@ -1,0 +1,163 @@
+import Fuse from "fuse.js";
+import { MapPin, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { CATEGORY_META, type SearchItem } from "../campus/types";
+
+interface SearchBarProps {
+  readonly items: readonly SearchItem[];
+  readonly isNight: boolean;
+  readonly onSelect: (item: SearchItem) => void;
+}
+
+export function SearchBar({ items, isNight, onSelect }: SearchBarProps) {
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  const fuse = useMemo(
+    () =>
+      new Fuse(items as SearchItem[], {
+        keys: [
+          { name: "displayName", weight: 0.45 },
+          { name: "nicknames", weight: 0.4 },
+          { name: "categoryLabel", weight: 0.1 },
+          { name: "meshName", weight: 0.05 },
+        ],
+        threshold: 0.36,
+        ignoreLocation: true,
+        includeScore: true,
+      }),
+    [items]
+  );
+
+  const results = useMemo(() => {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      return items.slice(0, 7);
+    }
+    return fuse.search(trimmed, { limit: 8 }).map((r) => r.item);
+  }, [query, fuse, items]);
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [query]);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  const pickItem = (item: SearchItem) => {
+    onSelect(item);
+    setQuery(item.displayName);
+    setOpen(false);
+  };
+
+  const glass = isNight ? "glass-dark text-slate-100" : "glass-light text-stone-900";
+  const muted = isNight ? "text-slate-400" : "text-stone-500";
+  const rowHover = isNight ? "bg-white/10" : "bg-stone-900/6";
+
+  return (
+    <div ref={wrapRef} className="relative w-full max-w-md pointer-events-auto">
+      <div className={`flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 transition-colors ${glass}`}>
+        <Search className={`h-4 w-4 shrink-0 ${muted}`} />
+        <input
+          type="text"
+          value={query}
+          onFocus={() => setOpen(true)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setOpen(true);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setOpen(true);
+              setActiveIdx((prev) => Math.min(results.length - 1, prev + 1));
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setActiveIdx((prev) => Math.max(0, prev - 1));
+            } else if (e.key === "Enter" && results[activeIdx]) {
+              e.preventDefault();
+              pickItem(results[activeIdx]!);
+            } else if (e.key === "Escape") {
+              setOpen(false);
+            }
+          }}
+          placeholder="Search NITA (KC, RNT, Gargi, CSE, Admin…)"
+          aria-label="Search campus buildings"
+          className={`w-full bg-transparent text-sm outline-none ${
+            isNight ? "placeholder:text-slate-400" : "placeholder:text-stone-500"
+          }`}
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setOpen(false);
+            }}
+            aria-label="Clear search"
+            className={`rounded-full p-0.5 transition hover:opacity-80 ${muted}`}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      {open && results.length > 0 && (
+        <ul
+          role="listbox"
+          className={`mt-2 max-h-72 overflow-y-auto rounded-2xl p-1.5 ${glass}`}
+        >
+          {results.map((item, idx) => {
+            const meta = CATEGORY_META[item.category];
+            return (
+              <li key={item.key}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={idx === activeIdx}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onClick={() => pickItem(item)}
+                  className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition ${
+                    idx === activeIdx ? rowHover : ""
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg"
+                      style={{ backgroundColor: meta.badgeBg, color: meta.badgeText }}
+                    >
+                      <MapPin className="h-3.5 w-3.5" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="truncate font-medium">{item.displayName}</div>
+                      {item.kind === "poi" && (
+                        <div className={`text-[11px] ${muted}`}>Campus landmark pin</div>
+                      )}
+                    </div>
+                  </div>
+                  <span
+                    className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium"
+                    style={{
+                      backgroundColor: isNight ? "rgba(255,255,255,0.08)" : meta.badgeBg,
+                      color: isNight ? "#dbeafe" : meta.badgeText,
+                    }}
+                  >
+                    {meta.shortLabel}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}

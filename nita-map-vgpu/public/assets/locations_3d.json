@@ -1,0 +1,6181 @@
+{
+  "campus": "National Institute of Technology Agartala",
+  "projection": {
+    "type": "local_equirectangular_meters",
+    "origin_lat": 23.8418,
+    "origin_lon": 91.4238,
+    "meters_per_deg_lat": 110540,
+    "meters_per_deg_lon": 101820.5099,
+    "blender_to_gltf": "gltf(x, y, z) = blender(x, z, -y)"
+  },
+  "hero_focus": {
+    "lat": 23.840909,
+    "lon": 91.421407,
+    "label": "NIT Agartala Academic Core & Knowledge Park"
+  },
+  "stats": {
+    "buildings_total": 247,
+    "buildings_named": 106,
+    "buildings_unnamed": 141,
+    "buildings_enriched_from_unnamed": 55,
+    "extra_gmaps_buildings": 30,
+    "roads_total": 170,
+    "poi_markers_total": 27
+  },
+  "buildings": [
+    {
+      "mesh_name": "BLDG_old_howrah_hostel_block_d",
+      "display_name": "Old Howrah Hostel (Block D)",
+      "osm_id": "w361838474",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Howrah",
+        "Old Howrah"
+      ],
+      "lat": 23.846149,
+      "lon": 91.4243127,
+      "position_gltf": [
+        52.203,
+        6.8,
+        -480.738
+      ],
+      "area_m2": 376.88,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gargi_girls_hostel_se_wing",
+      "display_name": "Gargi Girls Hostel (SE Wing)",
+      "osm_id": "w361838476",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gargi",
+        "Gargi SE",
+        "Girls Hostel"
+      ],
+      "lat": 23.8444365,
+      "lon": 91.4289134,
+      "position_gltf": [
+        520.649,
+        5.95,
+        -291.439
+      ],
+      "area_m2": 531.49,
+      "height_m": 11.9,
+      "levels": 3.5,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_m_tech_annex_lab",
+      "display_name": "M.Tech Annex Lab",
+      "osm_id": "w361838477",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "M.Tech",
+        "Lab",
+        "Annex"
+      ],
+      "lat": 23.8410831,
+      "lon": 91.4203456,
+      "position_gltf": [
+        -351.729,
+        6.8,
+        79.246
+      ],
+      "area_m2": 194.25,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_east_campus_residential_quarter",
+      "display_name": "East Campus Residential Quarter",
+      "osm_id": "w361838479",
+      "category": "residential",
+      "is_named": true,
+      "aliases": [
+        "Quarters",
+        "Residential"
+      ],
+      "lat": 23.8417234,
+      "lon": 91.4302028,
+      "position_gltf": [
+        651.936,
+        3.4,
+        8.467
+      ],
+      "area_m2": 421.35,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_old_howrah_hostel_block_e",
+      "display_name": "Old Howrah Hostel (Block E)",
+      "osm_id": "w361838480",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Howrah",
+        "Old Howrah"
+      ],
+      "lat": 23.846253,
+      "lon": 91.4240093,
+      "position_gltf": [
+        21.311,
+        6.8,
+        -492.235
+      ],
+      "area_m2": 279.16,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838481",
+      "display_name": null,
+      "osm_id": "w361838481",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8465332,
+      "lon": 91.4278788,
+      "position_gltf": [
+        415.305,
+        3.06,
+        -523.208
+      ],
+      "area_m2": 132.66,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_faculty_quarters_1_ganga_residential",
+      "display_name": "Faculty Quarters 1 (Ganga Residential)",
+      "osm_id": "w361838482",
+      "category": "residential",
+      "is_named": true,
+      "aliases": [
+        "Quarters 1",
+        "Ganga",
+        "Ganga Residential",
+        "Faculty Quarters",
+        "Staff"
+      ],
+      "lat": 23.8456387,
+      "lon": 91.4299035,
+      "position_gltf": [
+        621.461,
+        3.4,
+        -424.33
+      ],
+      "area_m2": 655.57,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838483",
+      "display_name": null,
+      "osm_id": "w361838483",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8465508,
+      "lon": 91.4271707,
+      "position_gltf": [
+        343.206,
+        3.06,
+        -525.153
+      ],
+      "area_m2": 152.28,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838484",
+      "display_name": null,
+      "osm_id": "w361838484",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8472782,
+      "lon": 91.4275381,
+      "position_gltf": [
+        380.615,
+        3.06,
+        -605.56
+      ],
+      "area_m2": 158.74,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838485",
+      "display_name": null,
+      "osm_id": "w361838485",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8477697,
+      "lon": 91.4281568,
+      "position_gltf": [
+        443.612,
+        3.06,
+        -659.891
+      ],
+      "area_m2": 158.68,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838486",
+      "display_name": null,
+      "osm_id": "w361838486",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8467803,
+      "lon": 91.4276512,
+      "position_gltf": [
+        392.131,
+        3.06,
+        -550.522
+      ],
+      "area_m2": 158.76,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838487",
+      "display_name": null,
+      "osm_id": "w361838487",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8470254,
+      "lon": 91.4277768,
+      "position_gltf": [
+        404.92,
+        3.06,
+        -577.616
+      ],
+      "area_m2": 155.8,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_old_howrah_hostel_block_b",
+      "display_name": "Old Howrah Hostel (Block B)",
+      "osm_id": "w361838488",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Howrah",
+        "Old Howrah"
+      ],
+      "lat": 23.8458457,
+      "lon": 91.4239775,
+      "position_gltf": [
+        18.073,
+        6.8,
+        -447.212
+      ],
+      "area_m2": 409.75,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838489",
+      "display_name": null,
+      "osm_id": "w361838489",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8470276,
+      "lon": 91.4281356,
+      "position_gltf": [
+        441.453,
+        3.06,
+        -577.859
+      ],
+      "area_m2": 132.66,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838490",
+      "display_name": null,
+      "osm_id": "w361838490",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8475381,
+      "lon": 91.4280364,
+      "position_gltf": [
+        431.352,
+        3.06,
+        -634.29
+      ],
+      "area_m2": 155.78,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838491",
+      "display_name": null,
+      "osm_id": "w361838491",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.84629,
+      "lon": 91.4274068,
+      "position_gltf": [
+        367.246,
+        3.06,
+        -496.325
+      ],
+      "area_m2": 155.73,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838492",
+      "display_name": null,
+      "osm_id": "w361838492",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8465436,
+      "lon": 91.4275354,
+      "position_gltf": [
+        380.34,
+        3.06,
+        -524.358
+      ],
+      "area_m2": 155.81,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_old_type_3_quarters",
+      "display_name": "Old Type 3 Quarters",
+      "osm_id": "w361838494",
+      "category": "residential",
+      "is_named": true,
+      "aliases": [
+        "Type 3",
+        "Old Quarters",
+        "Staff Quarters"
+      ],
+      "lat": 23.846783,
+      "lon": 91.4272922,
+      "position_gltf": [
+        355.578,
+        3.4,
+        -550.821
+      ],
+      "area_m2": 158.84,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_old_howrah_hostel_block_c",
+      "display_name": "Old Howrah Hostel (Block C)",
+      "osm_id": "w361838495",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Howrah",
+        "Old Howrah"
+      ],
+      "lat": 23.8460225,
+      "lon": 91.4238979,
+      "position_gltf": [
+        9.968,
+        6.8,
+        -466.755
+      ],
+      "area_m2": 409.75,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838496",
+      "display_name": null,
+      "osm_id": "w361838496",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8460457,
+      "lon": 91.4276277,
+      "position_gltf": [
+        389.738,
+        3.06,
+        -469.32
+      ],
+      "area_m2": 139.9,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838497",
+      "display_name": null,
+      "osm_id": "w361838497",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8463055,
+      "lon": 91.4277576,
+      "position_gltf": [
+        402.965,
+        3.06,
+        -498.038
+      ],
+      "area_m2": 126.37,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838498",
+      "display_name": null,
+      "osm_id": "w361838498",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8467766,
+      "lon": 91.4280082,
+      "position_gltf": [
+        428.481,
+        3.06,
+        -550.113
+      ],
+      "area_m2": 126.32,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_aryabhatta_hostel_block_d_dining",
+      "display_name": "Aryabhatta Hostel (Block D & Dining)",
+      "osm_id": "w361838499",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Aryabhatta D",
+        "ABH D",
+        "Boys Dining Block",
+        "Aryabhatta Mess"
+      ],
+      "lat": 23.8445059,
+      "lon": 91.422052,
+      "position_gltf": [
+        -177.982,
+        6.8,
+        -299.11
+      ],
+      "area_m2": 1407.9,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_rnt_hostel_ene_wing",
+      "display_name": "RNT Hostel (ENE Wing)",
+      "osm_id": "w361838500",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "RNT",
+        "RNT Hostel",
+        "RNT Wing",
+        "RNT East",
+        "RNT Block 5",
+        "Hostel"
+      ],
+      "lat": 23.8457998,
+      "lon": 91.4266331,
+      "position_gltf": [
+        288.468,
+        11.05,
+        -442.138
+      ],
+      "area_m2": 499.83,
+      "height_m": 22.1,
+      "levels": 6.5,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_nita_hospital_old_block",
+      "display_name": "NITA Hospital (Old Block)",
+      "osm_id": "w361838501",
+      "category": "medical",
+      "is_named": true,
+      "aliases": [
+        "Hospital",
+        "Medical Unit",
+        "Doctor",
+        "Clinic",
+        "Dispensary",
+        "Health"
+      ],
+      "lat": 23.8423529,
+      "lon": 91.42463,
+      "position_gltf": [
+        84.511,
+        3.4,
+        -61.118
+      ],
+      "area_m2": 355.68,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_ece_department",
+      "display_name": "ECE Department",
+      "osm_id": "w361838504",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "ECE",
+        "Electronics",
+        "Communication",
+        "EE",
+        "Electrical",
+        "EEE",
+        "Coffee Housezdsa"
+      ],
+      "lat": 23.839399,
+      "lon": 91.4233854,
+      "position_gltf": [
+        -42.215,
+        8.5,
+        265.407
+      ],
+      "area_m2": 1698.19,
+      "height_m": 17,
+      "levels": 5,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gargi_courtyard_block_a",
+      "display_name": "Gargi Courtyard Block A",
+      "osm_id": "w361838506",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gargi",
+        "Girls Hostel"
+      ],
+      "lat": 23.8448073,
+      "lon": 91.4275532,
+      "position_gltf": [
+        382.153,
+        6.8,
+        -332.427
+      ],
+      "area_m2": 237.47,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gargi_girls_hostel_east_wing",
+      "display_name": "Gargi Girls Hostel (East Wing)",
+      "osm_id": "w361838507",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gargi",
+        "Gargi East",
+        "Girls Hostel"
+      ],
+      "lat": 23.8446501,
+      "lon": 91.4290963,
+      "position_gltf": [
+        539.272,
+        5.95,
+        -315.05
+      ],
+      "area_m2": 528.51,
+      "height_m": 11.9,
+      "levels": 3.5,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_residential_block",
+      "display_name": "TSR Camp Residential Block",
+      "osm_id": "w361838508",
+      "category": "residential",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "Quarters"
+      ],
+      "lat": 23.8459189,
+      "lon": 91.4333652,
+      "position_gltf": [
+        973.934,
+        3.4,
+        -455.303
+      ],
+      "area_m2": 353.19,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gargi_girls_hostel_ne_wing",
+      "display_name": "Gargi Girls Hostel (NE Wing)",
+      "osm_id": "w361838509",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gargi",
+        "Gargi NE",
+        "Girls Hostel"
+      ],
+      "lat": 23.8449277,
+      "lon": 91.4287966,
+      "position_gltf": [
+        508.756,
+        5.95,
+        -345.736
+      ],
+      "area_m2": 543.85,
+      "height_m": 11.9,
+      "levels": 3.5,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_nit_mandir_complex",
+      "display_name": "NIT Mandir Complex",
+      "osm_id": "w361838510",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "Temple",
+        "Mandir",
+        "NIT Mandir",
+        "NIT Agartala Temple"
+      ],
+      "lat": 23.8444954,
+      "lon": 91.4273884,
+      "position_gltf": [
+        365.373,
+        4.42,
+        -297.95
+      ],
+      "area_m2": 278.22,
+      "height_m": 8.84,
+      "levels": 2.6,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gargi_courtyard_block_c",
+      "display_name": "Gargi Courtyard Block C",
+      "osm_id": "w361838511",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gargi",
+        "Girls Hostel"
+      ],
+      "lat": 23.8443556,
+      "lon": 91.4276925,
+      "position_gltf": [
+        396.336,
+        6.8,
+        -282.496
+      ],
+      "area_m2": 227.75,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_brahmaputra_residential_quarters",
+      "display_name": "Brahmaputra Residential Quarters",
+      "osm_id": "w361838512",
+      "category": "residential",
+      "is_named": true,
+      "aliases": [
+        "Brahmaputra",
+        "Quarters",
+        "Residential"
+      ],
+      "lat": 23.8425092,
+      "lon": 91.4303033,
+      "position_gltf": [
+        662.169,
+        3.4,
+        -78.395
+      ],
+      "area_m2": 787.23,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_west_barracks_north",
+      "display_name": "TSR Camp West Barracks (North)",
+      "osm_id": "w361838513",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "Barrack"
+      ],
+      "lat": 23.8455412,
+      "lon": 91.4318722,
+      "position_gltf": [
+        821.916,
+        3.06,
+        -413.552
+      ],
+      "area_m2": 194.57,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_visvesvaraya_auditorium",
+      "display_name": "Visvesvaraya Auditorium",
+      "osm_id": "w361838514",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Visvesvaraya",
+        "Visvesvaraya Audi",
+        "Old Audi",
+        "Audi",
+        "Auditorium",
+        "Gym Khana",
+        "Seminar Hall",
+        "Canara Bank ATM"
+      ],
+      "lat": 23.8421911,
+      "lon": 91.4220068,
+      "position_gltf": [
+        -182.585,
+        4.25,
+        -43.232
+      ],
+      "area_m2": 1082.8,
+      "height_m": 8.5,
+      "levels": 2.5,
+      "height_source": "photo_audit",
+      "roof_type": "visvesvaraya_pitched_solar",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_quarter_guard",
+      "display_name": "TSR Camp Quarter Guard",
+      "osm_id": "w361838515",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "Quarter Guard"
+      ],
+      "lat": 23.845577,
+      "lon": 91.433525,
+      "position_gltf": [
+        990.204,
+        5.44,
+        -417.51
+      ],
+      "area_m2": 848.2,
+      "height_m": 10.88,
+      "levels": 3.2,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gargi_courtyard_block_b",
+      "display_name": "Gargi Courtyard Block B",
+      "osm_id": "w361838516",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gargi",
+        "Girls Hostel"
+      ],
+      "lat": 23.8446564,
+      "lon": 91.4278654,
+      "position_gltf": [
+        413.941,
+        6.8,
+        -315.746
+      ],
+      "area_m2": 237.34,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gargi_girls_hostel_south_wing",
+      "display_name": "Gargi Girls Hostel (South Wing)",
+      "osm_id": "w361838517",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gargi",
+        "Gargi South",
+        "Girls Hostel"
+      ],
+      "lat": 23.8442579,
+      "lon": 91.4287087,
+      "position_gltf": [
+        499.806,
+        5.95,
+        -271.696
+      ],
+      "area_m2": 555.37,
+      "height_m": 11.9,
+      "levels": 3.5,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_west_barracks_south",
+      "display_name": "TSR Camp West Barracks (South)",
+      "osm_id": "w361838518",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "Barrack"
+      ],
+      "lat": 23.845296,
+      "lon": 91.431877,
+      "position_gltf": [
+        822.404,
+        3.06,
+        -386.448
+      ],
+      "area_m2": 194.52,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_kv_old_sheds_former_school",
+      "display_name": "KV Old Sheds (Former School)",
+      "osm_id": "w361838519",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Old KV",
+        "KV Sheds",
+        "Kendriya Vidyalaya Old",
+        "KV NIT Agartala"
+      ],
+      "lat": 23.8423598,
+      "lon": 91.4184348,
+      "position_gltf": [
+        -546.287,
+        2.04,
+        -61.88
+      ],
+      "area_m2": 2003.14,
+      "height_m": 4.08,
+      "levels": 1.2,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838520",
+      "display_name": null,
+      "osm_id": "w361838520",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8441548,
+      "lon": 91.4325748,
+      "position_gltf": [
+        893.455,
+        3.06,
+        -260.3
+      ],
+      "area_m2": 127.61,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_health_centre_new_solar_wing",
+      "display_name": "Health Centre (New Solar Wing)",
+      "osm_id": "w361838521",
+      "category": "medical",
+      "is_named": true,
+      "aliases": [
+        "Health Centre",
+        "Hospital",
+        "New Hospital",
+        "Medical",
+        "Doctor"
+      ],
+      "lat": 23.8426062,
+      "lon": 91.4252005,
+      "position_gltf": [
+        142.6,
+        3.4,
+        -89.117
+      ],
+      "area_m2": 260.72,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_old_guest_house",
+      "display_name": "Old Guest House",
+      "osm_id": "w361838522",
+      "category": "residential",
+      "is_named": true,
+      "aliases": [
+        "Old Guest House",
+        "Guest House"
+      ],
+      "lat": 23.8430694,
+      "lon": 91.4262886,
+      "position_gltf": [
+        253.391,
+        3.4,
+        -140.319
+      ],
+      "area_m2": 353.14,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_faculty_quarters_2",
+      "display_name": "Faculty Quarters 2",
+      "osm_id": "w361838523",
+      "category": "residential",
+      "is_named": true,
+      "aliases": [
+        "Quarters 2",
+        "Faculty Quarters",
+        "Staff"
+      ],
+      "lat": 23.8460189,
+      "lon": 91.4303975,
+      "position_gltf": [
+        671.761,
+        3.4,
+        -466.357
+      ],
+      "area_m2": 465.22,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_hostel_annexe_shed",
+      "display_name": "Hostel Annexe Shed",
+      "osm_id": "w361838525",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Hostel Shed",
+        "Old Guest House Hostel"
+      ],
+      "lat": 23.8428993,
+      "lon": 91.4257791,
+      "position_gltf": [
+        201.513,
+        6.8,
+        -121.517
+      ],
+      "area_m2": 369.84,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_south_building",
+      "display_name": "TSR Camp South Building",
+      "osm_id": "w361838526",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp"
+      ],
+      "lat": 23.843351,
+      "lon": 91.4325611,
+      "position_gltf": [
+        892.06,
+        5.44,
+        -171.448
+      ],
+      "area_m2": 699.84,
+      "height_m": 10.88,
+      "levels": 3.2,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_east_barrack",
+      "display_name": "TSR Camp East Barrack",
+      "osm_id": "w361838527",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp"
+      ],
+      "lat": 23.8472497,
+      "lon": 91.4343692,
+      "position_gltf": [
+        1076.161,
+        3.06,
+        -602.41
+      ],
+      "area_m2": 231.35,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_aryabhatta_hostel_block_f",
+      "display_name": "Aryabhatta Hostel (Block F)",
+      "osm_id": "w361838528",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Aryabhatta F",
+        "ABH F"
+      ],
+      "lat": 23.8449194,
+      "lon": 91.4203598,
+      "position_gltf": [
+        -350.283,
+        6.8,
+        -344.818
+      ],
+      "area_m2": 1106.21,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_aryabhatta_hostel_block_e",
+      "display_name": "Aryabhatta Hostel (Block E)",
+      "osm_id": "w361838529",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Aryabhatta E",
+        "ABH E"
+      ],
+      "lat": 23.8444498,
+      "lon": 91.4202211,
+      "position_gltf": [
+        -364.405,
+        6.8,
+        -292.909
+      ],
+      "area_m2": 1122.96,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_aryabhatta_hostel_block_c_canara_bank",
+      "display_name": "Aryabhatta Hostel (Block C & Canara Bank)",
+      "osm_id": "w361838530",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Aryabhatta C",
+        "ABH C",
+        "Canara Bank Jirania",
+        "Bank"
+      ],
+      "lat": 23.8442067,
+      "lon": 91.4206917,
+      "position_gltf": [
+        -316.489,
+        6.8,
+        -266.037
+      ],
+      "area_m2": 1517.12,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_aryabhatta_hostel_block_a",
+      "display_name": "Aryabhatta Hostel (Block A)",
+      "osm_id": "w361838531",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Aryabhatta",
+        "ABH",
+        "Boys Hostel"
+      ],
+      "lat": 23.8449269,
+      "lon": 91.4208983,
+      "position_gltf": [
+        -295.453,
+        7.65,
+        -345.648
+      ],
+      "area_m2": 1467.59,
+      "height_m": 15.3,
+      "levels": 4.5,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gargi_girls_hostel_main_solar_wing",
+      "display_name": "Gargi Girls Hostel (Main Solar Wing)",
+      "osm_id": "w361838532",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gargi",
+        "Girls Hostel",
+        "GH"
+      ],
+      "lat": 23.844839,
+      "lon": 91.4282364,
+      "position_gltf": [
+        451.717,
+        5.95,
+        -335.931
+      ],
+      "area_m2": 2297.54,
+      "height_m": 11.9,
+      "levels": 3.5,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_hq_circular_drive",
+      "display_name": "TSR Camp HQ (Circular Drive)",
+      "osm_id": "w361838533",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR HQ",
+        "TSR Camp",
+        "Headquarters"
+      ],
+      "lat": 23.8451299,
+      "lon": 91.4336414,
+      "position_gltf": [
+        1002.056,
+        4.42,
+        -368.087
+      ],
+      "area_m2": 647.52,
+      "height_m": 8.84,
+      "levels": 2.6,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_zigzag_barracks",
+      "display_name": "TSR Camp Zigzag Barracks",
+      "osm_id": "w361838534",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "Barrack"
+      ],
+      "lat": 23.8475483,
+      "lon": 91.4335383,
+      "position_gltf": [
+        991.559,
+        5.44,
+        -635.417
+      ],
+      "area_m2": 1118.98,
+      "height_m": 10.88,
+      "levels": 3.2,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_dhalai_hostel",
+      "display_name": "Dhalai Hostel",
+      "osm_id": "w361838535",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Dhalai",
+        "Boys Hostel"
+      ],
+      "lat": 23.8449182,
+      "lon": 91.423099,
+      "position_gltf": [
+        -71.376,
+        6.8,
+        -344.686
+      ],
+      "area_m2": 794.62,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838536",
+      "display_name": null,
+      "osm_id": "w361838536",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8474879,
+      "lon": 91.4275984,
+      "position_gltf": [
+        386.755,
+        1.87,
+        -628.74
+      ],
+      "area_m2": 44.42,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838537",
+      "display_name": null,
+      "osm_id": "w361838537",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8443381,
+      "lon": 91.422631,
+      "position_gltf": [
+        -119.028,
+        3.06,
+        -280.562
+      ],
+      "area_m2": 87.58,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838538",
+      "display_name": null,
+      "osm_id": "w361838538",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8464531,
+      "lon": 91.4343101,
+      "position_gltf": [
+        1070.144,
+        3.06,
+        -514.354
+      ],
+      "area_m2": 115.98,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838540",
+      "display_name": null,
+      "osm_id": "w361838540",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8497063,
+      "lon": 91.4323644,
+      "position_gltf": [
+        872.032,
+        3.06,
+        -873.962
+      ],
+      "area_m2": 91.89,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838541",
+      "display_name": null,
+      "osm_id": "w361838541",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8442643,
+      "lon": 91.4249978,
+      "position_gltf": [
+        121.961,
+        1.87,
+        -272.404
+      ],
+      "area_m2": 42.22,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838542",
+      "display_name": null,
+      "osm_id": "w361838542",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8471868,
+      "lon": 91.431288,
+      "position_gltf": [
+        762.432,
+        1.87,
+        -595.457
+      ],
+      "area_m2": 36.88,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838543",
+      "display_name": null,
+      "osm_id": "w361838543",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8462068,
+      "lon": 91.4340666,
+      "position_gltf": [
+        1045.35,
+        1.87,
+        -487.128
+      ],
+      "area_m2": 49.4,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838544",
+      "display_name": null,
+      "osm_id": "w361838544",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8442732,
+      "lon": 91.4296578,
+      "position_gltf": [
+        596.444,
+        3.06,
+        -273.388
+      ],
+      "area_m2": 190.3,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838545",
+      "display_name": null,
+      "osm_id": "w361838545",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8468389,
+      "lon": 91.4336425,
+      "position_gltf": [
+        1002.168,
+        1.87,
+        -557
+      ],
+      "area_m2": 21.9,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_mannu_mess",
+      "display_name": "Mannu Mess",
+      "osm_id": "w361838546",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Mannu",
+        "Manu",
+        "Mannu Mess",
+        "Mess",
+        "Dining"
+      ],
+      "lat": 23.8471723,
+      "lon": 91.4277992,
+      "position_gltf": [
+        407.201,
+        2.55,
+        -593.854
+      ],
+      "area_m2": 522.82,
+      "height_m": 5.1,
+      "levels": 1.5,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838548",
+      "display_name": null,
+      "osm_id": "w361838548",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8436474,
+      "lon": 91.4321685,
+      "position_gltf": [
+        852.085,
+        3.06,
+        -204.212
+      ],
+      "area_m2": 105.7,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838549",
+      "display_name": null,
+      "osm_id": "w361838549",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8498323,
+      "lon": 91.4324577,
+      "position_gltf": [
+        881.531,
+        1.87,
+        -887.89
+      ],
+      "area_m2": 33.23,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838550",
+      "display_name": null,
+      "osm_id": "w361838550",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8447284,
+      "lon": 91.4338207,
+      "position_gltf": [
+        1020.313,
+        3.06,
+        -323.705
+      ],
+      "area_m2": 111.76,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838551",
+      "display_name": null,
+      "osm_id": "w361838551",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8465089,
+      "lon": 91.4354005,
+      "position_gltf": [
+        1181.169,
+        1.87,
+        -520.522
+      ],
+      "area_m2": 24.32,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838552",
+      "display_name": null,
+      "osm_id": "w361838552",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8478575,
+      "lon": 91.4326152,
+      "position_gltf": [
+        897.568,
+        3.06,
+        -669.596
+      ],
+      "area_m2": 115.52,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_nit_canteen_pavilion",
+      "display_name": "NIT Canteen Pavilion",
+      "osm_id": "w361838553",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "NIT Canteen",
+        "Snacks",
+        "Tea"
+      ],
+      "lat": 23.8400147,
+      "lon": 91.4208118,
+      "position_gltf": [
+        -304.26,
+        2.55,
+        197.347
+      ],
+      "area_m2": 71.14,
+      "height_m": 5.1,
+      "levels": 1.5,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838554",
+      "display_name": null,
+      "osm_id": "w361838554",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8440573,
+      "lon": 91.4295475,
+      "position_gltf": [
+        585.213,
+        1.87,
+        -249.522
+      ],
+      "area_m2": 47.86,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838555",
+      "display_name": null,
+      "osm_id": "w361838555",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8469885,
+      "lon": 91.4336301,
+      "position_gltf": [
+        1000.906,
+        3.06,
+        -573.537
+      ],
+      "area_m2": 124.72,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838556",
+      "display_name": null,
+      "osm_id": "w361838556",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8474775,
+      "lon": 91.4284966,
+      "position_gltf": [
+        478.21,
+        1.87,
+        -627.591
+      ],
+      "area_m2": 48.73,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838557",
+      "display_name": null,
+      "osm_id": "w361838557",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8426847,
+      "lon": 91.4235865,
+      "position_gltf": [
+        -21.739,
+        1.87,
+        -97.795
+      ],
+      "area_m2": 29.89,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838558",
+      "display_name": null,
+      "osm_id": "w361838558",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.849577,
+      "lon": 91.4325563,
+      "position_gltf": [
+        891.571,
+        1.87,
+        -859.67
+      ],
+      "area_m2": 43.03,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838559",
+      "display_name": null,
+      "osm_id": "w361838559",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.844806,
+      "lon": 91.4327402,
+      "position_gltf": [
+        910.296,
+        3.06,
+        -332.283
+      ],
+      "area_m2": 116.84,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838560",
+      "display_name": null,
+      "osm_id": "w361838560",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8460856,
+      "lon": 91.4352687,
+      "position_gltf": [
+        1167.749,
+        3.06,
+        -473.73
+      ],
+      "area_m2": 117.88,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838561",
+      "display_name": null,
+      "osm_id": "w361838561",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.843394,
+      "lon": 91.4297215,
+      "position_gltf": [
+        602.93,
+        3.06,
+        -176.201
+      ],
+      "area_m2": 203.32,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838562",
+      "display_name": null,
+      "osm_id": "w361838562",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8416258,
+      "lon": 91.4303383,
+      "position_gltf": [
+        665.733,
+        1.87,
+        19.256
+      ],
+      "area_m2": 25.99,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_kv_old_campus_wing_east",
+      "display_name": "KV Old Campus Wing (East)",
+      "osm_id": "w361838563",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Old KV",
+        "KV Sheds"
+      ],
+      "lat": 23.842379,
+      "lon": 91.4187405,
+      "position_gltf": [
+        -515.161,
+        6.8,
+        -64.003
+      ],
+      "area_m2": 278.77,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838564",
+      "display_name": null,
+      "osm_id": "w361838564",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8493826,
+      "lon": 91.4319649,
+      "position_gltf": [
+        831.354,
+        1.87,
+        -838.181
+      ],
+      "area_m2": 67.51,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838565",
+      "display_name": null,
+      "osm_id": "w361838565",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8437541,
+      "lon": 91.4298177,
+      "position_gltf": [
+        612.725,
+        3.06,
+        -216.006
+      ],
+      "area_m2": 207.32,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838566",
+      "display_name": null,
+      "osm_id": "w361838566",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.84386,
+      "lon": 91.4265622,
+      "position_gltf": [
+        281.249,
+        1.87,
+        -227.712
+      ],
+      "area_m2": 55.56,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838567",
+      "display_name": null,
+      "osm_id": "w361838567",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8438818,
+      "lon": 91.4251624,
+      "position_gltf": [
+        138.72,
+        1.87,
+        -230.122
+      ],
+      "area_m2": 68.88,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838569",
+      "display_name": null,
+      "osm_id": "w361838569",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8469225,
+      "lon": 91.4310454,
+      "position_gltf": [
+        737.73,
+        1.87,
+        -566.241
+      ],
+      "area_m2": 43.48,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838570",
+      "display_name": null,
+      "osm_id": "w361838570",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8449576,
+      "lon": 91.4333529,
+      "position_gltf": [
+        972.681,
+        3.06,
+        -349.041
+      ],
+      "area_m2": 123.13,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838571",
+      "display_name": null,
+      "osm_id": "w361838571",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8463,
+      "lon": 91.435227,
+      "position_gltf": [
+        1163.503,
+        1.87,
+        -497.43
+      ],
+      "area_m2": 33.33,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838572",
+      "display_name": null,
+      "osm_id": "w361838572",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8498389,
+      "lon": 91.4310378,
+      "position_gltf": [
+        736.956,
+        3.06,
+        -888.62
+      ],
+      "area_m2": 99.5,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838573",
+      "display_name": null,
+      "osm_id": "w361838573",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8439479,
+      "lon": 91.4297519,
+      "position_gltf": [
+        606.025,
+        3.06,
+        -237.429
+      ],
+      "area_m2": 130.83,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_laser_lab_m_tech_canteen",
+      "display_name": "Laser Lab & M.Tech Canteen",
+      "osm_id": "w361838574",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Laser Lab",
+        "M.Tech Canteen",
+        "Lab",
+        "Canteen"
+      ],
+      "lat": 23.8410591,
+      "lon": 91.4201281,
+      "position_gltf": [
+        -373.875,
+        6.8,
+        81.899
+      ],
+      "area_m2": 135.03,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838575",
+      "display_name": null,
+      "osm_id": "w361838575",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8455128,
+      "lon": 91.4344906,
+      "position_gltf": [
+        1088.522,
+        1.87,
+        -410.413
+      ],
+      "area_m2": 49.58,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838576",
+      "display_name": null,
+      "osm_id": "w361838576",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8430622,
+      "lon": 91.4258742,
+      "position_gltf": [
+        211.196,
+        1.87,
+        -139.524
+      ],
+      "area_m2": 37.79,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838578",
+      "display_name": null,
+      "osm_id": "w361838578",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8428093,
+      "lon": 91.4262553,
+      "position_gltf": [
+        250,
+        3.06,
+        -111.568
+      ],
+      "area_m2": 83.71,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838579",
+      "display_name": null,
+      "osm_id": "w361838579",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8449639,
+      "lon": 91.4327442,
+      "position_gltf": [
+        910.703,
+        3.06,
+        -349.738
+      ],
+      "area_m2": 113.73,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838580",
+      "display_name": null,
+      "osm_id": "w361838580",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8449274,
+      "lon": 91.4345785,
+      "position_gltf": [
+        1097.472,
+        1.87,
+        -345.703
+      ],
+      "area_m2": 61.99,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838581",
+      "display_name": null,
+      "osm_id": "w361838581",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8439726,
+      "lon": 91.4295049,
+      "position_gltf": [
+        580.876,
+        1.87,
+        -240.159
+      ],
+      "area_m2": 26.68,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838582",
+      "display_name": null,
+      "osm_id": "w361838582",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8446083,
+      "lon": 91.42294,
+      "position_gltf": [
+        -87.566,
+        1.87,
+        -310.429
+      ],
+      "area_m2": 69.89,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838583",
+      "display_name": null,
+      "osm_id": "w361838583",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8453889,
+      "lon": 91.4227057,
+      "position_gltf": [
+        -111.422,
+        3.06,
+        -396.717
+      ],
+      "area_m2": 168.29,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838584",
+      "display_name": null,
+      "osm_id": "w361838584",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8498657,
+      "lon": 91.4320023,
+      "position_gltf": [
+        835.162,
+        1.87,
+        -891.582
+      ],
+      "area_m2": 24.78,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838585",
+      "display_name": null,
+      "osm_id": "w361838585",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8467587,
+      "lon": 91.4345302,
+      "position_gltf": [
+        1092.554,
+        1.87,
+        -548.135
+      ],
+      "area_m2": 34.62,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838586",
+      "display_name": null,
+      "osm_id": "w361838586",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8440193,
+      "lon": 91.4325982,
+      "position_gltf": [
+        895.837,
+        1.87,
+        -245.321
+      ],
+      "area_m2": 23.74,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838587",
+      "display_name": null,
+      "osm_id": "w361838587",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8452471,
+      "lon": 91.4345234,
+      "position_gltf": [
+        1091.862,
+        1.87,
+        -381.042
+      ],
+      "area_m2": 53.58,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838589",
+      "display_name": null,
+      "osm_id": "w361838589",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8454861,
+      "lon": 91.4227572,
+      "position_gltf": [
+        -106.178,
+        1.87,
+        -407.461
+      ],
+      "area_m2": 67.34,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838590",
+      "display_name": null,
+      "osm_id": "w361838590",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8495938,
+      "lon": 91.4319816,
+      "position_gltf": [
+        833.055,
+        1.87,
+        -861.527
+      ],
+      "area_m2": 59.45,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838592",
+      "display_name": null,
+      "osm_id": "w361838592",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8452742,
+      "lon": 91.4347636,
+      "position_gltf": [
+        1116.319,
+        1.87,
+        -384.038
+      ],
+      "area_m2": 32.97,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838593",
+      "display_name": null,
+      "osm_id": "w361838593",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8465747,
+      "lon": 91.4346534,
+      "position_gltf": [
+        1105.099,
+        3.06,
+        -527.795
+      ],
+      "area_m2": 101.65,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838595",
+      "display_name": null,
+      "osm_id": "w361838595",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8421318,
+      "lon": 91.4306042,
+      "position_gltf": [
+        692.807,
+        3.06,
+        -36.677
+      ],
+      "area_m2": 110.33,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838596",
+      "display_name": null,
+      "osm_id": "w361838596",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8476039,
+      "lon": 91.4274899,
+      "position_gltf": [
+        375.707,
+        1.87,
+        -641.563
+      ],
+      "area_m2": 53.97,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_hostel_utility_block_north",
+      "display_name": "Hostel Utility Block (North)",
+      "osm_id": "w361838597",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Hostel"
+      ],
+      "lat": 23.8455052,
+      "lon": 91.4225719,
+      "position_gltf": [
+        -125.046,
+        6.8,
+        -409.573
+      ],
+      "area_m2": 236.33,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838598",
+      "display_name": null,
+      "osm_id": "w361838598",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8495197,
+      "lon": 91.432357,
+      "position_gltf": [
+        871.278,
+        1.87,
+        -853.336
+      ],
+      "area_m2": 76.99,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_monty_xerox_common_room",
+      "display_name": "Monty Xerox & Common Room",
+      "osm_id": "w361838601",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Monty",
+        "Monty Xerox",
+        "Print",
+        "Photocopy",
+        "Stationery"
+      ],
+      "lat": 23.8402057,
+      "lon": 91.4202403,
+      "position_gltf": [
+        -362.45,
+        2.04,
+        176.234
+      ],
+      "area_m2": 356.83,
+      "height_m": 4.08,
+      "levels": 1.2,
+      "height_source": "photo_audit",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_mannu_mess_annexe",
+      "display_name": "Mannu Mess Annexe",
+      "osm_id": "w361838602",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Mannu",
+        "Mess"
+      ],
+      "lat": 23.8472779,
+      "lon": 91.4279065,
+      "position_gltf": [
+        418.126,
+        2.55,
+        -605.527
+      ],
+      "area_m2": 181.54,
+      "height_m": 5.1,
+      "levels": 1.5,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_dhalai_mess_block",
+      "display_name": "Dhalai Mess Block",
+      "osm_id": "w361838603",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Dhalai",
+        "Mess"
+      ],
+      "lat": 23.8447852,
+      "lon": 91.4226755,
+      "position_gltf": [
+        -114.497,
+        2.55,
+        -329.984
+      ],
+      "area_m2": 335.18,
+      "height_m": 5.1,
+      "levels": 1.5,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838605",
+      "display_name": null,
+      "osm_id": "w361838605",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8434239,
+      "lon": 91.4321113,
+      "position_gltf": [
+        846.261,
+        3.06,
+        -179.506
+      ],
+      "area_m2": 103.84,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838606",
+      "display_name": null,
+      "osm_id": "w361838606",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8498307,
+      "lon": 91.4322525,
+      "position_gltf": [
+        860.638,
+        1.87,
+        -887.714
+      ],
+      "area_m2": 42.52,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838607",
+      "display_name": null,
+      "osm_id": "w361838607",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8442556,
+      "lon": 91.423991,
+      "position_gltf": [
+        19.448,
+        1.87,
+        -271.442
+      ],
+      "area_m2": 39.19,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838608",
+      "display_name": null,
+      "osm_id": "w361838608",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8473298,
+      "lon": 91.4307926,
+      "position_gltf": [
+        711.99,
+        3.06,
+        -611.264
+      ],
+      "area_m2": 152.03,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838609",
+      "display_name": null,
+      "osm_id": "w361838609",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8472077,
+      "lon": 91.4341211,
+      "position_gltf": [
+        1050.9,
+        3.06,
+        -597.767
+      ],
+      "area_m2": 118.46,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838610",
+      "display_name": null,
+      "osm_id": "w361838610",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8462754,
+      "lon": 91.4345675,
+      "position_gltf": [
+        1096.352,
+        1.87,
+        -494.711
+      ],
+      "area_m2": 59.08,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838611",
+      "display_name": null,
+      "osm_id": "w361838611",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8477386,
+      "lon": 91.4326664,
+      "position_gltf": [
+        902.781,
+        1.87,
+        -656.453
+      ],
+      "area_m2": 34.26,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838612",
+      "display_name": null,
+      "osm_id": "w361838612",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8439975,
+      "lon": 91.4296249,
+      "position_gltf": [
+        593.094,
+        1.87,
+        -242.912
+      ],
+      "area_m2": 25.97,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838613",
+      "display_name": null,
+      "osm_id": "w361838613",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8468435,
+      "lon": 91.433557,
+      "position_gltf": [
+        993.463,
+        1.87,
+        -557.508
+      ],
+      "area_m2": 20.02,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838614",
+      "display_name": null,
+      "osm_id": "w361838614",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8473983,
+      "lon": 91.4283789,
+      "position_gltf": [
+        466.226,
+        1.87,
+        -618.836
+      ],
+      "area_m2": 42.89,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838615",
+      "display_name": null,
+      "osm_id": "w361838615",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8494305,
+      "lon": 91.4325807,
+      "position_gltf": [
+        894.055,
+        1.87,
+        -843.475
+      ],
+      "area_m2": 22.59,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838616",
+      "display_name": null,
+      "osm_id": "w361838616",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8436902,
+      "lon": 91.4281625,
+      "position_gltf": [
+        444.192,
+        3.06,
+        -208.943
+      ],
+      "area_m2": 125.45,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838617",
+      "display_name": null,
+      "osm_id": "w361838617",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8447682,
+      "lon": 91.4326029,
+      "position_gltf": [
+        896.316,
+        3.06,
+        -328.105
+      ],
+      "area_m2": 117.25,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838618",
+      "display_name": null,
+      "osm_id": "w361838618",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8445429,
+      "lon": 91.4333742,
+      "position_gltf": [
+        974.85,
+        3.06,
+        -303.2
+      ],
+      "area_m2": 117.63,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838619",
+      "display_name": null,
+      "osm_id": "w361838619",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.845929,
+      "lon": 91.4352618,
+      "position_gltf": [
+        1167.046,
+        3.06,
+        -456.42
+      ],
+      "area_m2": 127.88,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_10_battalion_tsr_park_office",
+      "display_name": "10 Battalion TSR Park Office",
+      "osm_id": "w361838620",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "10 Battalion",
+        "Tripura State Rifles"
+      ],
+      "lat": 23.8470155,
+      "lon": 91.4315,
+      "position_gltf": [
+        784.018,
+        3.06,
+        -576.521
+      ],
+      "area_m2": 115.65,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838621",
+      "display_name": null,
+      "osm_id": "w361838621",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8419229,
+      "lon": 91.4303937,
+      "position_gltf": [
+        671.374,
+        1.87,
+        -13.585
+      ],
+      "area_m2": 32.69,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_kv_old_campus_annex_south",
+      "display_name": "KV Old Campus Annex (South)",
+      "osm_id": "w361838622",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Old KV",
+        "KV Sheds"
+      ],
+      "lat": 23.8420259,
+      "lon": 91.4184614,
+      "position_gltf": [
+        -543.579,
+        6.8,
+        -24.971
+      ],
+      "area_m2": 332.56,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838623",
+      "display_name": null,
+      "osm_id": "w361838623",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8437845,
+      "lon": 91.4298946,
+      "position_gltf": [
+        620.555,
+        3.06,
+        -219.367
+      ],
+      "area_m2": 225.54,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838624",
+      "display_name": null,
+      "osm_id": "w361838624",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8470749,
+      "lon": 91.4335032,
+      "position_gltf": [
+        987.985,
+        3.06,
+        -583.087
+      ],
+      "area_m2": 110.88,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838625",
+      "display_name": null,
+      "osm_id": "w361838625",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8476336,
+      "lon": 91.4285632,
+      "position_gltf": [
+        484.991,
+        1.87,
+        -644.846
+      ],
+      "area_m2": 44.99,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838626",
+      "display_name": null,
+      "osm_id": "w361838626",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8474581,
+      "lon": 91.4332572,
+      "position_gltf": [
+        962.937,
+        1.87,
+        -625.446
+      ],
+      "area_m2": 26.97,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838627",
+      "display_name": null,
+      "osm_id": "w361838627",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8449477,
+      "lon": 91.4270616,
+      "position_gltf": [
+        332.098,
+        3.06,
+        -347.947
+      ],
+      "area_m2": 131.87,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838628",
+      "display_name": null,
+      "osm_id": "w361838628",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8437792,
+      "lon": 91.4252231,
+      "position_gltf": [
+        144.901,
+        1.87,
+        -218.781
+      ],
+      "area_m2": 53.61,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838629",
+      "display_name": null,
+      "osm_id": "w361838629",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.84915,
+      "lon": 91.4328606,
+      "position_gltf": [
+        922.555,
+        1.87,
+        -812.469
+      ],
+      "area_m2": 44.25,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838630",
+      "display_name": null,
+      "osm_id": "w361838630",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.846434,
+      "lon": 91.4310323,
+      "position_gltf": [
+        736.396,
+        1.87,
+        -512.242
+      ],
+      "area_m2": 23.7,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838631",
+      "display_name": null,
+      "osm_id": "w361838631",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8448144,
+      "lon": 91.4328965,
+      "position_gltf": [
+        926.21,
+        3.06,
+        -333.212
+      ],
+      "area_m2": 106.63,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838632",
+      "display_name": null,
+      "osm_id": "w361838632",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8461305,
+      "lon": 91.4349859,
+      "position_gltf": [
+        1138.954,
+        1.87,
+        -478.693
+      ],
+      "area_m2": 58.81,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838633",
+      "display_name": null,
+      "osm_id": "w361838633",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8493669,
+      "lon": 91.4317288,
+      "position_gltf": [
+        807.314,
+        1.87,
+        -836.445
+      ],
+      "area_m2": 66.81,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838634",
+      "display_name": null,
+      "osm_id": "w361838634",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8437327,
+      "lon": 91.4297306,
+      "position_gltf": [
+        603.857,
+        3.06,
+        -213.641
+      ],
+      "area_m2": 121.13,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838635",
+      "display_name": null,
+      "osm_id": "w361838635",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8452774,
+      "lon": 91.4342243,
+      "position_gltf": [
+        1061.408,
+        1.87,
+        -384.392
+      ],
+      "area_m2": 67.81,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838637",
+      "display_name": null,
+      "osm_id": "w361838637",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8450328,
+      "lon": 91.4338092,
+      "position_gltf": [
+        1019.142,
+        3.06,
+        -357.354
+      ],
+      "area_m2": 119.35,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838638",
+      "display_name": null,
+      "osm_id": "w361838638",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8495854,
+      "lon": 91.431717,
+      "position_gltf": [
+        806.113,
+        3.06,
+        -860.598
+      ],
+      "area_m2": 167.85,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838639",
+      "display_name": null,
+      "osm_id": "w361838639",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8437673,
+      "lon": 91.4296257,
+      "position_gltf": [
+        593.176,
+        3.06,
+        -217.465
+      ],
+      "area_m2": 238.01,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_m_tech_building",
+      "display_name": "M.Tech Building",
+      "osm_id": "w361838640",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "M.Tech",
+        "MTech",
+        "PG Block",
+        "Post Graduate"
+      ],
+      "lat": 23.8412238,
+      "lon": 91.4202068,
+      "position_gltf": [
+        -365.861,
+        6.8,
+        63.693
+      ],
+      "area_m2": 564.59,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838641",
+      "display_name": null,
+      "osm_id": "w361838641",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8455166,
+      "lon": 91.4343981,
+      "position_gltf": [
+        1079.104,
+        1.87,
+        -410.833
+      ],
+      "area_m2": 36.1,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838643",
+      "display_name": null,
+      "osm_id": "w361838643",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8427148,
+      "lon": 91.4259793,
+      "position_gltf": [
+        221.897,
+        1.87,
+        -101.122
+      ],
+      "area_m2": 62.83,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838644",
+      "display_name": null,
+      "osm_id": "w361838644",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8453274,
+      "lon": 91.4227383,
+      "position_gltf": [
+        -108.103,
+        3.06,
+        -389.919
+      ],
+      "area_m2": 158.6,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838645",
+      "display_name": null,
+      "osm_id": "w361838645",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8497615,
+      "lon": 91.4317355,
+      "position_gltf": [
+        807.997,
+        1.87,
+        -880.064
+      ],
+      "area_m2": 73.67,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838646",
+      "display_name": null,
+      "osm_id": "w361838646",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8470089,
+      "lon": 91.4353722,
+      "position_gltf": [
+        1178.287,
+        3.06,
+        -575.792
+      ],
+      "area_m2": 105.49,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838647",
+      "display_name": null,
+      "osm_id": "w361838647",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8450364,
+      "lon": 91.4345782,
+      "position_gltf": [
+        1097.442,
+        1.87,
+        -357.752
+      ],
+      "area_m2": 64.38,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838649",
+      "display_name": null,
+      "osm_id": "w361838649",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8455131,
+      "lon": 91.4340676,
+      "position_gltf": [
+        1045.452,
+        3.06,
+        -410.446
+      ],
+      "area_m2": 130.64,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838650",
+      "display_name": null,
+      "osm_id": "w361838650",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.84339,
+      "lon": 91.4296477,
+      "position_gltf": [
+        595.416,
+        3.06,
+        -175.759
+      ],
+      "area_m2": 171.19,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838651",
+      "display_name": null,
+      "osm_id": "w361838651",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8454611,
+      "lon": 91.422892,
+      "position_gltf": [
+        -92.453,
+        3.06,
+        -404.698
+      ],
+      "area_m2": 99.13,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838652",
+      "display_name": null,
+      "osm_id": "w361838652",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8498036,
+      "lon": 91.4319148,
+      "position_gltf": [
+        826.253,
+        1.87,
+        -884.718
+      ],
+      "area_m2": 46.77,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838653",
+      "display_name": null,
+      "osm_id": "w361838653",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8469507,
+      "lon": 91.434498,
+      "position_gltf": [
+        1089.276,
+        3.06,
+        -569.358
+      ],
+      "area_m2": 125.75,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838654",
+      "display_name": null,
+      "osm_id": "w361838654",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8452067,
+      "lon": 91.4348162,
+      "position_gltf": [
+        1121.675,
+        1.87,
+        -376.577
+      ],
+      "area_m2": 31.32,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838655",
+      "display_name": null,
+      "osm_id": "w361838655",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.841978,
+      "lon": 91.4307243,
+      "position_gltf": [
+        705.036,
+        3.06,
+        -19.676
+      ],
+      "area_m2": 157.59,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838656",
+      "display_name": null,
+      "osm_id": "w361838656",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8480979,
+      "lon": 91.4280562,
+      "position_gltf": [
+        433.368,
+        1.87,
+        -696.17
+      ],
+      "area_m2": 50.83,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838657",
+      "display_name": null,
+      "osm_id": "w361838657",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8455844,
+      "lon": 91.4226563,
+      "position_gltf": [
+        -116.452,
+        3.06,
+        -418.328
+      ],
+      "area_m2": 125.09,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_main_academic_building",
+      "display_name": "Main Academic Building",
+      "osm_id": "w361838658",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Main Building",
+        "Old Academic",
+        "HOD Production",
+        "Production",
+        "T&P Office",
+        "NIDHI iTBI",
+        "NIT Canteen",
+        "Mechanical",
+        "ME",
+        "NITA"
+      ],
+      "lat": 23.840254,
+      "lon": 91.4208316,
+      "position_gltf": [
+        -302.244,
+        6.8,
+        170.895
+      ],
+      "area_m2": 3875.06,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_central_workshop",
+      "display_name": "Central Workshop",
+      "osm_id": "w361838659",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Workshop",
+        "Mechanical",
+        "ME",
+        "Production",
+        "Machine Shop"
+      ],
+      "lat": 23.8418345,
+      "lon": 91.4202119,
+      "position_gltf": [
+        -365.342,
+        6.8,
+        -3.814
+      ],
+      "area_m2": 4423.01,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_gomati_hostel_iiita",
+      "display_name": "Gomati Hostel (IIITA)",
+      "osm_id": "w361838660",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Gomati",
+        "IIIT Hostel",
+        "IIITA"
+      ],
+      "lat": 23.8437785,
+      "lon": 91.4239159,
+      "position_gltf": [
+        11.801,
+        6.8,
+        -218.703
+      ],
+      "area_m2": 1965.68,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838661",
+      "display_name": null,
+      "osm_id": "w361838661",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8452853,
+      "lon": 91.4343813,
+      "position_gltf": [
+        1077.393,
+        3.06,
+        -385.265
+      ],
+      "area_m2": 117.05,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_hostel_utility_block_west",
+      "display_name": "Hostel Utility Block (West)",
+      "osm_id": "w361838663",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Hostel"
+      ],
+      "lat": 23.8452812,
+      "lon": 91.4225291,
+      "position_gltf": [
+        -129.404,
+        6.8,
+        -384.812
+      ],
+      "area_m2": 197.35,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838664",
+      "display_name": null,
+      "osm_id": "w361838664",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8477517,
+      "lon": 91.4285804,
+      "position_gltf": [
+        486.743,
+        3.06,
+        -657.901
+      ],
+      "area_m2": 103.78,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838667",
+      "display_name": null,
+      "osm_id": "w361838667",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8434522,
+      "lon": 91.4319666,
+      "position_gltf": [
+        831.527,
+        1.87,
+        -182.634
+      ],
+      "area_m2": 76.05,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838668",
+      "display_name": null,
+      "osm_id": "w361838668",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8440645,
+      "lon": 91.4329354,
+      "position_gltf": [
+        930.171,
+        1.87,
+        -250.318
+      ],
+      "area_m2": 54.48,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_old_central_library_nita_canteen",
+      "display_name": "Old Central Library & NITA Canteen",
+      "osm_id": "w361838670",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Old Library",
+        "Old Central Library",
+        "NITA Canteen",
+        "Canteen"
+      ],
+      "lat": 23.8398626,
+      "lon": 91.4204652,
+      "position_gltf": [
+        -339.551,
+        4.25,
+        214.16
+      ],
+      "area_m2": 719.17,
+      "height_m": 8.5,
+      "levels": 2.5,
+      "height_source": "photo_audit",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_maa_cafeteria_virtual_classroom",
+      "display_name": "Maa Cafeteria & Virtual Classroom",
+      "osm_id": "w361838671",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Maa Cafeteria",
+        "Virtual Classroom",
+        "Cafeteria",
+        "PNB",
+        "PNB ATM",
+        "Food"
+      ],
+      "lat": 23.841338,
+      "lon": 91.4222423,
+      "position_gltf": [
+        -158.606,
+        3.74,
+        51.069
+      ],
+      "area_m2": 845.24,
+      "height_m": 7.48,
+      "levels": 2.2,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838672",
+      "display_name": null,
+      "osm_id": "w361838672",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8432867,
+      "lon": 91.4320711,
+      "position_gltf": [
+        842.168,
+        3.06,
+        -164.34
+      ],
+      "area_m2": 124.28,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838673",
+      "display_name": null,
+      "osm_id": "w361838673",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8453087,
+      "lon": 91.4268703,
+      "position_gltf": [
+        312.62,
+        4.42,
+        -387.852
+      ],
+      "area_m2": 286.25,
+      "height_m": 8.84,
+      "levels": 2.6,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_central_hall",
+      "display_name": "TSR Camp Central Hall",
+      "osm_id": "w361838674",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "Hall"
+      ],
+      "lat": 23.8455271,
+      "lon": 91.4326461,
+      "position_gltf": [
+        900.714,
+        5.44,
+        -411.994
+      ],
+      "area_m2": 704.5,
+      "height_m": 10.88,
+      "levels": 3.2,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838675",
+      "display_name": null,
+      "osm_id": "w361838675",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8472441,
+      "lon": 91.4346408,
+      "position_gltf": [
+        1103.816,
+        3.06,
+        -601.791
+      ],
+      "area_m2": 85.42,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_dhalai_hostel_annexe",
+      "display_name": "Dhalai Hostel Annexe",
+      "osm_id": "w361838677",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Dhalai",
+        "Hostel"
+      ],
+      "lat": 23.8452469,
+      "lon": 91.4228004,
+      "position_gltf": [
+        -101.78,
+        6.8,
+        -381.02
+      ],
+      "area_m2": 376.93,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838678",
+      "display_name": null,
+      "osm_id": "w361838678",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8497752,
+      "lon": 91.4316134,
+      "position_gltf": [
+        795.564,
+        1.87,
+        -881.579
+      ],
+      "area_m2": 57.45,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838679",
+      "display_name": null,
+      "osm_id": "w361838679",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8446862,
+      "lon": 91.4265201,
+      "position_gltf": [
+        276.962,
+        1.87,
+        -319.041
+      ],
+      "area_m2": 72.47,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838680",
+      "display_name": null,
+      "osm_id": "w361838680",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8446937,
+      "lon": 91.4333664,
+      "position_gltf": [
+        974.056,
+        3.06,
+        -319.87
+      ],
+      "area_m2": 117.88,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838681",
+      "display_name": null,
+      "osm_id": "w361838681",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8464489,
+      "lon": 91.4348044,
+      "position_gltf": [
+        1120.474,
+        3.06,
+        -513.889
+      ],
+      "area_m2": 108.13,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838682",
+      "display_name": null,
+      "osm_id": "w361838682",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8463189,
+      "lon": 91.4350152,
+      "position_gltf": [
+        1141.937,
+        3.06,
+        -499.519
+      ],
+      "area_m2": 121.45,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838683",
+      "display_name": null,
+      "osm_id": "w361838683",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.849028,
+      "lon": 91.431617,
+      "position_gltf": [
+        795.931,
+        3.06,
+        -798.983
+      ],
+      "area_m2": 142.61,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838684",
+      "display_name": null,
+      "osm_id": "w361838684",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8464713,
+      "lon": 91.4341604,
+      "position_gltf": [
+        1054.901,
+        3.06,
+        -516.366
+      ],
+      "area_m2": 116.41,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838685",
+      "display_name": null,
+      "osm_id": "w361838685",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8486453,
+      "lon": 91.4317862,
+      "position_gltf": [
+        813.159,
+        3.06,
+        -756.679
+      ],
+      "area_m2": 142.61,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838686",
+      "display_name": null,
+      "osm_id": "w361838686",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8424535,
+      "lon": 91.4234823,
+      "position_gltf": [
+        -32.348,
+        1.87,
+        -72.238
+      ],
+      "area_m2": 40.46,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838687",
+      "display_name": null,
+      "osm_id": "w361838687",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8440297,
+      "lon": 91.4250678,
+      "position_gltf": [
+        129.088,
+        3.06,
+        -246.471
+      ],
+      "area_m2": 198.72,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838688",
+      "display_name": null,
+      "osm_id": "w361838688",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8471583,
+      "lon": 91.4313969,
+      "position_gltf": [
+        773.52,
+        3.06,
+        -592.306
+      ],
+      "area_m2": 118.26,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838689",
+      "display_name": null,
+      "osm_id": "w361838689",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8426378,
+      "lon": 91.4237046,
+      "position_gltf": [
+        -9.714,
+        1.87,
+        -92.61
+      ],
+      "area_m2": 54.72,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838690",
+      "display_name": null,
+      "osm_id": "w361838690",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8441708,
+      "lon": 91.4299038,
+      "position_gltf": [
+        621.492,
+        1.87,
+        -262.068
+      ],
+      "area_m2": 31.97,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838691",
+      "display_name": null,
+      "osm_id": "w361838691",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8465827,
+      "lon": 91.4338869,
+      "position_gltf": [
+        1027.053,
+        3.06,
+        -528.68
+      ],
+      "area_m2": 127.35,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_old_howrah_hostel",
+      "display_name": "Old Howrah Hostel",
+      "osm_id": "w361838692",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Howrah",
+        "Old Howrah",
+        "Hostel"
+      ],
+      "lat": 23.8459879,
+      "lon": 91.4244158,
+      "position_gltf": [
+        62.701,
+        5.1,
+        -462.93
+      ],
+      "area_m2": 395.84,
+      "height_m": 10.2,
+      "levels": 3,
+      "height_source": "photo_audit",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838693",
+      "display_name": null,
+      "osm_id": "w361838693",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8492281,
+      "lon": 91.4316182,
+      "position_gltf": [
+        796.053,
+        3.06,
+        -821.102
+      ],
+      "area_m2": 142.63,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838695",
+      "display_name": null,
+      "osm_id": "w361838695",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8440359,
+      "lon": 91.4266517,
+      "position_gltf": [
+        290.362,
+        3.06,
+        -247.156
+      ],
+      "area_m2": 127.85,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838696",
+      "display_name": null,
+      "osm_id": "w361838696",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8488377,
+      "lon": 91.4316262,
+      "position_gltf": [
+        796.868,
+        3.06,
+        -777.947
+      ],
+      "area_m2": 142.65,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838697",
+      "display_name": null,
+      "osm_id": "w361838697",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8416022,
+      "lon": 91.4305247,
+      "position_gltf": [
+        684.712,
+        3.06,
+        21.865
+      ],
+      "area_m2": 217.32,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838698",
+      "display_name": null,
+      "osm_id": "w361838698",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8449948,
+      "lon": 91.4328805,
+      "position_gltf": [
+        924.581,
+        3.06,
+        -353.153
+      ],
+      "area_m2": 115.8,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838699",
+      "display_name": null,
+      "osm_id": "w361838699",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.843407,
+      "lon": 91.4295788,
+      "position_gltf": [
+        588.4,
+        3.06,
+        -177.638
+      ],
+      "area_m2": 195.09,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838700",
+      "display_name": null,
+      "osm_id": "w361838700",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8486461,
+      "lon": 91.4316285,
+      "position_gltf": [
+        797.102,
+        3.06,
+        -756.768
+      ],
+      "area_m2": 142.66,
+      "height_m": 6.12,
+      "levels": 1.8,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_sharmila_groceries_shop",
+      "display_name": "Sharmila Groceries Shop",
+      "osm_id": "w361838701",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Sharmila",
+        "Grocery",
+        "Gate 3 Shop",
+        "Super Market"
+      ],
+      "lat": 23.8496726,
+      "lon": 91.4321307,
+      "position_gltf": [
+        848.236,
+        2.21,
+        -870.237
+      ],
+      "area_m2": 158.13,
+      "height_m": 4.42,
+      "levels": 1.3,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_unnamed_w361838702",
+      "display_name": null,
+      "osm_id": "w361838702",
+      "category": "other",
+      "is_named": false,
+      "aliases": [],
+      "lat": 23.8496976,
+      "lon": 91.4320076,
+      "position_gltf": [
+        835.702,
+        1.87,
+        -873.001
+      ],
+      "area_m2": 66.88,
+      "height_m": 3.74,
+      "levels": 1.1,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_iiit_agartala_cse_department",
+      "display_name": "IIIT Agartala & CSE Department",
+      "osm_id": "w1544302853",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "CSE",
+        "Computer Science",
+        "IIIT",
+        "IIIT Agartala",
+        "IIITA",
+        "GDSC",
+        "RIC Center",
+        "E-CELL",
+        "CS Dept",
+        "Coding"
+      ],
+      "lat": 23.8408394,
+      "lon": 91.4236913,
+      "position_gltf": [
+        -11.068,
+        6.8,
+        106.185
+      ],
+      "area_m2": 3473.34,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_golden_jubilee_knowledge_centre_central_library",
+      "display_name": "Golden Jubilee Knowledge Centre (Central Library)",
+      "osm_id": "w1544302854",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "KC",
+        "Knowledge Centre",
+        "Knowledge Center",
+        "Library",
+        "Central Library",
+        "Golden Jubilee",
+        "Digital Library",
+        "MHSS",
+        "Management",
+        "MBA",
+        "Humanities"
+      ],
+      "lat": 23.8412849,
+      "lon": 91.4243625,
+      "position_gltf": [
+        57.274,
+        5.95,
+        56.939
+      ],
+      "area_m2": 3142.83,
+      "height_m": 11.9,
+      "levels": 3.5,
+      "height_source": "photo_audit",
+      "roof_type": "flat_gold_dome",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_civil_engineering_som_building",
+      "display_name": "Civil Engineering & SOM Building",
+      "osm_id": "w1544302855",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Civil",
+        "CE Dept",
+        "Civil Building",
+        "SOM",
+        "School of Management"
+      ],
+      "lat": 23.8428044,
+      "lon": 91.4220205,
+      "position_gltf": [
+        -181.19,
+        6.8,
+        -111.026
+      ],
+      "area_m2": 3661.22,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_administrative_block_ab1",
+      "display_name": "Administrative Block (AB1)",
+      "osm_id": "w1544302856",
+      "category": "admin",
+      "is_named": true,
+      "aliases": [
+        "Admin",
+        "Admin Block",
+        "Administrative Building",
+        "Director Office",
+        "Registrar",
+        "Dean",
+        "AB1",
+        "Academic Block 1",
+        "T&P",
+        "Placement",
+        "SBI ATM"
+      ],
+      "lat": 23.8402922,
+      "lon": 91.4216264,
+      "position_gltf": [
+        -221.317,
+        6.8,
+        166.672
+      ],
+      "area_m2": 2179.58,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "flat_portico",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_sac_academic_block_2_m_sc_building",
+      "display_name": "SAC, Academic Block 2 & M.Sc. Building",
+      "osm_id": "w1544302857",
+      "category": "sports",
+      "is_named": true,
+      "aliases": [
+        "SAC",
+        "Student Activity Centre",
+        "AB2",
+        "Academic Block 2",
+        "Admin B",
+        "M.Sc Building",
+        "MSc",
+        "CDAC",
+        "C-DAC Lab",
+        "Fine Arts Club"
+      ],
+      "lat": 23.8408464,
+      "lon": 91.4209857,
+      "position_gltf": [
+        -286.553,
+        5.44,
+        105.411
+      ],
+      "area_m2": 1651.3,
+      "height_m": 10.88,
+      "levels": 3.2,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_ece_canteen_coffee_house",
+      "display_name": "ECE Canteen & Coffee House",
+      "osm_id": "w1544302858",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "ECE Canteen",
+        "Coffee House",
+        "Coffee Housezdsa",
+        "ZDSA",
+        "Cafe",
+        "Tea",
+        "Snacks"
+      ],
+      "lat": 23.839721,
+      "lon": 91.4236052,
+      "position_gltf": [
+        -19.835,
+        2.55,
+        229.813
+      ],
+      "area_m2": 63.21,
+      "height_m": 5.1,
+      "levels": 1.5,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_cse_saina_canteen",
+      "display_name": "CSE & Saina Canteen",
+      "osm_id": "w1544302859",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "CSE Canteen",
+        "Saina Canteen",
+        "Saina",
+        "Cafe",
+        "Tea",
+        "Snacks"
+      ],
+      "lat": 23.8403168,
+      "lon": 91.4236028,
+      "position_gltf": [
+        -20.079,
+        2.55,
+        163.953
+      ],
+      "area_m2": 33.82,
+      "height_m": 5.1,
+      "levels": 1.5,
+      "height_source": "category_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_new_auditorium",
+      "display_name": "New Auditorium",
+      "osm_id": "w1544302866",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "New Audi",
+        "Audi",
+        "Auditorium",
+        "Convocation Hall",
+        "Seminar Hall"
+      ],
+      "lat": 23.8415454,
+      "lon": 91.4213065,
+      "position_gltf": [
+        -253.889,
+        5.1,
+        28.143
+      ],
+      "area_m2": 1329.81,
+      "height_m": 10.2,
+      "levels": 3,
+      "height_source": "photo_audit",
+      "roof_type": "new_audi_fan_roof",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_rnt_hostel_central_mess_hub",
+      "display_name": "RNT Hostel (Central Mess & Hub)",
+      "osm_id": "w1544302874",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "RNT",
+        "RNT Hostel",
+        "RNT Mess",
+        "RNT Central Mess",
+        "Rabindranath Tagore",
+        "1st Year Hostel",
+        "First Year"
+      ],
+      "lat": 23.8454143,
+      "lon": 91.4249512,
+      "position_gltf": [
+        117.216,
+        4.25,
+        -399.525
+      ],
+      "area_m2": 3838.72,
+      "height_m": 8.5,
+      "levels": 2.5,
+      "height_source": "photo_audit",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_aryabhatta_hostel_block_b_office",
+      "display_name": "Aryabhatta Hostel (Block B & Office)",
+      "osm_id": "w1544302875",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "Aryabhatta B",
+        "ABH B",
+        "Supervisor Office",
+        "Boys Hostel"
+      ],
+      "lat": 23.8447444,
+      "lon": 91.4214547,
+      "position_gltf": [
+        -238.8,
+        7.65,
+        -325.474
+      ],
+      "area_m2": 1589.65,
+      "height_m": 15.3,
+      "levels": 4.5,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_guest_house",
+      "display_name": "Guest House",
+      "osm_id": "w1544302876",
+      "category": "residential",
+      "is_named": true,
+      "aliases": [
+        "Guest House",
+        "VIP",
+        "Visitors",
+        "Lake View"
+      ],
+      "lat": 23.8411543,
+      "lon": 91.4277438,
+      "position_gltf": [
+        401.56,
+        4.25,
+        71.376
+      ],
+      "area_m2": 2303.15,
+      "height_m": 8.5,
+      "levels": 2.5,
+      "height_source": "photo_audit",
+      "roof_type": "pitched_terracotta",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_nit_agartala_shopping_complex",
+      "display_name": "NIT Agartala Shopping Complex",
+      "osm_id": "w1544302877",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Shopping Complex",
+        "Welcome Sizzler",
+        "Sizzler",
+        "Super Market",
+        "Market",
+        "Amul",
+        "Bank",
+        "Gate 3 Market"
+      ],
+      "lat": 23.8492793,
+      "lon": 91.4310681,
+      "position_gltf": [
+        740.042,
+        3.4,
+        -826.762
+      ],
+      "area_m2": 2512.76,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "photo_audit",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_new_building_science_block",
+      "display_name": "New Building & Science Block",
+      "osm_id": "r5385969",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "New Building",
+        "Science",
+        "Science Block",
+        "Physics",
+        "Chemistry",
+        "Rahul Canteen"
+      ],
+      "lat": 23.8407247,
+      "lon": 91.4202953,
+      "position_gltf": [
+        -356.85,
+        6.8,
+        118.864
+      ],
+      "area_m2": 1827.57,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "photo_audit",
+      "roof_type": "solar_flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_tsr_camp_courtyard_barracks",
+      "display_name": "TSR Camp Courtyard Barracks",
+      "osm_id": "r5385970",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "10 Battalion TSR",
+        "Barrack"
+      ],
+      "lat": 23.8467504,
+      "lon": 91.4332312,
+      "position_gltf": [
+        960.29,
+        6.8,
+        -547.217
+      ],
+      "area_m2": 1448.16,
+      "height_m": 13.6,
+      "levels": 4,
+      "height_source": "area_default",
+      "roof_type": "flat",
+      "source": "osm"
+    },
+    {
+      "mesh_name": "BLDG_rnt_hostel_nnw_tower",
+      "display_name": "RNT Hostel (NNW Radial Tower)",
+      "osm_id": "ext_rnt_nnw_tower",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "RNT",
+        "RNT Hostel",
+        "RNT North",
+        "RNT Block 5",
+        "Rabindranath Tagore"
+      ],
+      "lat": 23.846417,
+      "lon": 91.424695,
+      "position_gltf": [
+        91.129,
+        11.9,
+        -510.363
+      ],
+      "area_m2": 1332,
+      "height_m": 23.8,
+      "levels": 7,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_rnt_hostel_block_4",
+      "display_name": "RNT Hostel (Block 4 — East Wing)",
+      "osm_id": "ext_rnt_block_4",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "RNT",
+        "RNT Hostel",
+        "RNT Block 4",
+        "Block 4",
+        "Rabindranath Tagore"
+      ],
+      "lat": 23.845509,
+      "lon": 91.425849,
+      "position_gltf": [
+        208.63,
+        11.9,
+        -409.993
+      ],
+      "area_m2": 1088,
+      "height_m": 23.8,
+      "levels": 7,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_rnt_hostel_block_3",
+      "display_name": "RNT Hostel (Block 3 — West Wing)",
+      "osm_id": "ext_rnt_block_3_west",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "RNT",
+        "RNT Hostel",
+        "RNT Block 3",
+        "Block 3",
+        "Rabindranath Tagore"
+      ],
+      "lat": 23.84551,
+      "lon": 91.42412,
+      "position_gltf": [
+        32.583,
+        11.9,
+        -410.103
+      ],
+      "area_m2": 1054,
+      "height_m": 23.8,
+      "levels": 7,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_rnt_hostel_sw_wing",
+      "display_name": "RNT Hostel (SW Radial Wing)",
+      "osm_id": "ext_rnt_sw_wing",
+      "category": "hostels",
+      "is_named": true,
+      "aliases": [
+        "RNT",
+        "RNT Hostel",
+        "RNT Block 1",
+        "RNT SW",
+        "Rabindranath Tagore"
+      ],
+      "lat": 23.84512,
+      "lon": 91.42416,
+      "position_gltf": [
+        36.655,
+        11.05,
+        -366.993
+      ],
+      "area_m2": 928,
+      "height_m": 22.1,
+      "levels": 6.5,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_kv_nit_agartala_math_dept",
+      "display_name": "Kendriya Vidyalaya (KV) & Dept. of Mathematics",
+      "osm_id": "ext_kv_math_bldg",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "KV",
+        "KV Building",
+        "Kendriya Vidyalaya",
+        "Math",
+        "Maths",
+        "Maths Dept",
+        "Mathematics",
+        "Mathematics Department",
+        "Central School NITA",
+        "School"
+      ],
+      "lat": 23.84297,
+      "lon": 91.419055,
+      "position_gltf": [
+        -483.138,
+        5.1,
+        -129.332
+      ],
+      "area_m2": 2145.2,
+      "height_m": 10.2,
+      "levels": 3,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_sbi_nita_branch",
+      "display_name": "SBI NITA Branch",
+      "osm_id": "ext_sbi_nita",
+      "category": "admin",
+      "is_named": true,
+      "aliases": [
+        "SBI",
+        "State Bank",
+        "Bank",
+        "ATM",
+        "KV SBI"
+      ],
+      "lat": 23.84343,
+      "lon": 91.41914,
+      "position_gltf": [
+        -474.484,
+        3.4,
+        -180.18
+      ],
+      "area_m2": 448,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_india_post_nita",
+      "display_name": "India Post NIT Agartala",
+      "osm_id": "ext_india_post",
+      "category": "admin",
+      "is_named": true,
+      "aliases": [
+        "Post Office",
+        "India Post",
+        "Mail",
+        "Courier",
+        "Speed Post"
+      ],
+      "lat": 23.84355,
+      "lon": 91.419288,
+      "position_gltf": [
+        -459.414,
+        2.55,
+        -193.445
+      ],
+      "area_m2": 143,
+      "height_m": 5.1,
+      "levels": 1.5,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_bj_square_zone_p",
+      "display_name": "B. J. Square (Zone P Complex)",
+      "osm_id": "ext_bj_square",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "BJ Square",
+        "B J Square",
+        "Zone P",
+        "Clover Building"
+      ],
+      "lat": 23.84177,
+      "lon": 91.423741,
+      "position_gltf": [
+        -6.007,
+        5.1,
+        3.316
+      ],
+      "area_m2": 2186.9,
+      "height_m": 10.2,
+      "levels": 3,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "bj_clover_caps",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_civil_workshop",
+      "display_name": "Civil Workshop",
+      "osm_id": "ext_civil_workshop",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Civil Workshop",
+        "Workshop",
+        "CE Lab",
+        "Concrete Lab"
+      ],
+      "lat": 23.838442,
+      "lon": 91.423365,
+      "position_gltf": [
+        -44.292,
+        3.74,
+        371.193
+      ],
+      "area_m2": 1472,
+      "height_m": 7.48,
+      "levels": 2.2,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_civil_workshop_vaulted_annex",
+      "display_name": "Civil Workshop Vaulted Annex",
+      "osm_id": "ext_civil_workshop_vaults",
+      "category": "academics",
+      "is_named": true,
+      "aliases": [
+        "Civil Workshop",
+        "Vaulted Hall",
+        "Lab",
+        "DT-3"
+      ],
+      "lat": 23.838116,
+      "lon": 91.42351,
+      "position_gltf": [
+        -29.528,
+        3.4,
+        407.229
+      ],
+      "area_m2": 1064,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "barrel_vaults_3",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_integrated_sports_indoor_hall",
+      "display_name": "Integrated Sports Complex (Main Hall)",
+      "osm_id": "ext_sports_ew_hall",
+      "category": "sports",
+      "is_named": true,
+      "aliases": [
+        "Sports Complex",
+        "ABV Sports Complex",
+        "Integrated Sport Complex",
+        "Indoor Stadium",
+        "Badminton",
+        "Gym",
+        "Basketball"
+      ],
+      "lat": 23.849284,
+      "lon": 91.426934,
+      "position_gltf": [
+        319.105,
+        4.76,
+        -827.281
+      ],
+      "area_m2": 2088,
+      "height_m": 9.52,
+      "levels": 2.8,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_integrated_sports_west_hall",
+      "display_name": "Integrated Sports Complex (West Hall)",
+      "osm_id": "ext_sports_ns_hall",
+      "category": "sports",
+      "is_named": true,
+      "aliases": [
+        "Sports Complex",
+        "Indoor Hall",
+        "ABV"
+      ],
+      "lat": 23.849225,
+      "lon": 91.42629,
+      "position_gltf": [
+        253.533,
+        4.42,
+        -820.76
+      ],
+      "area_m2": 1296,
+      "height_m": 8.84,
+      "levels": 2.6,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "pitched_terracotta",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_abv_sports_arena_dome",
+      "display_name": "Atal Bihari Vajpayee Sports Arena (Dome)",
+      "osm_id": "ext_sports_dome_arena",
+      "category": "sports",
+      "is_named": true,
+      "aliases": [
+        "ABV",
+        "Sports Complex",
+        "Arena",
+        "Dome",
+        "Indoor Stadium",
+        "Gym"
+      ],
+      "lat": 23.849068,
+      "lon": 91.427749,
+      "position_gltf": [
+        402.089,
+        4.76,
+        -803.405
+      ],
+      "area_m2": 2387.3,
+      "height_m": 9.52,
+      "levels": 2.8,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "arena_dome",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_integrated_sports_front_lobby",
+      "display_name": "Integrated Sports Complex (Reception Pavilion)",
+      "osm_id": "ext_sports_front_lobby",
+      "category": "sports",
+      "is_named": true,
+      "aliases": [
+        "Sports Complex",
+        "Integrated Sport Complex",
+        "ABV",
+        "Reception"
+      ],
+      "lat": 23.84884,
+      "lon": 91.42693,
+      "position_gltf": [
+        318.698,
+        3.2,
+        -778.202
+      ],
+      "area_m2": 1306.7,
+      "height_m": 6.4,
+      "levels": 1.8,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_stadium_west_stand",
+      "display_name": "Sports Ground West Stand (Bleacher)",
+      "osm_id": "ext_sports_west_bleacher",
+      "category": "sports",
+      "is_named": true,
+      "aliases": [
+        "Stadium",
+        "Gallery",
+        "Bleacher",
+        "Pavilion",
+        "Sports Ground"
+      ],
+      "lat": 23.849475,
+      "lon": 91.424849,
+      "position_gltf": [
+        106.81,
+        3.2,
+        -848.395
+      ],
+      "area_m2": 672,
+      "height_m": 6.4,
+      "levels": 1.8,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_nita_canteen_south_shed",
+      "display_name": "NITA Canteen South Shed",
+      "osm_id": "ext_nita_canteen_shed",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Canteen",
+        "NITA Canteen",
+        "Snacks",
+        "Tea"
+      ],
+      "lat": 23.839635,
+      "lon": 91.421031,
+      "position_gltf": [
+        -281.941,
+        2.1,
+        239.319
+      ],
+      "area_m2": 384,
+      "height_m": 4.2,
+      "levels": 1.2,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_ece_east_shed",
+      "display_name": "ECE East Utility Shed",
+      "osm_id": "ext_ece_east_shed",
+      "category": "other",
+      "is_named": true,
+      "aliases": [
+        "ECE Shed",
+        "Lab"
+      ],
+      "lat": 23.839214,
+      "lon": 91.42356,
+      "position_gltf": [
+        -24.437,
+        2.1,
+        285.856
+      ],
+      "area_m2": 280,
+      "height_m": 4.2,
+      "levels": 1.2,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "flat",
+      "source": "gmaps_satellite_trace"
+    },
+    {
+      "mesh_name": "BLDG_gate2_jhon_restaurant",
+      "display_name": "Jhon Restaurant",
+      "osm_id": "ext_g2_jhon",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Jhon",
+        "John Restaurant",
+        "Gate 2 Food",
+        "North Indian",
+        "Dinner",
+        "Market"
+      ],
+      "lat": 23.842314,
+      "lon": 91.417456,
+      "position_gltf": [
+        -645.949,
+        2.6,
+        -56.818
+      ],
+      "area_m2": 140,
+      "height_m": 5.2,
+      "levels": 1.4,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_bazar_samrat",
+      "display_name": "Bazar Samrat",
+      "osm_id": "ext_g2_bazar_samrat",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Bazar Samrat",
+        "Grocery",
+        "Gate 2 Market",
+        "Mart",
+        "Essentials"
+      ],
+      "lat": 23.8423128,
+      "lon": 91.4173651,
+      "position_gltf": [
+        -655.205,
+        2.3,
+        -56.685
+      ],
+      "area_m2": 99,
+      "height_m": 4.6,
+      "levels": 1.2,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_anisha_varieties",
+      "display_name": "Anisha Varieties",
+      "osm_id": "ext_g2_anisha",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Anisha",
+        "Bakery",
+        "Cake Shop",
+        "Gate 2 Market",
+        "Varieties"
+      ],
+      "lat": 23.842395,
+      "lon": 91.417245,
+      "position_gltf": [
+        -667.433,
+        2.25,
+        -65.771
+      ],
+      "area_m2": 80,
+      "height_m": 4.5,
+      "levels": 1.2,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_usha_juice_fastfood",
+      "display_name": "Usha Juice & Fastfood Point",
+      "osm_id": "ext_g2_usha",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Usha",
+        "Juice",
+        "Fast Food",
+        "Snacks",
+        "Gate 2 Market",
+        "Sankar Bazar"
+      ],
+      "lat": 23.842489,
+      "lon": 91.417101,
+      "position_gltf": [
+        -682.096,
+        2.4,
+        -76.162
+      ],
+      "area_m2": 117,
+      "height_m": 4.8,
+      "levels": 1.3,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_ganpati_stores",
+      "display_name": "Ganpati Stores",
+      "osm_id": "ext_g2_ganpati",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Ganpati",
+        "Cosmetics",
+        "Ayurvedic",
+        "General Store",
+        "Gate 2 Market"
+      ],
+      "lat": 23.8425585,
+      "lon": 91.4168864,
+      "position_gltf": [
+        -703.946,
+        2.5,
+        -83.845
+      ],
+      "area_m2": 108,
+      "height_m": 5,
+      "levels": 1.4,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_samosa_hub",
+      "display_name": "Uncle Aunty's Samosa Hub",
+      "osm_id": "ext_g2_samosa",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Samosa Hub",
+        "Uncle Aunty",
+        "Snacks",
+        "Tea",
+        "Gate 2"
+      ],
+      "lat": 23.8418074,
+      "lon": 91.4171609,
+      "position_gltf": [
+        -675.997,
+        2.1,
+        -0.818
+      ],
+      "area_m2": 80,
+      "height_m": 4.2,
+      "levels": 1.1,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_flavour_burst",
+      "display_name": "Flavour Burst",
+      "osm_id": "ext_g2_flavour",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Flavour Burst",
+        "Restaurant",
+        "Cafe",
+        "Gate 2 Market",
+        "Fast Food"
+      ],
+      "lat": 23.8418123,
+      "lon": 91.417295,
+      "position_gltf": [
+        -662.342,
+        2.4,
+        -1.36
+      ],
+      "area_m2": 108,
+      "height_m": 4.8,
+      "levels": 1.3,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_abhijit_das",
+      "display_name": "Abhijit Das Store",
+      "osm_id": "ext_g2_abhijit",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Abhijit",
+        "Student Shop",
+        "Gate 2"
+      ],
+      "lat": 23.84248,
+      "lon": 91.41699,
+      "position_gltf": [
+        -693.398,
+        2.1,
+        -75.167
+      ],
+      "area_m2": 72,
+      "height_m": 4.2,
+      "levels": 1.1,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_larima_hotel",
+      "display_name": "Larima Hotel & Restaurant",
+      "osm_id": "ext_g2_larima",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Larima",
+        "Hotel",
+        "Restaurant",
+        "Dhaba",
+        "NIT Road",
+        "Gate 2"
+      ],
+      "lat": 23.84374,
+      "lon": 91.415612,
+      "position_gltf": [
+        -833.706,
+        3.9,
+        -214.448
+      ],
+      "area_m2": 216,
+      "height_m": 7.8,
+      "levels": 2.2,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_ayesha_juice",
+      "display_name": "Ayesha Juice Parlour",
+      "osm_id": "ext_g2_ayesha",
+      "category": "food_canteen",
+      "is_named": true,
+      "aliases": [
+        "Ayesha",
+        "Juice",
+        "Parlour",
+        "Shake",
+        "Gate 2 Market"
+      ],
+      "lat": 23.8424674,
+      "lon": 91.4177972,
+      "position_gltf": [
+        -611.208,
+        2.2,
+        -73.774
+      ],
+      "area_m2": 88,
+      "height_m": 4.4,
+      "levels": 1.2,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_tutan_sutradhar",
+      "display_name": "Tutan Sutradhar Store",
+      "osm_id": "ext_g2_tutan",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Tutan",
+        "Shop",
+        "Gate 2 Market"
+      ],
+      "lat": 23.842074,
+      "lon": 91.417305,
+      "position_gltf": [
+        -661.324,
+        2.2,
+        -30.288
+      ],
+      "area_m2": 80,
+      "height_m": 4.4,
+      "levels": 1.2,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_gate2_transcend_classes",
+      "display_name": "Transcend Classes",
+      "osm_id": "ext_g2_transcend",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Transcend",
+        "Coaching",
+        "Classes",
+        "Gate 2"
+      ],
+      "lat": 23.843163,
+      "lon": 91.417409,
+      "position_gltf": [
+        -650.735,
+        3.4,
+        -150.666
+      ],
+      "area_m2": 140,
+      "height_m": 6.8,
+      "levels": 2,
+      "height_source": "gmaps_photo_estimate",
+      "roof_type": "flat",
+      "source": "gmaps_pin_footprint"
+    },
+    {
+      "mesh_name": "BLDG_shankar_bazar_east_strip",
+      "display_name": "Shankar Bazar Market Strip (East)",
+      "osm_id": "ext_g2_east_strip",
+      "category": "shops",
+      "is_named": true,
+      "aliases": [
+        "Shankar Bazar",
+        "Market Strip",
+        "Gate 2 Shops",
+        "Stalls"
+      ],
+      "lat": 23.841784,
+      "lon": 91.417493,
+      "position_gltf": [
+        -642.182,
+        2,
+        1.769
+      ],
+      "area_m2": 224,
+      "height_m": 4,
+      "levels": 1.1,
+      "height_source": "gmaps_satellite_trace",
+      "roof_type": "flat",
+      "source": "gmaps_satellite_trace"
+    }
+  ],
+  "poi_markers": [
+    {
+      "id": "poi_knowledge_park",
+      "display_name": "Knowledge Park",
+      "category": "admin",
+      "priority": "primary",
+      "aliases": [
+        "KP",
+        "Knowledge Park",
+        "Fountain",
+        "Swami Vivekananda",
+        "Plaza",
+        "Garden"
+      ],
+      "lat": 23.840909,
+      "lon": 91.421407,
+      "note": "Central red-brick paved plaza with grey radial walkways, turquoise Vivekananda statue fountain, and lawn beds."
+    },
+    {
+      "id": "poi_gate_1",
+      "display_name": "Gate 1",
+      "category": "admin",
+      "priority": "primary",
+      "aliases": [
+        "Gate 1",
+        "Main Gate",
+        "Jirania Gate",
+        "Entrance"
+      ],
+      "lat": 23.8373309,
+      "lon": 91.4221614,
+      "note": "Main NIT Agartala entrance — cream pillars with terracotta canopy and 3 small domes."
+    },
+    {
+      "id": "poi_gate_2",
+      "display_name": "Gate 2",
+      "category": "admin",
+      "priority": "primary",
+      "aliases": [
+        "Gate 2",
+        "2nd Gate",
+        "Sankar Bazar Gate",
+        "Entry Gate 3",
+        "Market Gate"
+      ],
+      "lat": 23.842137,
+      "lon": 91.417643,
+      "note": "West campus gate leading directly to the Gate 2 / Shankar Bazar student market."
+    },
+    {
+      "id": "poi_gate_3",
+      "display_name": "Gate 3",
+      "category": "admin",
+      "priority": "primary",
+      "aliases": [
+        "Gate 3",
+        "3rd Gate",
+        "NE Gate",
+        "Shopping Complex Gate"
+      ],
+      "lat": 23.848715,
+      "lon": 91.428929,
+      "note": "Northeast gate near Shopping Complex and 10 Battalion TSR Camp."
+    },
+    {
+      "id": "poi_tsr_camp",
+      "display_name": "TSR Camp",
+      "category": "other",
+      "priority": "primary",
+      "aliases": [
+        "TSR",
+        "TSR Camp",
+        "10 Battalion TSR",
+        "Tripura State Rifles",
+        "Parade Ground"
+      ],
+      "lat": 23.846838,
+      "lon": 91.432329,
+      "note": "10 Battalion Tripura State Rifles camp with parade ground, barracks, HQ, and park."
+    },
+    {
+      "id": "poi_sports_complex",
+      "display_name": "ABV Sports",
+      "category": "sports",
+      "priority": "primary",
+      "aliases": [
+        "Sports Complex",
+        "ABV",
+        "Integrated Sport Complex",
+        "Stadium",
+        "Indoor Arena",
+        "Gym"
+      ],
+      "lat": 23.849284,
+      "lon": 91.426934,
+      "note": "Atal Bihari Vajpayee Integrated Sports Complex — circular terracotta dome arena, solar indoor hall & west hall."
+    },
+    {
+      "id": "poi_rnt_hostel",
+      "display_name": "RNT Hostel",
+      "category": "hostels",
+      "priority": "primary",
+      "aliases": [
+        "RNT",
+        "Rabindranath Tagore",
+        "RNT Block 3",
+        "RNT Block 4",
+        "First Year Hostel"
+      ],
+      "lat": 23.845607,
+      "lon": 91.424829,
+      "note": "Circular multi-wing first-year boys' hostel complex centered around RNT Central Mess."
+    },
+    {
+      "id": "poi_kv_math",
+      "display_name": "KV & Math Dept",
+      "category": "academics",
+      "priority": "secondary",
+      "aliases": [
+        "KV",
+        "Kendriya Vidyalaya",
+        "Math",
+        "Maths Dept",
+        "Mathematics",
+        "Central School"
+      ],
+      "lat": 23.84297,
+      "lon": 91.419055,
+      "note": "3-story hollow-courtyard mustard-yellow & blue building (formerly Math Dept, now KV NIT Agartala)."
+    },
+    {
+      "id": "poi_visvesvaraya_audi",
+      "display_name": "Visvesvaraya Audi",
+      "category": "academics",
+      "priority": "secondary",
+      "aliases": [
+        "Visvesvaraya",
+        "Old Audi",
+        "Audi",
+        "Auditorium",
+        "Gym Khana"
+      ],
+      "lat": 23.8420975,
+      "lon": 91.4219892,
+      "note": "Maroon solar-paneled pitched-roof auditorium with cantilevered charcoal canopy, mosaic mural, statue & fountain plaza."
+    },
+    {
+      "id": "poi_new_audi",
+      "display_name": "New Auditorium",
+      "category": "academics",
+      "priority": "secondary",
+      "aliases": [
+        "New Audi",
+        "Audi",
+        "Auditorium",
+        "Convocation Hall"
+      ],
+      "lat": 23.84133,
+      "lon": 91.42131,
+      "note": "Distinctive fan/wedge-shaped sage-green pitched-roof auditorium facing Knowledge Park."
+    },
+    {
+      "id": "poi_radial_garden",
+      "display_name": "Radial Garden",
+      "category": "other",
+      "priority": "secondary",
+      "aliases": [
+        "Circular Radial Garden",
+        "Garden",
+        "Park",
+        "Library Garden"
+      ],
+      "lat": 23.840227,
+      "lon": 91.423858,
+      "note": "Circular paved ring walkway with 4 diagonal radial paths, central fountain & SSE promenade south of Central Library."
+    },
+    {
+      "id": "poi_bj_square",
+      "display_name": "B. J. Square",
+      "category": "academics",
+      "priority": "secondary",
+      "aliases": [
+        "BJ Square",
+        "Zone P",
+        "Clover Building"
+      ],
+      "lat": 23.84177,
+      "lon": 91.423741,
+      "note": "4-wing clover/pinwheel academic complex with red corner roofs."
+    },
+    {
+      "id": "poi_civil_workshop",
+      "display_name": "Civil Workshop",
+      "category": "academics",
+      "priority": "secondary",
+      "aliases": [
+        "Civil Workshop",
+        "Vaulted Hall",
+        "CE Lab"
+      ],
+      "lat": 23.838442,
+      "lon": 91.423365,
+      "note": "Maroon solar hall plus 3 white barrel-vaulted annex bays."
+    },
+    {
+      "id": "poi_gate2_market",
+      "display_name": "Gate 2 Market",
+      "category": "shops",
+      "priority": "secondary",
+      "aliases": [
+        "Gate 2 Market",
+        "Sankar Bazar",
+        "Restaurants",
+        "Shops",
+        "Dhaba",
+        "Food Strip"
+      ],
+      "lat": 23.84245,
+      "lon": 91.41705,
+      "note": "Off-campus student market strip with restaurants, cafes, groceries & variety stores."
+    },
+    {
+      "id": "poi_stadium",
+      "display_name": "NITA Stadium",
+      "category": "sports",
+      "priority": "secondary",
+      "aliases": [
+        "Stadium",
+        "Cricket",
+        "Football",
+        "Ground",
+        "Sports Ground"
+      ],
+      "lat": 23.849475,
+      "lon": 91.425439,
+      "note": "Main outdoor sports ground with west concrete bleacher stand."
+    },
+    {
+      "id": "poi_welcome_sizzler",
+      "display_name": "Welcome Sizzler",
+      "category": "food_canteen",
+      "priority": "secondary",
+      "aliases": [
+        "Welcome Sizzler",
+        "Sizzler",
+        "Restaurant",
+        "Shopping Complex"
+      ],
+      "lat": 23.849306,
+      "lon": 91.4309653,
+      "note": "Restaurant inside NIT Agartala Gate 3 Shopping Complex crescent."
+    },
+    {
+      "id": "poi_arun_hotel",
+      "display_name": "Arun Thakurer Hotel",
+      "category": "food_canteen",
+      "priority": "secondary",
+      "aliases": [
+        "Arun",
+        "Bengali",
+        "Thali",
+        "Mess",
+        "Hotel"
+      ],
+      "lat": 23.8416476,
+      "lon": 91.4207718,
+      "note": "Popular Bengali eatery inside campus."
+    },
+    {
+      "id": "poi_rahul_canteen",
+      "display_name": "Rahul Canteen",
+      "category": "food_canteen",
+      "priority": "secondary",
+      "aliases": [
+        "Rahul",
+        "Canteen",
+        "Snacks",
+        "Tea"
+      ],
+      "lat": 23.840892,
+      "lon": 91.42044,
+      "note": "Inside-campus student canteen beside New Building."
+    },
+    {
+      "id": "poi_nescafe",
+      "display_name": "Nescafe (Aryabhatta)",
+      "category": "food_canteen",
+      "priority": "secondary",
+      "aliases": [
+        "Nescafe",
+        "Coffee",
+        "Aryabhatta"
+      ],
+      "lat": 23.844317,
+      "lon": 91.421618,
+      "note": "Nescafe kiosk near Aryabhatta Hostel."
+    },
+    {
+      "id": "poi_amul",
+      "display_name": "Amul Parlour",
+      "category": "food_canteen",
+      "priority": "secondary",
+      "aliases": [
+        "Amul",
+        "Ice Cream",
+        "Dairy",
+        "Milk"
+      ],
+      "lat": 23.843538,
+      "lon": 91.426354,
+      "note": "Amul Parlour along Nita Hospital Rd."
+    },
+    {
+      "id": "poi_maa_fastfood",
+      "display_name": "Maa Fast Food",
+      "category": "food_canteen",
+      "priority": "secondary",
+      "aliases": [
+        "Maa",
+        "Fast Food",
+        "Shopping Complex"
+      ],
+      "lat": 23.8494239,
+      "lon": 91.4310976,
+      "note": "Fast food spot at Gate 3 Shopping Complex."
+    },
+    {
+      "id": "poi_loknath_medical",
+      "display_name": "Loknath Medical",
+      "category": "medical",
+      "priority": "secondary",
+      "aliases": [
+        "Loknath",
+        "Pharmacy",
+        "Medicine",
+        "Chemist"
+      ],
+      "lat": 23.8491745,
+      "lon": 91.4310085,
+      "note": "Pharmacy inside NIT Shopping Complex."
+    },
+    {
+      "id": "poi_mahadev_mandir",
+      "display_name": "MahaDev Mandir",
+      "category": "other",
+      "priority": "secondary",
+      "aliases": [
+        "Temple",
+        "Mandir",
+        "MahaDev"
+      ],
+      "lat": 23.84169,
+      "lon": 91.42227,
+      "note": "Shrine east of Visvesvaraya Auditorium."
+    },
+    {
+      "id": "poi_ganesh_temple",
+      "display_name": "Ganesh Temple",
+      "category": "other",
+      "priority": "secondary",
+      "aliases": [
+        "Ganesh",
+        "Temple",
+        "Mandir"
+      ],
+      "lat": 23.845298,
+      "lon": 91.42445,
+      "note": "Small temple at SW edge of RNT Hostel."
+    },
+    {
+      "id": "poi_pnb_atm",
+      "display_name": "PNB ATM",
+      "category": "admin",
+      "priority": "secondary",
+      "aliases": [
+        "PNB",
+        "Bank",
+        "ATM"
+      ],
+      "lat": 23.84129,
+      "lon": 91.422038,
+      "note": "PNB Building / ATM east of Knowledge Park."
+    },
+    {
+      "id": "poi_canara_atm",
+      "display_name": "Canara Bank ATM",
+      "category": "admin",
+      "priority": "secondary",
+      "aliases": [
+        "Canara",
+        "Bank",
+        "ATM"
+      ],
+      "lat": 23.84219,
+      "lon": 91.422167,
+      "note": "Canara Bank ATM along Nita Hospital Rd near Visvesvaraya Auditorium."
+    },
+    {
+      "id": "poi_tsr_park",
+      "display_name": "TSR Park",
+      "category": "other",
+      "priority": "secondary",
+      "aliases": [
+        "TSR Park",
+        "Green Park"
+      ],
+      "lat": 23.847083,
+      "lon": 91.431627,
+      "note": "Landscaped green park west of the 10 Bn TSR parade ground."
+    }
+  ]
+}

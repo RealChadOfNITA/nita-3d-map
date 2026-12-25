@@ -1,0 +1,1084 @@
+{
+  "schema": "nita-campus-overrides-v3",
+  "hero_focus": {
+    "lat": 23.840909,
+    "lon": 91.421407,
+    "label": "NIT Agartala Academic Core & Knowledge Park"
+  },
+  "building_overrides": {
+    "w1544302856": {
+      "display_name": "Administrative Block (AB1)",
+      "category": "admin",
+      "aliases": ["Admin", "Admin Block", "Administrative Building", "Director Office", "Registrar", "Dean", "AB1", "Academic Block 1", "T&P", "Placement", "SBI ATM"]
+    },
+    "w361838658": {
+      "display_name": "Main Academic Building",
+      "category": "academics",
+      "aliases": ["Main Building", "Old Academic", "HOD Production", "Production", "T&P Office", "NIDHI iTBI", "NIT Canteen", "Mechanical", "ME", "NITA"]
+    },
+    "w1544302854": {
+      "display_name": "Golden Jubilee Knowledge Centre (Central Library)",
+      "category": "academics",
+      "aliases": ["KC", "Knowledge Centre", "Knowledge Center", "Library", "Central Library", "Golden Jubilee", "Digital Library", "MHSS", "Management", "MBA", "Humanities"]
+    },
+    "w1544302857": {
+      "display_name": "SAC, Academic Block 2 & M.Sc. Building",
+      "category": "sports",
+      "aliases": ["SAC", "Student Activity Centre", "AB2", "Academic Block 2", "Admin B", "M.Sc Building", "MSc", "CDAC", "C-DAC Lab", "Fine Arts Club"]
+    },
+    "w1544302853": {
+      "display_name": "IIIT Agartala & CSE Department",
+      "category": "academics",
+      "aliases": ["CSE", "Computer Science", "IIIT", "IIIT Agartala", "IIITA", "GDSC", "RIC Center", "E-CELL", "CS Dept", "Coding"]
+    },
+    "w361838504": {
+      "display_name": "ECE Department",
+      "category": "academics",
+      "aliases": ["ECE", "Electronics", "Communication", "EE", "Electrical", "EEE", "Coffee Housezdsa"]
+    },
+    "w1544302855": {
+      "display_name": "Civil Engineering & SOM Building",
+      "category": "academics",
+      "aliases": ["Civil", "CE Dept", "Civil Building", "SOM", "School of Management"]
+    },
+    "w361838670": {
+      "display_name": "Old Central Library & NITA Canteen",
+      "category": "academics",
+      "aliases": ["Old Library", "Old Central Library", "NITA Canteen", "Canteen"]
+    },
+    "r5385969": {
+      "display_name": "New Building & Science Block",
+      "category": "academics",
+      "aliases": ["New Building", "Science", "Science Block", "Physics", "Chemistry", "Rahul Canteen"]
+    },
+    "w361838659": {
+      "display_name": "Central Workshop",
+      "category": "academics",
+      "aliases": ["Workshop", "Mechanical", "ME", "Production", "Machine Shop"]
+    },
+    "w1544302866": {
+      "display_name": "New Auditorium",
+      "category": "academics",
+      "aliases": ["New Audi", "Audi", "Auditorium", "Convocation Hall", "Seminar Hall"]
+    },
+    "w361838514": {
+      "display_name": "Visvesvaraya Auditorium",
+      "category": "academics",
+      "aliases": ["Visvesvaraya", "Visvesvaraya Audi", "Old Audi", "Audi", "Auditorium", "Gym Khana", "Seminar Hall", "Canara Bank ATM"]
+    },
+    "w361838671": {
+      "display_name": "Maa Cafeteria & Virtual Classroom",
+      "category": "food_canteen",
+      "aliases": ["Maa Cafeteria", "Virtual Classroom", "Cafeteria", "PNB", "PNB ATM", "Food"]
+    },
+    "w361838640": {
+      "display_name": "M.Tech Building",
+      "category": "academics",
+      "aliases": ["M.Tech", "MTech", "PG Block", "Post Graduate"]
+    },
+    "w361838574": {
+      "display_name": "Laser Lab & M.Tech Canteen",
+      "category": "academics",
+      "aliases": ["Laser Lab", "M.Tech Canteen", "Lab", "Canteen"]
+    },
+    "w361838477": {
+      "display_name": "M.Tech Annex Lab",
+      "category": "academics",
+      "aliases": ["M.Tech", "Lab", "Annex"]
+    },
+    "w361838553": {
+      "display_name": "NIT Canteen Pavilion",
+      "category": "food_canteen",
+      "aliases": ["NIT Canteen", "Snacks", "Tea"]
+    },
+    "w361838519": {
+      "display_name": "KV Old Sheds (Former School)",
+      "category": "academics",
+      "aliases": ["Old KV", "KV Sheds", "Kendriya Vidyalaya Old", "KV NIT Agartala"]
+    },
+    "w361838622": {
+      "display_name": "KV Old Campus Annex (South)",
+      "category": "academics",
+      "aliases": ["Old KV", "KV Sheds"]
+    },
+    "w361838563": {
+      "display_name": "KV Old Campus Wing (East)",
+      "category": "academics",
+      "aliases": ["Old KV", "KV Sheds"]
+    },
+    "w361838531": {
+      "display_name": "Aryabhatta Hostel (Block A)",
+      "category": "hostels",
+      "aliases": ["Aryabhatta", "ABH", "Boys Hostel"]
+    },
+    "w1544302875": {
+      "display_name": "Aryabhatta Hostel (Block B & Office)",
+      "category": "hostels",
+      "aliases": ["Aryabhatta B", "ABH B", "Supervisor Office", "Boys Hostel"]
+    },
+    "w361838530": {
+      "display_name": "Aryabhatta Hostel (Block C & Canara Bank)",
+      "category": "hostels",
+      "aliases": ["Aryabhatta C", "ABH C", "Canara Bank Jirania", "Bank"]
+    },
+    "w361838499": {
+      "display_name": "Aryabhatta Hostel (Block D & Dining)",
+      "category": "hostels",
+      "aliases": ["Aryabhatta D", "ABH D", "Boys Dining Block", "Aryabhatta Mess"]
+    },
+    "w361838529": {
+      "display_name": "Aryabhatta Hostel (Block E)",
+      "category": "hostels",
+      "aliases": ["Aryabhatta E", "ABH E"]
+    },
+    "w361838528": {
+      "display_name": "Aryabhatta Hostel (Block F)",
+      "category": "hostels",
+      "aliases": ["Aryabhatta F", "ABH F"]
+    },
+    "w361838532": {
+      "display_name": "Gargi Girls Hostel (Main Solar Wing)",
+      "category": "hostels",
+      "aliases": ["Gargi", "Girls Hostel", "GH"]
+    },
+    "w361838509": {
+      "display_name": "Gargi Girls Hostel (NE Wing)",
+      "category": "hostels",
+      "aliases": ["Gargi", "Gargi NE", "Girls Hostel"]
+    },
+    "w361838476": {
+      "display_name": "Gargi Girls Hostel (SE Wing)",
+      "category": "hostels",
+      "aliases": ["Gargi", "Gargi SE", "Girls Hostel"]
+    },
+    "w361838517": {
+      "display_name": "Gargi Girls Hostel (South Wing)",
+      "category": "hostels",
+      "aliases": ["Gargi", "Gargi South", "Girls Hostel"]
+    },
+    "w361838507": {
+      "display_name": "Gargi Girls Hostel (East Wing)",
+      "category": "hostels",
+      "aliases": ["Gargi", "Gargi East", "Girls Hostel"]
+    },
+    "w361838506": { "display_name": "Gargi Courtyard Block A", "category": "hostels", "aliases": ["Gargi", "Girls Hostel"] },
+    "w361838516": { "display_name": "Gargi Courtyard Block B", "category": "hostels", "aliases": ["Gargi", "Girls Hostel"] },
+    "w361838511": { "display_name": "Gargi Courtyard Block C", "category": "hostels", "aliases": ["Gargi", "Girls Hostel"] },
+    "w1544302874": {
+      "display_name": "RNT Hostel (Central Mess & Hub)",
+      "category": "hostels",
+      "aliases": ["RNT", "RNT Hostel", "RNT Mess", "RNT Central Mess", "Rabindranath Tagore", "1st Year Hostel", "First Year"]
+    },
+    "w361838500": {
+      "display_name": "RNT Hostel (ENE Wing)",
+      "category": "hostels",
+      "aliases": ["RNT", "RNT Hostel", "RNT Wing", "RNT East", "RNT Block 5", "Hostel"]
+    },
+    "w361838535": {
+      "display_name": "Dhalai Hostel",
+      "category": "hostels",
+      "aliases": ["Dhalai", "Boys Hostel"]
+    },
+    "w361838660": {
+      "display_name": "Gomati Hostel (IIITA)",
+      "category": "hostels",
+      "aliases": ["Gomati", "IIIT Hostel", "IIITA"]
+    },
+    "w361838692": {
+      "display_name": "Old Howrah Hostel",
+      "category": "hostels",
+      "aliases": ["Howrah", "Old Howrah", "Hostel"]
+    },
+    "w361838488": { "display_name": "Old Howrah Hostel (Block B)", "category": "hostels", "aliases": ["Howrah", "Old Howrah"] },
+    "w361838495": { "display_name": "Old Howrah Hostel (Block C)", "category": "hostels", "aliases": ["Howrah", "Old Howrah"] },
+    "w361838474": { "display_name": "Old Howrah Hostel (Block D)", "category": "hostels", "aliases": ["Howrah", "Old Howrah"] },
+    "w361838480": { "display_name": "Old Howrah Hostel (Block E)", "category": "hostels", "aliases": ["Howrah", "Old Howrah"] },
+    "w361838546": {
+      "display_name": "Mannu Mess",
+      "category": "food_canteen",
+      "aliases": ["Mannu", "Manu", "Mannu Mess", "Mess", "Dining"]
+    },
+    "w361838602": {
+      "display_name": "Mannu Mess Annexe",
+      "category": "food_canteen",
+      "aliases": ["Mannu", "Mess"]
+    },
+    "w361838677": { "display_name": "Dhalai Hostel Annexe", "category": "hostels", "aliases": ["Dhalai", "Hostel"] },
+    "w361838603": { "display_name": "Dhalai Mess Block", "category": "food_canteen", "aliases": ["Dhalai", "Mess"] },
+    "w361838597": { "display_name": "Hostel Utility Block (North)", "category": "hostels", "aliases": ["Hostel"] },
+    "w361838663": { "display_name": "Hostel Utility Block (West)", "category": "hostels", "aliases": ["Hostel"] },
+    "w361838525": {
+      "display_name": "Hostel Annexe Shed",
+      "category": "hostels",
+      "aliases": ["Hostel Shed", "Old Guest House Hostel"]
+    },
+    "w1544302859": {
+      "display_name": "CSE & Saina Canteen",
+      "category": "food_canteen",
+      "aliases": ["CSE Canteen", "Saina Canteen", "Saina", "Cafe", "Tea", "Snacks"]
+    },
+    "w1544302858": {
+      "display_name": "ECE Canteen & Coffee House",
+      "category": "food_canteen",
+      "aliases": ["ECE Canteen", "Coffee House", "Coffee Housezdsa", "ZDSA", "Cafe", "Tea", "Snacks"]
+    },
+    "w1544302877": {
+      "display_name": "NIT Agartala Shopping Complex",
+      "category": "shops",
+      "aliases": ["Shopping Complex", "Welcome Sizzler", "Sizzler", "Super Market", "Market", "Amul", "Bank", "Gate 3 Market"]
+    },
+    "w361838601": {
+      "display_name": "Monty Xerox & Common Room",
+      "category": "shops",
+      "aliases": ["Monty", "Monty Xerox", "Print", "Photocopy", "Stationery"]
+    },
+    "w361838701": {
+      "display_name": "Sharmila Groceries Shop",
+      "category": "shops",
+      "aliases": ["Sharmila", "Grocery", "Gate 3 Shop", "Super Market"]
+    },
+    "w361838501": {
+      "display_name": "NITA Hospital (Old Block)",
+      "category": "medical",
+      "aliases": ["Hospital", "Medical Unit", "Doctor", "Clinic", "Dispensary", "Health"]
+    },
+    "w361838521": {
+      "display_name": "Health Centre (New Solar Wing)",
+      "category": "medical",
+      "aliases": ["Health Centre", "Hospital", "New Hospital", "Medical", "Doctor"]
+    },
+    "w1544302876": {
+      "display_name": "Guest House",
+      "category": "residential",
+      "aliases": ["Guest House", "VIP", "Visitors", "Lake View"]
+    },
+    "w361838522": {
+      "display_name": "Old Guest House",
+      "category": "residential",
+      "aliases": ["Old Guest House", "Guest House"]
+    },
+    "w361838482": {
+      "display_name": "Faculty Quarters 1 (Ganga Residential)",
+      "category": "residential",
+      "aliases": ["Quarters 1", "Ganga", "Ganga Residential", "Faculty Quarters", "Staff"]
+    },
+    "w361838523": {
+      "display_name": "Faculty Quarters 2",
+      "category": "residential",
+      "aliases": ["Quarters 2", "Faculty Quarters", "Staff"]
+    },
+    "w361838494": {
+      "display_name": "Old Type 3 Quarters",
+      "category": "residential",
+      "aliases": ["Type 3", "Old Quarters", "Staff Quarters"]
+    },
+    "w361838512": {
+      "display_name": "Brahmaputra Residential Quarters",
+      "category": "residential",
+      "aliases": ["Brahmaputra", "Quarters", "Residential"]
+    },
+    "w361838479": {
+      "display_name": "East Campus Residential Quarter",
+      "category": "residential",
+      "aliases": ["Quarters", "Residential"]
+    },
+    "w361838510": {
+      "display_name": "NIT Mandir Complex",
+      "category": "other",
+      "aliases": ["Temple", "Mandir", "NIT Mandir", "NIT Agartala Temple"]
+    },
+    "w361838620": {
+      "display_name": "10 Battalion TSR Park Office",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp", "10 Battalion", "Tripura State Rifles"]
+    },
+    "r5385970": {
+      "display_name": "TSR Camp Courtyard Barracks",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp", "10 Battalion TSR", "Barrack"]
+    },
+    "w361838534": {
+      "display_name": "TSR Camp Zigzag Barracks",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp", "Barrack"]
+    },
+    "w361838515": {
+      "display_name": "TSR Camp Quarter Guard",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp", "Quarter Guard"]
+    },
+    "w361838674": {
+      "display_name": "TSR Camp Central Hall",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp", "Hall"]
+    },
+    "w361838533": {
+      "display_name": "TSR Camp HQ (Circular Drive)",
+      "category": "other",
+      "aliases": ["TSR", "TSR HQ", "TSR Camp", "Headquarters"]
+    },
+    "w361838508": {
+      "display_name": "TSR Camp Residential Block",
+      "category": "residential",
+      "aliases": ["TSR", "TSR Camp", "Quarters"]
+    },
+    "w361838518": {
+      "display_name": "TSR Camp West Barracks (South)",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp", "Barrack"]
+    },
+    "w361838513": {
+      "display_name": "TSR Camp West Barracks (North)",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp", "Barrack"]
+    },
+    "w361838526": {
+      "display_name": "TSR Camp South Building",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp"]
+    },
+    "w361838527": {
+      "display_name": "TSR Camp East Barrack",
+      "category": "other",
+      "aliases": ["TSR", "TSR Camp"]
+    }
+  },
+  "extra_buildings": [
+    {
+      "osm_id": "ext_rnt_nnw_tower",
+      "mesh_name": "BLDG_rnt_hostel_nnw_tower",
+      "display_name": "RNT Hostel (NNW Radial Tower)",
+      "category": "hostels",
+      "aliases": ["RNT", "RNT Hostel", "RNT North", "RNT Block 5", "Rabindranath Tagore"],
+      "lat": 23.846417,
+      "lon": 91.424695,
+      "width_m": 18,
+      "depth_m": 74,
+      "angle_deg": -9,
+      "levels": 7.0,
+      "wall_hex": "#c8ccd0",
+      "trim_hex": "#a64b3e",
+      "facade": "punched",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_rnt_block_4",
+      "mesh_name": "BLDG_rnt_hostel_block_4",
+      "display_name": "RNT Hostel (Block 4 — East Wing)",
+      "category": "hostels",
+      "aliases": ["RNT", "RNT Hostel", "RNT Block 4", "Block 4", "Rabindranath Tagore"],
+      "lat": 23.845509,
+      "lon": 91.425849,
+      "width_m": 64,
+      "depth_m": 17,
+      "angle_deg": 16,
+      "levels": 7.0,
+      "wall_hex": "#c8ccd0",
+      "trim_hex": "#a64b3e",
+      "facade": "punched",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_rnt_block_3_west",
+      "mesh_name": "BLDG_rnt_hostel_block_3",
+      "display_name": "RNT Hostel (Block 3 — West Wing)",
+      "category": "hostels",
+      "aliases": ["RNT", "RNT Hostel", "RNT Block 3", "Block 3", "Rabindranath Tagore"],
+      "lat": 23.845510,
+      "lon": 91.424120,
+      "width_m": 62,
+      "depth_m": 17,
+      "angle_deg": -18,
+      "levels": 7.0,
+      "wall_hex": "#c8ccd0",
+      "trim_hex": "#a64b3e",
+      "facade": "punched",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_rnt_sw_wing",
+      "mesh_name": "BLDG_rnt_hostel_sw_wing",
+      "display_name": "RNT Hostel (SW Radial Wing)",
+      "category": "hostels",
+      "aliases": ["RNT", "RNT Hostel", "RNT Block 1", "RNT SW", "Rabindranath Tagore"],
+      "lat": 23.845120,
+      "lon": 91.424160,
+      "width_m": 58,
+      "depth_m": 16,
+      "angle_deg": -24,
+      "levels": 6.5,
+      "wall_hex": "#c8ccd0",
+      "trim_hex": "#a64b3e",
+      "facade": "punched",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_kv_math_bldg",
+      "mesh_name": "BLDG_kv_nit_agartala_math_dept",
+      "display_name": "Kendriya Vidyalaya (KV) & Dept. of Mathematics",
+      "category": "academics",
+      "aliases": ["KV", "KV Building", "Kendriya Vidyalaya", "Math", "Maths", "Maths Dept", "Mathematics", "Mathematics Department", "Central School NITA", "School"],
+      "lat": 23.842970,
+      "lon": 91.419055,
+      "outer": [
+        [23.84327, 91.41900],
+        [23.84301, 91.41942],
+        [23.84267, 91.41911],
+        [23.84293, 91.41869]
+      ],
+      "inners": [
+        [
+          [23.84309, 91.41901],
+          [23.84299, 91.41918],
+          [23.84285, 91.41909],
+          [23.84295, 91.41892]
+        ]
+      ],
+      "levels": 3.0,
+      "wall_hex": "#5a7899",
+      "trim_hex": "#d99f2e",
+      "facade": "punched",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_sbi_nita",
+      "mesh_name": "BLDG_sbi_nita_branch",
+      "display_name": "SBI NITA Branch",
+      "category": "admin",
+      "aliases": ["SBI", "State Bank", "Bank", "ATM", "KV SBI"],
+      "lat": 23.843430,
+      "lon": 91.419140,
+      "width_m": 16,
+      "depth_m": 28,
+      "angle_deg": 12,
+      "levels": 2.0,
+      "wall_hex": "#eae6de",
+      "trim_hex": "#2c5f8a",
+      "facade": "punched",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_india_post",
+      "mesh_name": "BLDG_india_post_nita",
+      "display_name": "India Post NIT Agartala",
+      "category": "admin",
+      "aliases": ["Post Office", "India Post", "Mail", "Courier", "Speed Post"],
+      "lat": 23.843550,
+      "lon": 91.419288,
+      "width_m": 13,
+      "depth_m": 11,
+      "angle_deg": 12,
+      "levels": 1.5,
+      "wall_hex": "#f2e2d4",
+      "trim_hex": "#c93f2b",
+      "facade": "storefront",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_bj_square",
+      "mesh_name": "BLDG_bj_square_zone_p",
+      "display_name": "B. J. Square (Zone P Complex)",
+      "category": "academics",
+      "aliases": ["BJ Square", "B J Square", "Zone P", "Clover Building"],
+      "lat": 23.841770,
+      "lon": 91.423741,
+      "outer": [
+        [23.84204, 91.42354],
+        [23.84210, 91.42372],
+        [23.84196, 91.42377],
+        [23.84204, 91.42396],
+        [23.84182, 91.42404],
+        [23.84176, 91.42388],
+        [23.84152, 91.42398],
+        [23.84145, 91.42380],
+        [23.84159, 91.42373],
+        [23.84149, 91.42355],
+        [23.84171, 91.42346],
+        [23.84178, 91.42362]
+      ],
+      "inners": [
+        [
+          [23.84183, 91.42367],
+          [23.84186, 91.42380],
+          [23.84169, 91.42384],
+          [23.84166, 91.42371]
+        ]
+      ],
+      "levels": 3.0,
+      "wall_hex": "#ece8df",
+      "trim_hex": "#b8493c",
+      "facade": "punched",
+      "roof_type": "bj_clover_caps",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_civil_workshop",
+      "mesh_name": "BLDG_civil_workshop",
+      "display_name": "Civil Workshop",
+      "category": "academics",
+      "aliases": ["Civil Workshop", "Workshop", "CE Lab", "Concrete Lab"],
+      "lat": 23.838442,
+      "lon": 91.423365,
+      "width_m": 46,
+      "depth_m": 32,
+      "angle_deg": -28,
+      "levels": 2.2,
+      "wall_hex": "#dcd4ca",
+      "trim_hex": "#7d3c3a",
+      "facade": "punched",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_civil_workshop_vaults",
+      "mesh_name": "BLDG_civil_workshop_vaulted_annex",
+      "display_name": "Civil Workshop Vaulted Annex",
+      "category": "academics",
+      "aliases": ["Civil Workshop", "Vaulted Hall", "Lab", "DT-3"],
+      "lat": 23.838116,
+      "lon": 91.423510,
+      "width_m": 38,
+      "depth_m": 28,
+      "angle_deg": -28,
+      "levels": 2.0,
+      "wall_hex": "#e8e5dd",
+      "trim_hex": "#8c9398",
+      "facade": "punched",
+      "roof_type": "barrel_vaults_3",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_sports_ew_hall",
+      "mesh_name": "BLDG_integrated_sports_indoor_hall",
+      "display_name": "Integrated Sports Complex (Main Hall)",
+      "category": "sports",
+      "aliases": ["Sports Complex", "ABV Sports Complex", "Integrated Sport Complex", "Indoor Stadium", "Badminton", "Gym", "Basketball"],
+      "lat": 23.849284,
+      "lon": 91.426934,
+      "width_m": 58,
+      "depth_m": 36,
+      "angle_deg": -3,
+      "levels": 2.8,
+      "height_m": 11.2,
+      "wall_hex": "#e6e2da",
+      "trim_hex": "#c94a38",
+      "facade": "ribbon",
+      "roof_type": "solar_flat",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_sports_ns_hall",
+      "mesh_name": "BLDG_integrated_sports_west_hall",
+      "display_name": "Integrated Sports Complex (West Hall)",
+      "category": "sports",
+      "aliases": ["Sports Complex", "Indoor Hall", "ABV"],
+      "lat": 23.849225,
+      "lon": 91.426290,
+      "width_m": 24,
+      "depth_m": 54,
+      "angle_deg": -3,
+      "levels": 2.6,
+      "height_m": 10.2,
+      "wall_hex": "#e4dfd7",
+      "trim_hex": "#b34d39",
+      "facade": "punched",
+      "roof_type": "pitched_terracotta",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_sports_dome_arena",
+      "mesh_name": "BLDG_abv_sports_arena_dome",
+      "display_name": "Atal Bihari Vajpayee Sports Arena (Dome)",
+      "category": "sports",
+      "aliases": ["ABV", "Sports Complex", "Arena", "Dome", "Indoor Stadium", "Gym"],
+      "lat": 23.849068,
+      "lon": 91.427749,
+      "outer": [
+        [23.849068, 91.428025],
+        [23.849164, 91.428004],
+        [23.849246, 91.427944],
+        [23.849299, 91.427855],
+        [23.849320, 91.427749],
+        [23.849299, 91.427643],
+        [23.849246, 91.427554],
+        [23.849164, 91.427494],
+        [23.849068, 91.427473],
+        [23.848972, 91.427494],
+        [23.848890, 91.427554],
+        [23.848837, 91.427643],
+        [23.848816, 91.427749],
+        [23.848837, 91.427855],
+        [23.848890, 91.427944],
+        [23.848972, 91.428004]
+      ],
+      "levels": 2.8,
+      "height_m": 11.4,
+      "wall_hex": "#e4dfd7",
+      "trim_hex": "#b3543b",
+      "facade": "ribbon",
+      "roof_type": "arena_dome",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_sports_front_lobby",
+      "mesh_name": "BLDG_integrated_sports_front_lobby",
+      "display_name": "Integrated Sports Complex (Reception Pavilion)",
+      "category": "sports",
+      "aliases": ["Sports Complex", "Integrated Sport Complex", "ABV", "Reception"],
+      "lat": 23.84884,
+      "lon": 91.42693,
+      "outer": [
+        [23.84896, 91.42662],
+        [23.84895, 91.42724],
+        [23.84877, 91.42718],
+        [23.84872, 91.42693],
+        [23.84877, 91.42668]
+      ],
+      "levels": 1.8,
+      "height_m": 6.4,
+      "wall_hex": "#efece6",
+      "trim_hex": "#c94a38",
+      "facade": "ribbon",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_sports_west_bleacher",
+      "mesh_name": "BLDG_stadium_west_stand",
+      "display_name": "Sports Ground West Stand (Bleacher)",
+      "category": "sports",
+      "aliases": ["Stadium", "Gallery", "Bleacher", "Pavilion", "Sports Ground"],
+      "lat": 23.849475,
+      "lon": 91.424849,
+      "width_m": 12,
+      "depth_m": 56,
+      "angle_deg": -2,
+      "levels": 1.8,
+      "height_m": 6.4,
+      "wall_hex": "#cbc9c3",
+      "trim_hex": "#6c7885",
+      "facade": "punched",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_nita_canteen_shed",
+      "mesh_name": "BLDG_nita_canteen_south_shed",
+      "display_name": "NITA Canteen South Shed",
+      "category": "food_canteen",
+      "aliases": ["Canteen", "NITA Canteen", "Snacks", "Tea"],
+      "lat": 23.839635,
+      "lon": 91.421031,
+      "width_m": 32,
+      "depth_m": 12,
+      "angle_deg": -22,
+      "levels": 1.2,
+      "height_m": 4.2,
+      "wall_hex": "#dfe5e8",
+      "trim_hex": "#6b8196",
+      "facade": "storefront",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_ece_east_shed",
+      "mesh_name": "BLDG_ece_east_shed",
+      "display_name": "ECE East Utility Shed",
+      "category": "other",
+      "aliases": ["ECE Shed", "Lab"],
+      "lat": 23.839214,
+      "lon": 91.423560,
+      "width_m": 10,
+      "depth_m": 28,
+      "angle_deg": -26,
+      "levels": 1.2,
+      "height_m": 4.2,
+      "wall_hex": "#dce3ea",
+      "trim_hex": "#5f7488",
+      "facade": "punched",
+      "source": "gmaps_satellite_trace",
+      "on_campus": true
+    },
+    {
+      "osm_id": "ext_g2_jhon",
+      "mesh_name": "BLDG_gate2_jhon_restaurant",
+      "display_name": "Jhon Restaurant",
+      "category": "food_canteen",
+      "aliases": ["Jhon", "John Restaurant", "Gate 2 Food", "North Indian", "Dinner", "Market"],
+      "lat": 23.842314,
+      "lon": 91.417456,
+      "width_m": 14,
+      "depth_m": 10,
+      "angle_deg": -28,
+      "levels": 1.4,
+      "height_m": 5.2,
+      "wall_hex": "#DCEAF5",
+      "trim_hex": "#2C699A",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_bazar_samrat",
+      "mesh_name": "BLDG_gate2_bazar_samrat",
+      "display_name": "Bazar Samrat",
+      "category": "shops",
+      "aliases": ["Bazar Samrat", "Grocery", "Gate 2 Market", "Mart", "Essentials"],
+      "lat": 23.8423128,
+      "lon": 91.4173651,
+      "width_m": 11,
+      "depth_m": 9,
+      "angle_deg": -28,
+      "levels": 1.2,
+      "height_m": 4.6,
+      "wall_hex": "#F4E8D4",
+      "trim_hex": "#D89A38",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_anisha",
+      "mesh_name": "BLDG_gate2_anisha_varieties",
+      "display_name": "Anisha Varieties",
+      "category": "shops",
+      "aliases": ["Anisha", "Bakery", "Cake Shop", "Gate 2 Market", "Varieties"],
+      "lat": 23.842395,
+      "lon": 91.417245,
+      "width_m": 10,
+      "depth_m": 8,
+      "angle_deg": -28,
+      "levels": 1.2,
+      "height_m": 4.5,
+      "wall_hex": "#F7E4DA",
+      "trim_hex": "#D96F56",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_usha",
+      "mesh_name": "BLDG_gate2_usha_juice_fastfood",
+      "display_name": "Usha Juice & Fastfood Point",
+      "category": "food_canteen",
+      "aliases": ["Usha", "Juice", "Fast Food", "Snacks", "Gate 2 Market", "Sankar Bazar"],
+      "lat": 23.842489,
+      "lon": 91.417101,
+      "width_m": 13,
+      "depth_m": 9,
+      "angle_deg": -28,
+      "levels": 1.3,
+      "height_m": 4.8,
+      "wall_hex": "#F2DDD0",
+      "trim_hex": "#2D8EA8",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_ganpati",
+      "mesh_name": "BLDG_gate2_ganpati_stores",
+      "display_name": "Ganpati Stores",
+      "category": "shops",
+      "aliases": ["Ganpati", "Cosmetics", "Ayurvedic", "General Store", "Gate 2 Market"],
+      "lat": 23.8425585,
+      "lon": 91.4168864,
+      "width_m": 12,
+      "depth_m": 9,
+      "angle_deg": -28,
+      "levels": 1.4,
+      "height_m": 5.0,
+      "wall_hex": "#E7E8DD",
+      "trim_hex": "#5E8B5A",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_samosa",
+      "mesh_name": "BLDG_gate2_samosa_hub",
+      "display_name": "Uncle Aunty's Samosa Hub",
+      "category": "food_canteen",
+      "aliases": ["Samosa Hub", "Uncle Aunty", "Snacks", "Tea", "Gate 2"],
+      "lat": 23.8418074,
+      "lon": 91.4171609,
+      "width_m": 10,
+      "depth_m": 8,
+      "angle_deg": -22,
+      "levels": 1.1,
+      "height_m": 4.2,
+      "wall_hex": "#FAEAD2",
+      "trim_hex": "#D97F2E",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_flavour",
+      "mesh_name": "BLDG_gate2_flavour_burst",
+      "display_name": "Flavour Burst",
+      "category": "food_canteen",
+      "aliases": ["Flavour Burst", "Restaurant", "Cafe", "Gate 2 Market", "Fast Food"],
+      "lat": 23.8418123,
+      "lon": 91.417295,
+      "width_m": 12,
+      "depth_m": 9,
+      "angle_deg": -22,
+      "levels": 1.3,
+      "height_m": 4.8,
+      "wall_hex": "#F5DFD6",
+      "trim_hex": "#C9523E",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_abhijit",
+      "mesh_name": "BLDG_gate2_abhijit_das",
+      "display_name": "Abhijit Das Store",
+      "category": "shops",
+      "aliases": ["Abhijit", "Student Shop", "Gate 2"],
+      "lat": 23.84248,
+      "lon": 91.41699,
+      "width_m": 9,
+      "depth_m": 8,
+      "angle_deg": -28,
+      "levels": 1.1,
+      "height_m": 4.2,
+      "wall_hex": "#E6E3DC",
+      "trim_hex": "#6D7B88",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_larima",
+      "mesh_name": "BLDG_gate2_larima_hotel",
+      "display_name": "Larima Hotel & Restaurant",
+      "category": "food_canteen",
+      "aliases": ["Larima", "Hotel", "Restaurant", "Dhaba", "NIT Road", "Gate 2"],
+      "lat": 23.843740,
+      "lon": 91.415612,
+      "width_m": 18,
+      "depth_m": 12,
+      "angle_deg": -35,
+      "levels": 2.2,
+      "height_m": 7.8,
+      "wall_hex": "#F2E2C9",
+      "trim_hex": "#B85236",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_ayesha",
+      "mesh_name": "BLDG_gate2_ayesha_juice",
+      "display_name": "Ayesha Juice Parlour",
+      "category": "food_canteen",
+      "aliases": ["Ayesha", "Juice", "Parlour", "Shake", "Gate 2 Market"],
+      "lat": 23.8424674,
+      "lon": 91.4177972,
+      "width_m": 11,
+      "depth_m": 8,
+      "angle_deg": -25,
+      "levels": 1.2,
+      "height_m": 4.4,
+      "wall_hex": "#F7E9D6",
+      "trim_hex": "#D88A24",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_tutan",
+      "mesh_name": "BLDG_gate2_tutan_sutradhar",
+      "display_name": "Tutan Sutradhar Store",
+      "category": "shops",
+      "aliases": ["Tutan", "Shop", "Gate 2 Market"],
+      "lat": 23.842074,
+      "lon": 91.417305,
+      "width_m": 10,
+      "depth_m": 8,
+      "angle_deg": -24,
+      "levels": 1.2,
+      "height_m": 4.4,
+      "wall_hex": "#E7E8DF",
+      "trim_hex": "#4E7B6A",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_transcend",
+      "mesh_name": "BLDG_gate2_transcend_classes",
+      "display_name": "Transcend Classes",
+      "category": "shops",
+      "aliases": ["Transcend", "Coaching", "Classes", "Gate 2"],
+      "lat": 23.843163,
+      "lon": 91.417409,
+      "width_m": 14,
+      "depth_m": 10,
+      "angle_deg": 8,
+      "levels": 2.0,
+      "height_m": 6.8,
+      "wall_hex": "#EBE6DA",
+      "trim_hex": "#4A6E8C",
+      "facade": "storefront",
+      "source": "gmaps_pin_footprint",
+      "on_campus": false
+    },
+    {
+      "osm_id": "ext_g2_east_strip",
+      "mesh_name": "BLDG_shankar_bazar_east_strip",
+      "display_name": "Shankar Bazar Market Strip (East)",
+      "category": "shops",
+      "aliases": ["Shankar Bazar", "Market Strip", "Gate 2 Shops", "Stalls"],
+      "lat": 23.841784,
+      "lon": 91.417493,
+      "width_m": 8,
+      "depth_m": 28,
+      "angle_deg": -10,
+      "levels": 1.1,
+      "height_m": 4.0,
+      "wall_hex": "#F3DBD4",
+      "trim_hex": "#C46358",
+      "facade": "storefront",
+      "source": "gmaps_satellite_trace",
+      "on_campus": false
+    }
+  ],
+  "zone_overlays": [
+    {
+      "id": "zone_tsr_camp",
+      "label": "10 Battalion TSR Camp",
+      "kind": "tsr_camp",
+      "color_hex": "#b7be9f",
+      "outer": [
+        [23.8442, 91.4309],
+        [23.8442, 91.4359],
+        [23.8485, 91.4359],
+        [23.8485, 91.4309]
+      ]
+    },
+    {
+      "id": "zone_gate2_market",
+      "label": "Gate 2 Student Market",
+      "kind": "market",
+      "color_hex": "#dfcdb4",
+      "outer": [
+        [23.8414, 91.4176],
+        [23.8416, 91.4167],
+        [23.8442, 91.4150],
+        [23.8445, 91.4160],
+        [23.8427, 91.4179]
+      ]
+    },
+    {
+      "id": "zone_kv_playground",
+      "label": "KV Playground",
+      "kind": "kv_playground",
+      "color_hex": "#5f9646",
+      "outer": [
+        [23.84290, 91.41840],
+        [23.84312, 91.41862],
+        [23.84266, 91.41905],
+        [23.84244, 91.41883]
+      ]
+    }
+  ],
+  "hero_structures": [
+    {
+      "id": "knowledge_park",
+      "kind": "knowledge_park",
+      "label": "Knowledge Park",
+      "lat": 23.840909,
+      "lon": 91.421407,
+      "angle_deg": -11,
+      "corners": [
+        [23.841155, 91.421112],
+        [23.841216, 91.421629],
+        [23.840603, 91.421763],
+        [23.840572, 91.421173]
+      ]
+    },
+    {
+      "id": "rnt_courtyard",
+      "kind": "rnt_courtyard",
+      "label": "RNT Hostel Radial Courtyard",
+      "lat": 23.845607,
+      "lon": 91.424829,
+      "angle_deg": -14
+    },
+    {
+      "id": "radial_garden",
+      "kind": "radial_garden",
+      "label": "Circular Radial Garden",
+      "lat": 23.840227,
+      "lon": 91.423858,
+      "angle_deg": -26
+    },
+    {
+      "id": "visvesvaraya_plaza",
+      "kind": "visvesvaraya_plaza",
+      "label": "Visvesvaraya Plaza & Fountain",
+      "lat": 23.841904,
+      "lon": 91.421883,
+      "angle_deg": -28
+    },
+    { "id": "gate_1", "kind": "gate_1", "label": "Main Gate (Gate 1)", "lat": 23.8373309, "lon": 91.4221614, "angle_deg": 18 },
+    { "id": "gate_2", "kind": "gate_2", "label": "Gate 2 (Sankar Bazar)", "lat": 23.842137, "lon": 91.417643, "angle_deg": -28 },
+    { "id": "gate_3", "kind": "gate_3", "label": "Gate 3 (NE Gate)", "lat": 23.848715, "lon": 91.428929, "angle_deg": 55 },
+    { "id": "admin_portico", "kind": "admin_portico", "label": "Admin Portico", "lat": 23.84049, "lon": 91.42162, "angle_deg": -10 },
+    { "id": "library_dome", "kind": "library_dome", "label": "Golden Jubilee Dome", "lat": 23.84122, "lon": 91.42434, "angle_deg": 0 },
+    { "id": "sports_dome", "kind": "sports_dome", "label": "ABV Sports Complex Arena Dome", "lat": 23.849068, "lon": 91.427749, "angle_deg": -3 },
+    { "id": "stadium_pitch", "kind": "stadium_pitch", "label": "NITA Stadium Ground", "lat": 23.849475, "lon": 91.425439, "angle_deg": -2 },
+    { "id": "tsr_parade_ground", "kind": "tsr_parade_ground", "label": "TSR Parade Ground", "lat": 23.846838, "lon": 91.432329, "angle_deg": -5 },
+    { "id": "tsr_water_tower", "kind": "tsr_water_tower", "label": "TSR Water Tower", "lat": 23.844951, "lon": 91.432270, "angle_deg": 0 }
+  ],
+  "poi_markers": [
+    { "id": "poi_knowledge_park", "display_name": "Knowledge Park", "category": "admin", "lat": 23.840909, "lon": 91.421407, "priority": "primary", "aliases": ["KP", "Knowledge Park", "Fountain", "Swami Vivekananda", "Plaza", "Garden"], "note": "Central red-brick paved plaza with grey radial walkways, turquoise Vivekananda statue fountain, and lawn beds." },
+    { "id": "poi_gate_1", "display_name": "Gate 1", "category": "admin", "lat": 23.8373309, "lon": 91.4221614, "priority": "primary", "aliases": ["Gate 1", "Main Gate", "Jirania Gate", "Entrance"], "note": "Main NIT Agartala entrance — cream pillars with terracotta canopy and 3 small domes." },
+    { "id": "poi_gate_2", "display_name": "Gate 2", "category": "admin", "lat": 23.842137, "lon": 91.417643, "priority": "primary", "aliases": ["Gate 2", "2nd Gate", "Sankar Bazar Gate", "Entry Gate 3", "Market Gate"], "note": "West campus gate leading directly to the Gate 2 / Shankar Bazar student market." },
+    { "id": "poi_gate_3", "display_name": "Gate 3", "category": "admin", "lat": 23.848715, "lon": 91.428929, "priority": "primary", "aliases": ["Gate 3", "3rd Gate", "NE Gate", "Shopping Complex Gate"], "note": "Northeast gate near Shopping Complex and 10 Battalion TSR Camp." },
+    { "id": "poi_tsr_camp", "display_name": "TSR Camp", "category": "other", "lat": 23.846838, "lon": 91.432329, "priority": "primary", "aliases": ["TSR", "TSR Camp", "10 Battalion TSR", "Tripura State Rifles", "Parade Ground"], "note": "10 Battalion Tripura State Rifles camp with parade ground, barracks, HQ, and park." },
+    { "id": "poi_sports_complex", "display_name": "ABV Sports", "category": "sports", "lat": 23.849284, "lon": 91.426934, "priority": "primary", "aliases": ["Sports Complex", "ABV", "Integrated Sport Complex", "Stadium", "Indoor Arena", "Gym"], "note": "Atal Bihari Vajpayee Integrated Sports Complex — circular terracotta dome arena, solar indoor hall & west hall." },
+    { "id": "poi_rnt_hostel", "display_name": "RNT Hostel", "category": "hostels", "lat": 23.845607, "lon": 91.424829, "priority": "primary", "aliases": ["RNT", "Rabindranath Tagore", "RNT Block 3", "RNT Block 4", "First Year Hostel"], "note": "Circular multi-wing first-year boys' hostel complex centered around RNT Central Mess." },
+    { "id": "poi_kv_math", "display_name": "KV & Math Dept", "category": "academics", "lat": 23.842970, "lon": 91.419055, "priority": "secondary", "aliases": ["KV", "Kendriya Vidyalaya", "Math", "Maths Dept", "Mathematics", "Central School"], "note": "3-story hollow-courtyard mustard-yellow & blue building (formerly Math Dept, now KV NIT Agartala)." },
+    { "id": "poi_visvesvaraya_audi", "display_name": "Visvesvaraya Audi", "category": "academics", "lat": 23.8420975, "lon": 91.4219892, "priority": "secondary", "aliases": ["Visvesvaraya", "Old Audi", "Audi", "Auditorium", "Gym Khana"], "note": "Maroon solar-paneled pitched-roof auditorium with cantilevered charcoal canopy, mosaic mural, statue & fountain plaza." },
+    { "id": "poi_new_audi", "display_name": "New Auditorium", "category": "academics", "lat": 23.84133, "lon": 91.42131, "priority": "secondary", "aliases": ["New Audi", "Audi", "Auditorium", "Convocation Hall"], "note": "Distinctive fan/wedge-shaped sage-green pitched-roof auditorium facing Knowledge Park." },
+    { "id": "poi_radial_garden", "display_name": "Radial Garden", "category": "other", "lat": 23.840227, "lon": 91.423858, "priority": "secondary", "aliases": ["Circular Radial Garden", "Garden", "Park", "Library Garden"], "note": "Circular paved ring walkway with 4 diagonal radial paths, central fountain & SSE promenade south of Central Library." },
+    { "id": "poi_bj_square", "display_name": "B. J. Square", "category": "academics", "lat": 23.841770, "lon": 91.423741, "priority": "secondary", "aliases": ["BJ Square", "Zone P", "Clover Building"], "note": "4-wing clover/pinwheel academic complex with red corner roofs." },
+    { "id": "poi_civil_workshop", "display_name": "Civil Workshop", "category": "academics", "lat": 23.838442, "lon": 91.423365, "priority": "secondary", "aliases": ["Civil Workshop", "Vaulted Hall", "CE Lab"], "note": "Maroon solar hall plus 3 white barrel-vaulted annex bays." },
+    { "id": "poi_gate2_market", "display_name": "Gate 2 Market", "category": "shops", "lat": 23.84245, "lon": 91.41705, "priority": "secondary", "aliases": ["Gate 2 Market", "Sankar Bazar", "Restaurants", "Shops", "Dhaba", "Food Strip"], "note": "Off-campus student market strip with restaurants, cafes, groceries & variety stores." },
+    { "id": "poi_stadium", "display_name": "NITA Stadium", "category": "sports", "lat": 23.849475, "lon": 91.425439, "priority": "secondary", "aliases": ["Stadium", "Cricket", "Football", "Ground", "Sports Ground"], "note": "Main outdoor sports ground with west concrete bleacher stand." },
+    { "id": "poi_welcome_sizzler", "display_name": "Welcome Sizzler", "category": "food_canteen", "lat": 23.849306, "lon": 91.4309653, "priority": "secondary", "aliases": ["Welcome Sizzler", "Sizzler", "Restaurant", "Shopping Complex"], "note": "Restaurant inside NIT Agartala Gate 3 Shopping Complex crescent." },
+    { "id": "poi_arun_hotel", "display_name": "Arun Thakurer Hotel", "category": "food_canteen", "lat": 23.8416476, "lon": 91.4207718, "priority": "secondary", "aliases": ["Arun", "Bengali", "Thali", "Mess", "Hotel"], "note": "Popular Bengali eatery inside campus." },
+    { "id": "poi_rahul_canteen", "display_name": "Rahul Canteen", "category": "food_canteen", "lat": 23.840892, "lon": 91.420440, "priority": "secondary", "aliases": ["Rahul", "Canteen", "Snacks", "Tea"], "note": "Inside-campus student canteen beside New Building." },
+    { "id": "poi_nescafe", "display_name": "Nescafe (Aryabhatta)", "category": "food_canteen", "lat": 23.844317, "lon": 91.421618, "priority": "secondary", "aliases": ["Nescafe", "Coffee", "Aryabhatta"], "note": "Nescafe kiosk near Aryabhatta Hostel." },
+    { "id": "poi_amul", "display_name": "Amul Parlour", "category": "food_canteen", "lat": 23.843538, "lon": 91.426354, "priority": "secondary", "aliases": ["Amul", "Ice Cream", "Dairy", "Milk"], "note": "Amul Parlour along Nita Hospital Rd." },
+    { "id": "poi_maa_fastfood", "display_name": "Maa Fast Food", "category": "food_canteen", "lat": 23.8494239, "lon": 91.4310976, "priority": "secondary", "aliases": ["Maa", "Fast Food", "Shopping Complex"], "note": "Fast food spot at Gate 3 Shopping Complex." },
+    { "id": "poi_loknath_medical", "display_name": "Loknath Medical", "category": "medical", "lat": 23.8491745, "lon": 91.4310085, "priority": "secondary", "aliases": ["Loknath", "Pharmacy", "Medicine", "Chemist"], "note": "Pharmacy inside NIT Shopping Complex." },
+    { "id": "poi_mahadev_mandir", "display_name": "MahaDev Mandir", "category": "other", "lat": 23.841690, "lon": 91.422270, "priority": "secondary", "aliases": ["Temple", "Mandir", "MahaDev"], "note": "Shrine east of Visvesvaraya Auditorium." },
+    { "id": "poi_ganesh_temple", "display_name": "Ganesh Temple", "category": "other", "lat": 23.845298, "lon": 91.424450, "priority": "secondary", "aliases": ["Ganesh", "Temple", "Mandir"], "note": "Small temple at SW edge of RNT Hostel." },
+    { "id": "poi_pnb_atm", "display_name": "PNB ATM", "category": "admin", "lat": 23.841290, "lon": 91.422038, "priority": "secondary", "aliases": ["PNB", "Bank", "ATM"], "note": "PNB Building / ATM east of Knowledge Park." },
+    { "id": "poi_canara_atm", "display_name": "Canara Bank ATM", "category": "admin", "lat": 23.842190, "lon": 91.422167, "priority": "secondary", "aliases": ["Canara", "Bank", "ATM"], "note": "Canara Bank ATM along Nita Hospital Rd near Visvesvaraya Auditorium." },
+    { "id": "poi_tsr_park", "display_name": "TSR Park", "category": "other", "lat": 23.847083, "lon": 91.431627, "priority": "secondary", "aliases": ["TSR Park", "Green Park"], "note": "Landscaped green park west of the 10 Bn TSR parade ground." }
+  ]
+}

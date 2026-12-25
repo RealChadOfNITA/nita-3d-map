@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NITA 3D Map</string>
+    <string name="title_activity_main">NITA 3D Map</string>
+    <string name="package_name">in.nita.campusmap3d</string>
+    <string name="custom_url_scheme">in.nita.campusmap3d</string>
+</resources>

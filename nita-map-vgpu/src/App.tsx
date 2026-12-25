@@ -1,0 +1,1016 @@
+import { App as CapApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
+import { Geolocation } from "@capacitor/geolocation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+import {
+  exportOverridesJson,
+  loadOverrides,
+  saveOverrides,
+  type OverrideMap,
+} from "./campus/dev_overrides";
+import {
+  CAMPUS_DATA,
+  CATEGORY_META,
+  gpsToWorldXZ,
+  isWithinCampusBounds,
+  metersToWorldXZ,
+  resolveAutoMood,
+  type CampusBuildingData,
+  type CategoryId,
+  type FilterPillId,
+  type MoodId,
+  type MoodMode,
+  type PoiMarkerData,
+  type SearchItem,
+  type SelectedEntity,
+} from "./campus/types";
+import { ControlsBar } from "./components/ControlsBar";
+import { DevDrawer } from "./components/DevDrawer";
+import { FilterPills } from "./components/FilterPills";
+import { HoverTooltip } from "./components/HoverTooltip";
+import { InfoPanel } from "./components/InfoPanel";
+import { LiveLayer, type LiveLayerHandle } from "./components/LiveLayer";
+import { LiveShareModal } from "./components/LiveShareModal";
+import { PoiMarkers, type PoiMarkersHandle } from "./components/PoiMarkers";
+import { SearchBar } from "./components/SearchBar";
+import { SelectionBadge, type SelectionBadgeHandle } from "./components/SelectionBadge";
+import { SosAlertBanner, type VisibleSosItem } from "./components/SosAlertBanner";
+import { SosButton } from "./components/SosButton";
+import { SosModal } from "./components/SosModal";
+import { WebGpuFallback } from "./components/WebGpuFallback";
+import { SOS_NEARBY_RADIUS_M } from "./config/emergency";
+import {
+  createRealtimeMesh,
+  haversineMeters,
+  pickUserColor,
+  type LiveUser,
+  type MeshStatus,
+  type RealtimeMeshClient,
+  type SosAlert,
+  type SosTag,
+} from "./services/realtimeMesh";
+import { createCampusRenderer, type CampusRendererHandle, type HoverPayload } from "./vgpu/renderer";
+
+export default function App() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rendererRef = useRef<CampusRendererHandle | null>(null);
+  const poiMarkersRef = useRef<PoiMarkersHandle | null>(null);
+  const liveLayerRef = useRef<LiveLayerHandle | null>(null);
+  const selectionBadgeRef = useRef<SelectionBadgeHandle | null>(null);
+  const realtimeRef = useRef<RealtimeMeshClient | null>(null);
+  const watchIdRef = useRef<string | number | null>(null);
+
+  const [fatalError, setFatalError] = useState<string | null>(null);
+  const [renderMode, setRenderMode] = useState<"webgpu" | "webgl2">(() => {
+    if (typeof window !== "undefined") {
+      const r = new URLSearchParams(window.location.search).get("renderer");
+      if (r === "webgl" || r === "webgl2") return "webgl2";
+    }
+    return "webgpu";
+  });
+  const [fallbackReason, setFallbackReason] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const [overrides, setOverrides] = useState<OverrideMap>(() => loadOverrides());
+  const [selected, setSelected] = useState<SelectedEntity | null>(null);
+  const [hoverInfo, setHoverInfo] = useState<{ label: string; category: CategoryId; x: number; y: number } | null>(null);
+  const [activeFilter, setActiveFilter] = useState<FilterPillId>("all");
+  const [moodMode, setMoodMode] = useState<MoodMode>("auto");
+  const [mood, setMood] = useState<MoodId>(() => resolveAutoMood());
+  const [devMode, setDevMode] = useState(false);
+  const [tiltShift, setTiltShift] = useState(0.85);
+  const [idleOrbit, setIdleOrbit] = useState(false);
+  const [heightScale, setHeightScale] = useState(1.0);
+  const [liftCategory, setLiftCategory] = useState<CategoryId>("academics");
+  const [lifts, setLifts] = useState<Record<CategoryId, number>>({
+    academics: 0,
+    hostels: 0,
+    sports: 0,
+    food_canteen: 0,
+    shops: 0,
+    admin: 0,
+    medical: 0,
+    residential: 0,
+    other: 0,
+  });
+  const [locating, setLocating] = useState(false);
+  const [localGps, setLocalGps] = useState<{ lat: number; lon: number } | null>(null);
+  const [liveUsers, setLiveUsers] = useState<LiveUser[]>([]);
+  const [sosAlerts, setSosAlerts] = useState<SosAlert[]>([]);
+  const [selfId, setSelfId] = useState("");
+  const [meshStatus, setMeshStatus] = useState<MeshStatus>("offline");
+  const [peerCount, setPeerCount] = useState(0);
+  const [isSharingLive, setIsSharingLive] = useState(false);
+  const [showLiveModal, setShowLiveModal] = useState(false);
+  const [showSosModal, setShowSosModal] = useState(false);
+  const [myDisplayName, setMyDisplayName] = useState("NITA Student");
+  const [toast, setToast] = useState<string | null>(null);
+
+  const overridesRef = useRef(overrides);
+  overridesRef.current = overrides;
+
+  const buildingByPickId = useMemo(() => {
+    const m = new Map<number, CampusBuildingData>();
+    for (const b of CAMPUS_DATA.buildings) m.set(b.pick_id, b);
+    return m;
+  }, []);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => {
+      setToast((prev) => (prev === msg ? null : prev));
+    }, 3600);
+  }, []);
+
+  const toBuildingEntity = useCallback((b: CampusBuildingData, ovs: OverrideMap): SelectedEntity => {
+    const ov = ovs[b.mesh_name];
+    const effectiveName = ov?.display_name || b.display_name;
+    const effectiveCat = ov?.category ?? b.category;
+    return {
+      kind: "building",
+      id: b.mesh_name,
+      pickId: b.pick_id,
+      osmId: b.osm_id,
+      displayName: effectiveName || `Unnamed Building (${b.osm_id})`,
+      rawName: effectiveName,
+      category: effectiveCat,
+      isNamed: Boolean(effectiveName),
+      lat: b.lat,
+      lon: b.lon,
+      worldXZ: metersToWorldXZ(b.center_xz[0], b.center_xz[1]),
+      heightM: b.height_m,
+      levels: b.levels,
+      areaM2: b.area_m2,
+      heightSource: b.height_source,
+      source: b.source,
+    };
+  }, []);
+
+  const toPoiEntity = useCallback(
+    (p: PoiMarkerData): SelectedEntity => ({
+      kind: "poi",
+      id: p.id,
+      pickId: null,
+      osmId: p.osm_id,
+      displayName: p.display_name,
+      rawName: p.display_name,
+      category: p.category,
+      isNamed: true,
+      lat: p.lat,
+      lon: p.lon,
+      worldXZ: metersToWorldXZ(p.pos_xz[0], p.pos_xz[1]),
+      heightM: null,
+      levels: null,
+      areaM2: null,
+      heightSource: null,
+      note: p.note,
+    }),
+    []
+  );
+
+  // Build fuzzy search items across named buildings, overridden buildings, and 5 POI markers
+  const searchItems = useMemo<SearchItem[]>(() => {
+    const list: SearchItem[] = [];
+    for (const b of CAMPUS_DATA.buildings) {
+      const ov = overrides[b.mesh_name];
+      const name = ov?.display_name || b.display_name;
+      if (!name) continue;
+      const cat = ov?.category ?? b.category;
+      list.push({
+        key: b.mesh_name,
+        kind: "building",
+        displayName: name,
+        meshName: b.mesh_name,
+        category: cat,
+        categoryLabel: CATEGORY_META[cat].label,
+        nicknames: b.aliases ?? [],
+        pickId: b.pick_id,
+        poiId: null,
+      });
+    }
+    for (const p of CAMPUS_DATA.poi_markers) {
+      list.push({
+        key: p.id,
+        kind: "poi",
+        displayName: p.display_name,
+        meshName: p.id,
+        category: p.category,
+        categoryLabel: CATEGORY_META[p.category].label,
+        nicknames: p.aliases ?? [],
+        pickId: null,
+        poiId: p.id,
+      });
+    }
+    return list.sort((a, b) => a.displayName.localeCompare(b.displayName));
+  }, [overrides]);
+
+  // Mount WebGPU renderer first; seamlessly fall back to Three.js WebGL2 (GLB + Draco) if
+  // insecure context, navigator.gpu missing, requestAdapter() returns null, or WebGPU init fails.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let cancelled = false;
+    let activeHandle: CampusRendererHandle | null = null;
+
+    const handleShareLink = (handle: CampusRendererHandle) => {
+      const loc = new URLSearchParams(window.location.search).get("loc");
+      if (!loc) return;
+      const b = CAMPUS_DATA.buildings.find((x) => x.mesh_name === loc);
+      if (b) {
+        handle.selectBuilding(b.pick_id, true);
+        setSelected(toBuildingEntity(b, overridesRef.current));
+      } else {
+        const p = CAMPUS_DATA.poi_markers.find((x) => x.id === loc);
+        if (p) {
+          const [wx, wz] = metersToWorldXZ(p.pos_xz[0], p.pos_xz[1]);
+          handle.flyToLandmark(p.id, wx, wz, 26);
+          setSelected(toPoiEntity(p));
+        }
+      }
+    };
+
+    const makeCallbacks = (
+      getHandle: () => CampusRendererHandle | null,
+      onFatal: (msg: string) => void
+    ) => ({
+      onReady: () => {
+        if (cancelled) return;
+        setReady(true);
+        const h = getHandle();
+        if (h) handleShareLink(h);
+      },
+      onSelectBuilding: (pickId: number) => {
+        if (pickId === 0) {
+          setSelected(null);
+          return;
+        }
+        const b = buildingByPickId.get(pickId);
+        if (!b) return;
+        setSelected(toBuildingEntity(b, overridesRef.current));
+        getHandle()?.selectBuilding(pickId, true);
+      },
+      onHoverBuilding: (payload: HoverPayload | null) => {
+        if (!payload) {
+          setHoverInfo(null);
+          return;
+        }
+        const b = buildingByPickId.get(payload.pickId);
+        if (!b) {
+          setHoverInfo(null);
+          return;
+        }
+        const ov = overridesRef.current[b.mesh_name];
+        const name = ov?.display_name || b.display_name;
+        if (!name) {
+          setHoverInfo(null);
+          return;
+        }
+        setHoverInfo({
+          label: name,
+          category: ov?.category ?? b.category,
+          x: payload.x,
+          y: payload.y,
+        });
+      },
+      onProjectPins: (pins: Parameters<PoiMarkersHandle["update"]>[0], gpsPin: Parameters<PoiMarkersHandle["update"]>[1], camDist: number) => {
+        poiMarkersRef.current?.update(pins, gpsPin, camDist);
+      },
+      onProjectLive: (points: Parameters<LiveLayerHandle["update"]>[0]) => {
+        liveLayerRef.current?.update(points);
+        selectionBadgeRef.current?.update(points);
+      },
+      onFatalError: onFatal,
+    });
+
+    if (renderMode === "webgl2") {
+      import("./webgl/three_fallback")
+        .then(({ createThreeFallbackRenderer }) => {
+          if (cancelled) return;
+          const handle = createThreeFallbackRenderer(
+            canvas,
+            overridesRef.current,
+            makeCallbacks(
+              () => activeHandle,
+              (msg) => {
+                if (!cancelled) setFatalError(`WEBGL2_FAILED: ${msg}`);
+              }
+            )
+          );
+          activeHandle = handle;
+          rendererRef.current = handle;
+        })
+        .catch((err: unknown) => {
+          if (!cancelled) {
+            setFatalError(`WEBGL2_IMPORT_FAILED: ${err instanceof Error ? err.message : String(err)}`);
+          }
+        });
+    } else {
+      const handle = createCampusRenderer(
+        canvas,
+        overridesRef.current,
+        makeCallbacks(
+          () => activeHandle,
+          (msg) => {
+            if (cancelled) return;
+            console.warn(`[WebGPU] Falling back to Three.js WebGL2 (${msg})`);
+            setFallbackReason(msg);
+            setReady(false);
+            setRenderMode("webgl2");
+          }
+        )
+      );
+      activeHandle = handle;
+      rendererRef.current = handle;
+    }
+
+    return () => {
+      cancelled = true;
+      activeHandle?.dispose();
+      rendererRef.current = null;
+    };
+  }, [renderMode, buildingByPickId, toBuildingEntity, toPoiEntity]);
+
+  // Automatic Day / Evening / Night cycle synced with local clock every 60s when set to Auto
+  useEffect(() => {
+    const syncClock = () => {
+      if (moodMode === "auto") {
+        const next = resolveAutoMood();
+        setMood(next);
+        rendererRef.current?.setMood(next);
+      } else {
+        setMood(moodMode);
+        rendererRef.current?.setMood(moodMode);
+      }
+    };
+    syncClock();
+    if (!ready) return;
+    if (moodMode !== "auto") return;
+    const timer = window.setInterval(syncClock, 60_000);
+    return () => window.clearInterval(timer);
+  }, [moodMode, ready, renderMode]);
+
+  // Initialize hybrid Online (Supabase Realtime) + Offline P2P Mesh (Nearby Connections) + Demo fallback
+  useEffect(() => {
+    const rt = createRealtimeMesh({
+      onUsersChange: (users) => setLiveUsers(users),
+      onSosChange: (alerts) => setSosAlerts(alerts),
+      onMeshStatusChange: (status, peers) => {
+        setMeshStatus(status);
+        setPeerCount(peers);
+      },
+    });
+    realtimeRef.current = rt;
+    setSelfId(rt.selfId);
+    setMeshStatus(rt.status);
+    return () => {
+      const wid = watchIdRef.current;
+      watchIdRef.current = null;
+      if (wid !== null) {
+        if (typeof wid === "string") void Geolocation.clearWatch({ id: wid });
+        else if (navigator.geolocation) navigator.geolocation.clearWatch(wid);
+      }
+      rt.dispose();
+      realtimeRef.current = null;
+    };
+  }, []);
+
+  // Native Android hardware Back Button handling via @capacitor/app
+  const uiStateRef = useRef({ showSosModal, showLiveModal, devMode, hasSelected: Boolean(selected) });
+  uiStateRef.current = { showSosModal, showLiveModal, devMode, hasSelected: Boolean(selected) };
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let handle: { remove(): Promise<void> } | null = null;
+    void CapApp.addListener("backButton", () => {
+      const st = uiStateRef.current;
+      if (st.showSosModal) {
+        setShowSosModal(false);
+      } else if (st.showLiveModal) {
+        setShowLiveModal(false);
+      } else if (st.devMode) {
+        setDevMode(false);
+      } else if (st.hasSelected) {
+        setSelected(null);
+        rendererRef.current?.selectBuilding(0, false);
+      } else {
+        void CapApp.exitApp();
+      }
+    }).then((h) => {
+      handle = h;
+    });
+    return () => {
+      void handle?.remove();
+    };
+  }, []);
+
+  // Filter nearby SOS alerts (<= 500m from current GPS; campus-wide with badge if no local GPS active)
+  const visibleSosItems = useMemo<VisibleSosItem[]>(() => {
+    return sosAlerts
+      .map((alert) => {
+        const isSelf = alert.senderId === selfId;
+        const distanceM = localGps
+          ? haversineMeters(localGps.lat, localGps.lon, alert.lat, alert.lon)
+          : null;
+        return { alert, distanceM, isSelf };
+      })
+      .filter((item) => item.isSelf || item.distanceM === null || item.distanceM <= SOS_NEARBY_RADIUS_M)
+      .sort((a, b) => (a.distanceM ?? 0) - (b.distanceM ?? 0));
+  }, [sosAlerts, selfId, localGps]);
+
+  const visibleSosAlerts = useMemo(() => visibleSosItems.map((x) => x.alert), [visibleSosItems]);
+  const selfActiveSos = useMemo(
+    () => sosAlerts.find((a) => a.senderId === selfId) ?? null,
+    [sosAlerts, selfId]
+  );
+
+  // Push live user avatars + active SOS beacons into whichever 3D renderer is active (WebGPU or WebGL2)
+  useEffect(() => {
+    const markers = [
+      ...liveUsers.map((u) => ({ id: `u_${u.id}`, lat: u.lat, lon: u.lon, isSos: false })),
+      ...visibleSosAlerts.map((a) => ({ id: `s_${a.id}`, lat: a.lat, lon: a.lon, isSos: true })),
+    ];
+    rendererRef.current?.setLiveMarkers(markers);
+  }, [liveUsers, visibleSosAlerts, ready, renderMode]);
+
+  const handleStopLiveShare = useCallback(() => {
+    const wid = watchIdRef.current;
+    watchIdRef.current = null;
+    if (wid !== null) {
+      if (typeof wid === "string") void Geolocation.clearWatch({ id: wid });
+      else if (navigator.geolocation) navigator.geolocation.clearWatch(wid);
+    }
+    setIsSharingLive(false);
+    void realtimeRef.current?.stopSharing();
+    showToast("Live location sharing stopped.");
+  }, [showToast]);
+
+  const handleStartLiveShare = useCallback(
+    async (name: string, useDemoLocation: boolean) => {
+      setShowLiveModal(false);
+      setMyDisplayName(name);
+      const color = pickUserColor(realtimeRef.current?.selfId || name);
+
+      if (useDemoLocation) {
+        const jitterLat = (Math.random() - 0.5) * 0.0005;
+        const jitterLon = (Math.random() - 0.5) * 0.0005;
+        const simLat = 23.840909 + jitterLat;
+        const simLon = 91.421407 + jitterLon;
+        setLocalGps({ lat: simLat, lon: simLon });
+        rendererRef.current?.setGpsLocation({ lat: simLat, lon: simLon });
+        const [wx, wz] = gpsToWorldXZ(simLat, simLon);
+        rendererRef.current?.flyToWorldXZ(wx, wz, 28);
+        setIsSharingLive(true);
+        void realtimeRef.current?.startSharing({ name, lat: simLat, lon: simLon, color, simulated: true });
+        showToast(
+          `Sharing live as "${name}" (${
+            meshStatus === "online" ? "Online" : meshStatus === "p2p_mesh" ? "P2P Mesh" : "Demo Mode"
+          })`
+        );
+        return;
+      }
+
+      const prevWid = watchIdRef.current;
+      if (prevWid !== null) {
+        if (typeof prevWid === "string") void Geolocation.clearWatch({ id: prevWid });
+        else if (navigator.geolocation) navigator.geolocation.clearWatch(prevWid);
+      }
+
+      let started = false;
+      const onFix = (latitude: number, longitude: number, accuracy?: number) => {
+        setLocalGps({ lat: latitude, lon: longitude });
+        rendererRef.current?.setGpsLocation({ lat: latitude, lon: longitude });
+        if (!started) {
+          started = true;
+          void realtimeRef.current?.startSharing({ name, lat: latitude, lon: longitude, accuracy, color });
+          if (isWithinCampusBounds(latitude, longitude)) {
+            const [wx, wz] = gpsToWorldXZ(latitude, longitude);
+            rendererRef.current?.flyToWorldXZ(wx, wz, 30);
+            showToast(`Live location active as "${name}"`);
+          } else {
+            showToast("Live GPS active (outside NITA campus bounds).");
+          }
+        } else {
+          void realtimeRef.current?.updateLocation({ name, lat: latitude, lon: longitude, accuracy, color });
+        }
+      };
+
+      if (Capacitor.isNativePlatform()) {
+        try {
+          const perm = await Geolocation.requestPermissions();
+          if (perm.location !== "granted" && perm.coarseLocation !== "granted") {
+            showToast("Location permission denied — enable GPS in Android Settings.");
+            return;
+          }
+          setIsSharingLive(true);
+          const wid = await Geolocation.watchPosition(
+            { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 },
+            (pos, err) => {
+              if (err) {
+                showToast(`Live GPS error: ${err.message}`);
+                handleStopLiveShare();
+                return;
+              }
+              if (pos) onFix(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+            }
+          );
+          watchIdRef.current = wid;
+        } catch (err) {
+          showToast(`GPS error: ${err instanceof Error ? err.message : String(err)}`);
+          handleStopLiveShare();
+        }
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        showToast("Geolocation unavailable — enable simulated campus location to test.");
+        return;
+      }
+      setIsSharingLive(true);
+      watchIdRef.current = navigator.geolocation.watchPosition(
+        (pos) => onFix(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy),
+        (err) => {
+          showToast(`Live GPS error: ${err.message}`);
+          handleStopLiveShare();
+        },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 }
+      );
+    },
+    [handleStopLiveShare, meshStatus, showToast]
+  );
+
+  const handleSendSos = useCallback(
+    async (tag: SosTag, note: string, useDemoLocation: boolean) => {
+      let coords = localGps;
+      if (!coords && useDemoLocation) {
+        coords = { lat: 23.84548, lon: 91.42515 };
+        setLocalGps(coords);
+        rendererRef.current?.setGpsLocation(coords);
+      }
+      if (!coords && Capacitor.isNativePlatform()) {
+        try {
+          await Geolocation.requestPermissions();
+          const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 6000 });
+          coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+          setLocalGps(coords);
+          rendererRef.current?.setGpsLocation(coords);
+        } catch {
+          coords = { lat: 23.840909, lon: 91.421407 };
+        }
+      } else if (!coords && navigator.geolocation) {
+        try {
+          const pos = await new Promise<GeolocationPosition>((resolve, reject) =>
+            navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 6000 })
+          );
+          coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+          setLocalGps(coords);
+          rendererRef.current?.setGpsLocation(coords);
+        } catch {
+          coords = { lat: 23.840909, lon: 91.421407 };
+        }
+      }
+      if (!coords) coords = { lat: 23.840909, lon: 91.421407 };
+
+      const alert = await realtimeRef.current?.sendSos({
+        senderName: myDisplayName || "NITA Student",
+        lat: coords.lat,
+        lon: coords.lon,
+        tag,
+        note: note || undefined,
+        simulated: useDemoLocation && !localGps,
+      });
+      if (alert) {
+        const [wx, wz] = gpsToWorldXZ(alert.lat, alert.lon);
+        rendererRef.current?.flyToWorldXZ(wx, wz, 24);
+        showToast(`SOS broadcast (${tag}). Tap "I'm Safe" anytime to cancel.`);
+      }
+    },
+    [localGps, myDisplayName, showToast]
+  );
+
+  const handleCancelSos = useCallback(
+    (alertId?: string) => {
+      void realtimeRef.current?.cancelSos(alertId);
+      showToast("SOS alert cleared — glad you're safe.");
+    },
+    [showToast]
+  );
+
+  // Shift + D toggles Dev Naming & Tuning Mode
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
+      if (e.shiftKey && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        setDevMode((prev) => {
+          const next = !prev;
+          showToast(next ? "Dev Mode ON — click any building to rename" : "Dev Mode OFF");
+          return next;
+        });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showToast]);
+
+  const handleSelectSearch = (item: SearchItem) => {
+    if (item.kind === "building" && item.pickId !== null) {
+      const b = buildingByPickId.get(item.pickId);
+      if (b) {
+        setSelected(toBuildingEntity(b, overrides));
+        rendererRef.current?.selectBuilding(b.pick_id, true);
+      }
+    } else if (item.poiId) {
+      const p = CAMPUS_DATA.poi_markers.find((x) => x.id === item.poiId);
+      if (p) {
+        handleSelectPoi(p);
+      }
+    }
+  };
+
+  const handleSelectPoi = (poi: PoiMarkerData) => {
+    const [wx, wz] = metersToWorldXZ(poi.pos_xz[0], poi.pos_xz[1]);
+    rendererRef.current?.selectBuilding(0, false);
+    rendererRef.current?.flyToLandmark(poi.id, wx, wz, 26);
+    setSelected(toPoiEntity(poi));
+  };
+
+  const handleCategoryChange = (filter: FilterPillId) => {
+    setActiveFilter(filter);
+    rendererRef.current?.setCategoryFilter(filter);
+  };
+
+  const handleSetMood = (nextMood: MoodId) => {
+    setMoodMode(nextMood);
+    setMood(nextMood);
+    rendererRef.current?.setMood(nextMood);
+  };
+
+  const handleCycleMoodMode = () => {
+    const order: readonly MoodMode[] = ["auto", "day", "golden", "night"];
+    const nextMode = order[(order.indexOf(moodMode) + 1) % order.length]!;
+    setMoodMode(nextMode);
+    const resolved = nextMode === "auto" ? resolveAutoMood() : nextMode;
+    setMood(resolved);
+    rendererRef.current?.setMood(resolved);
+    const label =
+      nextMode === "auto"
+        ? `Lighting: Auto (${resolved === "golden" ? "Evening" : resolved === "night" ? "Night" : "Day"})`
+        : `Lighting: ${nextMode === "golden" ? "Evening" : nextMode === "night" ? "Night" : "Day"}`;
+    showToast(label);
+  };
+
+  const handleLocateMe = async () => {
+    setLocating(true);
+    const applyFix = (latitude: number, longitude: number) => {
+      setLocating(false);
+      if (!isWithinCampusBounds(latitude, longitude)) {
+        showToast(`GPS found (${latitude.toFixed(4)}, ${longitude.toFixed(4)}) — outside NIT Agartala campus bounds.`);
+        return;
+      }
+      setLocalGps({ lat: latitude, lon: longitude });
+      rendererRef.current?.setGpsLocation({ lat: latitude, lon: longitude });
+      const { origin_lat, origin_lon, meters_per_deg_lat, meters_per_deg_lon } = CAMPUS_DATA.projection;
+      const [wx, wz] = metersToWorldXZ(
+        (longitude - origin_lon) * meters_per_deg_lon,
+        -(latitude - origin_lat) * meters_per_deg_lat
+      );
+      rendererRef.current?.flyToWorldXZ(wx, wz, 30);
+      showToast("Centered on your live campus location.");
+    };
+
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const perm = await Geolocation.requestPermissions();
+        if (perm.location !== "granted" && perm.coarseLocation !== "granted") {
+          setLocating(false);
+          showToast("Location permission denied.");
+          return;
+        }
+        const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 });
+        applyFix(pos.coords.latitude, pos.coords.longitude);
+      } catch (err) {
+        setLocating(false);
+        showToast(`Location error: ${err instanceof Error ? err.message : String(err)}`);
+      }
+      return;
+    }
+
+    if (!navigator.geolocation) {
+      setLocating(false);
+      showToast("Geolocation is unavailable in this browser.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => applyFix(pos.coords.latitude, pos.coords.longitude),
+      (err) => {
+        setLocating(false);
+        showToast(`Location error: ${err.message}`);
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  };
+
+  const handleSaveOverride = (meshName: string, osmId: string, displayName: string, category: CategoryId) => {
+    const next: OverrideMap = {
+      ...overrides,
+      [meshName]: {
+        mesh_name: meshName,
+        osm_id: osmId,
+        display_name: displayName,
+        category,
+        updated_at: new Date().toISOString(),
+      },
+    };
+    setOverrides(next);
+    saveOverrides(next);
+    const b = CAMPUS_DATA.buildings.find((x) => x.mesh_name === meshName);
+    if (b) {
+      rendererRef.current?.applyBuildingOverride(b.pick_id, category, Boolean(displayName));
+      setSelected(toBuildingEntity(b, next));
+    }
+    showToast(`Saved "${displayName || meshName}" (${CATEGORY_META[category].shortLabel})`);
+  };
+
+  const handleClearOverrides = () => {
+    setOverrides({});
+    saveOverrides({});
+    for (const b of CAMPUS_DATA.buildings) {
+      if (overrides[b.mesh_name]) {
+        rendererRef.current?.applyBuildingOverride(b.pick_id, b.category, b.is_named);
+      }
+    }
+    showToast("Cleared local naming overrides.");
+  };
+
+  const isNight = mood === "night" || mood === "golden";
+
+  if (fatalError) {
+    return <WebGpuFallback reason={fatalError} />;
+  }
+
+  return (
+    <div className="relative h-full w-full overflow-hidden overscroll-none">
+      <canvas
+        key={renderMode}
+        ref={canvasRef}
+        role="img"
+        style={{ touchAction: "none", overscrollBehavior: "none" }}
+        aria-label={`Interactive 3D ${renderMode === "webgpu" ? "WebGPU" : "WebGL2"} campus map of NIT Agartala. One-finger drag to pan, two-finger pinch to zoom and twist to rotate, tap a building for details.`}
+        className="block h-full w-full cursor-grab touch-none overscroll-none active:cursor-grabbing"
+      />
+
+      {/* Primary POI pins (7 always visible) + secondary pins revealed on zoom/filter/search */}
+      <PoiMarkers
+        ref={poiMarkersRef}
+        isNight={isNight}
+        selectedId={selected?.id ?? null}
+        activeFilter={activeFilter}
+        showAllPois={devMode}
+        onSelectPoi={handleSelectPoi}
+      />
+
+      {/* Opt-in Live Location avatars + high-visibility pulsing red SOS beacons */}
+      <LiveLayer
+        ref={liveLayerRef}
+        users={liveUsers}
+        alerts={visibleSosAlerts}
+        selfId={selfId}
+        onFocusLocation={(lat, lon) => {
+          const [wx, wz] = gpsToWorldXZ(lat, lon);
+          rendererRef.current?.flyToWorldXZ(wx, wz, 22);
+        }}
+      />
+
+      {/* Nearby SOS receiver alert banner */}
+      <SosAlertBanner
+        items={visibleSosItems}
+        onLocate={(alert) => {
+          const [wx, wz] = gpsToWorldXZ(alert.lat, alert.lon);
+          rendererRef.current?.flyToWorldXZ(wx, wz, 22);
+        }}
+        onCancelSelf={(id) => handleCancelSos(id)}
+      />
+
+      {/* Compact hover tooltip on named buildings */}
+      {hoverInfo && !devMode && (
+        <HoverTooltip
+          label={hoverInfo.label}
+          category={hoverInfo.category}
+          x={hoverInfo.x}
+          y={hoverInfo.y}
+          isNight={isNight}
+        />
+      )}
+
+      {/* Floating 3D Selection Pin/Badge anchored above the selected building */}
+      <SelectionBadge ref={selectionBadgeRef} entity={selected} isDark={isNight} />
+
+      {/* Top Overlay: Brand + Fuzzy Search + Category Filter Pills */}
+      <header
+        onPointerDown={(e) => e.stopPropagation()}
+        onTouchStart={(e) => e.stopPropagation()}
+        className="pointer-events-none fixed inset-x-0 top-0 z-20 flex flex-col gap-2.5 p-3 md:flex-row md:items-start md:justify-between md:p-5"
+      >
+        <div className="flex w-full flex-col gap-2 pr-13 md:max-w-[calc(100vw-88px)] md:pr-0">
+          <div className="flex items-center gap-2.5">
+            <div
+              className={`pointer-events-auto flex shrink-0 items-center gap-2 rounded-2xl px-3 py-2 ${
+                isNight ? "glass-dark text-slate-100" : "glass-light text-stone-900"
+              }`}
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#c96a42] text-[11px] font-bold text-white">
+                N
+              </span>
+              <span className="font-display hidden text-sm font-bold tracking-tight sm:inline">
+                NIT Agartala
+              </span>
+            </div>
+            <SearchBar items={searchItems} isNight={isNight} onSelect={handleSelectSearch} />
+          </div>
+          <FilterPills active={activeFilter} isNight={isNight} onChange={handleCategoryChange} />
+        </div>
+      </header>
+
+      {/* Right-hand floating controls bar */}
+      <div className="pointer-events-none fixed right-3 top-3 z-20 md:right-5 md:top-5">
+        <ControlsBar
+          moodMode={moodMode}
+          resolvedMood={mood}
+          locating={locating}
+          isSharingLive={isSharingLive}
+          devMode={devMode}
+          onCycleMoodMode={handleCycleMoodMode}
+          onResetView={() => {
+            setSelected(null);
+            rendererRef.current?.selectBuilding(0, false);
+            rendererRef.current?.resetView();
+          }}
+          onLocateMe={handleLocateMe}
+          onToggleLiveShare={() => {
+            if (isSharingLive) handleStopLiveShare();
+            else setShowLiveModal(true);
+          }}
+          onToggleDev={() => setDevMode(false)}
+        />
+      </div>
+
+      {/* Responsive Info Panel (bottom sheet on mobile / side card on desktop) */}
+      {selected && (
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+        >
+          <InfoPanel
+            entity={selected}
+            isNight={isNight}
+            devMode={devMode}
+            onClose={() => {
+              setSelected(null);
+              rendererRef.current?.selectBuilding(0, false);
+            }}
+          />
+        </div>
+      )}
+
+      {/* Shift + D Developer Naming & Visual Tuning Panel */}
+      {devMode && (
+        <DevDrawer
+          isNight={isNight}
+          mood={mood}
+          tiltShift={tiltShift}
+          idleOrbit={idleOrbit}
+          heightScale={heightScale}
+          liftCategory={liftCategory}
+          liftValue={lifts[liftCategory]}
+          selected={selected}
+          overrides={overrides}
+          onClose={() => setDevMode(false)}
+          onSetMood={handleSetMood}
+          onSetTiltShift={(v) => {
+            setTiltShift(v);
+            rendererRef.current?.setTiltShift(v);
+          }}
+          onSetIdleOrbit={(v) => {
+            setIdleOrbit(v);
+            rendererRef.current?.setIdleOrbit(v);
+          }}
+          onSetHeightScale={(v) => {
+            setHeightScale(v);
+            rendererRef.current?.setHeightScale(v);
+          }}
+          onSetLiftCategory={setLiftCategory}
+          onSetLiftValue={(v) => {
+            setLifts((prev) => ({ ...prev, [liftCategory]: v }));
+            rendererRef.current?.setNeighborhoodLift(liftCategory, v);
+          }}
+          onSaveOverride={handleSaveOverride}
+          onClearOverrides={handleClearOverrides}
+          onExportOverrides={() => exportOverridesJson(overrides)}
+        />
+      )}
+
+      {/* Mobile-first Emergency SOS button (tap or hold 1.5s) / I'm Safe cancel pill */}
+      <SosButton
+        hasActiveSelfSos={Boolean(selfActiveSos)}
+        hasOpenSheet={Boolean(selected)}
+        onOpenModal={() => setShowSosModal(true)}
+        onCancelSelfSos={() => handleCancelSos(selfActiveSos?.id)}
+      />
+
+      {/* Frosted-glass connectivity / mesh mode status pill */}
+      {!selected && (
+        <div
+          className={`pointer-events-none fixed bottom-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium shadow-md md:bottom-5 md:left-5 ${
+            isNight ? "glass-dark text-slate-200" : "glass-light text-stone-700"
+          }`}
+        >
+          <span
+            className={`h-2 w-2 rounded-full ${
+              isSharingLive
+                ? "animate-pulse bg-emerald-500"
+                : meshStatus === "online"
+                ? "bg-emerald-500"
+                : meshStatus === "p2p_mesh"
+                ? "bg-sky-500"
+                : meshStatus === "local_demo"
+                ? "bg-amber-500"
+                : "bg-stone-400"
+            }`}
+          />
+          {meshStatus === "online"
+            ? "Online"
+            : meshStatus === "p2p_mesh"
+            ? `Offline P2P Mesh${peerCount > 0 ? ` · ${peerCount}` : ""}`
+            : meshStatus === "local_demo"
+            ? "Local Demo"
+            : "Offline"}
+          {isSharingLive ? ` · LIVE (${liveUsers.length})` : ""}
+        </div>
+      )}
+
+      {showLiveModal && (
+        <LiveShareModal
+          isNight={isNight}
+          meshStatus={meshStatus}
+          defaultName={myDisplayName}
+          onConfirm={(n, d) => {
+            void handleStartLiveShare(n, d);
+          }}
+          onClose={() => setShowLiveModal(false)}
+        />
+      )}
+
+      {showSosModal && (
+        <SosModal
+          isNight={isNight}
+          meshStatus={meshStatus}
+          hasActiveSelfSos={Boolean(selfActiveSos)}
+          currentCoords={localGps}
+          onSendSos={(t, n, d) => {
+            void handleSendSos(t, n, d);
+          }}
+          onCancelSos={() => handleCancelSos(selfActiveSos?.id)}
+          onClose={() => setShowSosModal(false)}
+        />
+      )}
+
+      {/* Subtle renderer badge when automatically running on Three.js WebGL2 fallback */}
+      {renderMode === "webgl2" && ready && (
+        <div
+          title={fallbackReason || "Running on Three.js WebGL2 fallback"}
+          className={`pointer-events-auto fixed bottom-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide opacity-85 transition hover:opacity-100 md:bottom-5 md:right-5 ${
+            isNight ? "glass-dark text-sky-200" : "glass-light text-stone-700"
+          }`}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
+          WebGL Mode
+        </div>
+      )}
+
+      {/* Minimal loading pill before first frame */}
+      {!ready && (
+        <div
+          className={`pointer-events-none fixed left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 rounded-full px-4 py-2 text-xs font-semibold ${
+            isNight ? "glass-dark text-slate-100" : "glass-light text-stone-800"
+          }`}
+        >
+          {renderMode === "webgl2"
+            ? "Loading WebGL2 campus map…"
+            : "Initializing WebGPU campus map…"}
+        </div>
+      )}
+
+      {/* Toast notifications */}
+      {toast && (
+        <div
+          className={`pointer-events-none fixed left-1/2 top-28 z-40 -translate-x-1/2 rounded-full px-4 py-1.5 text-xs font-semibold shadow-lg md:top-20 ${
+            isNight ? "glass-dark text-amber-200" : "glass-light text-stone-900"
+          }`}
+        >
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}

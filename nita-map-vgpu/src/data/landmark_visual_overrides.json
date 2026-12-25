@@ -1,0 +1,173 @@
+{
+  "schema": "nita-landmark-visual-overrides-v2",
+  "source": "docs/photo_audit.md (Google Maps Satellite 19z-20z + exterior photos)",
+  "landmarks": {
+    "w1544302856": {
+      "label": "Administrative Block (AB1)",
+      "levels": 4,
+      "wall_hex": "#E8E3D8",
+      "trim_hex": "#B85236",
+      "facade": "punched",
+      "roof_type": "flat_portico",
+      "hero_accent": "admin_portico"
+    },
+    "w361838658": {
+      "label": "Main Academic Building",
+      "levels": 4,
+      "wall_hex": "#EAE3D5",
+      "trim_hex": "#C05A3E",
+      "facade": "punched",
+      "roof_type": "solar_flat"
+    },
+    "w1544302854": {
+      "label": "Golden Jubilee Knowledge Centre (Central Library)",
+      "levels": 3.5,
+      "wall_hex": "#D8C4A3",
+      "trim_hex": "#B34B3A",
+      "facade": "ribbon",
+      "material": "glass",
+      "roof_type": "flat_gold_dome",
+      "hero_accent": "library_dome"
+    },
+    "w361838514": {
+      "label": "Visvesvaraya Auditorium",
+      "levels": 2.5,
+      "wall_hex": "#DFD9C8",
+      "trim_hex": "#6E3438",
+      "facade": "storefront",
+      "roof_type": "visvesvaraya_pitched_solar"
+    },
+    "w1544302866": {
+      "label": "New Auditorium",
+      "levels": 3.0,
+      "wall_hex": "#E6E0D4",
+      "trim_hex": "#6E917D",
+      "facade": "ribbon",
+      "roof_type": "new_audi_fan_roof"
+    },
+    "w361838671": {
+      "label": "Maa Cafeteria & Virtual Classroom",
+      "levels": 2.2,
+      "wall_hex": "#E9E3D7",
+      "trim_hex": "#B5523A",
+      "facade": "storefront",
+      "roof_type": "solar_flat"
+    },
+    "w361838670": {
+      "label": "Old Central Library & NITA Canteen",
+      "levels": 2.5,
+      "wall_hex": "#EBE7DD",
+      "trim_hex": "#8E7F68",
+      "facade": "punched",
+      "roof_type": "flat"
+    },
+    "w361838504": {
+      "label": "ECE Department",
+      "levels": 5,
+      "wall_hex": "#E6E0D4",
+      "trim_hex": "#B3523B",
+      "facade": "punched",
+      "roof_type": "solar_flat"
+    },
+    "w1544302853": {
+      "label": "IIIT Agartala & CSE Department",
+      "levels": 4,
+      "wall_hex": "#E6D2C6",
+      "trim_hex": "#AD4E39",
+      "facade": "ribbon",
+      "roof_type": "solar_flat"
+    },
+    "w1544302855": {
+      "label": "Civil Engineering & SOM Building",
+      "levels": 4,
+      "wall_hex": "#CBCAC0",
+      "trim_hex": "#4A5E6D",
+      "facade": "ribbon",
+      "material": "glass",
+      "roof_type": "solar_flat"
+    },
+    "w1544302857": {
+      "label": "SAC, Academic Block 2 & M.Sc. Building",
+      "levels": 3.2,
+      "wall_hex": "#E8E3D9",
+      "trim_hex": "#9C4A3A",
+      "facade": "punched",
+      "roof_type": "solar_flat"
+    },
+    "r5385969": {
+      "label": "New Building & Science Block",
+      "levels": 4,
+      "wall_hex": "#EBE4D6",
+      "trim_hex": "#B8593E",
+      "facade": "punched",
+      "roof_type": "solar_flat"
+    },
+    "w361838519": {
+      "label": "KV Old Sheds (Former School)",
+      "levels": 1.2,
+      "wall_hex": "#D7E0E0",
+      "trim_hex": "#4A787A",
+      "facade": "punched",
+      "roof_type": "pitched_terracotta"
+    },
+    "ext_kv_math_bldg": {
+      "label": "Kendriya Vidyalaya (KV) & Dept. of Mathematics",
+      "levels": 3.0,
+      "wall_hex": "#5A7899",
+      "trim_hex": "#D99F2E",
+      "facade": "punched",
+      "roof_type": "flat"
+    },
+    "ext_bj_square": {
+      "label": "B. J. Square (Zone P Complex)",
+      "levels": 3.0,
+      "wall_hex": "#ECE8DF",
+      "trim_hex": "#B8493C",
+      "facade": "punched",
+      "roof_type": "bj_clover_caps"
+    },
+    "ext_civil_workshop": {
+      "label": "Civil Workshop",
+      "levels": 2.2,
+      "wall_hex": "#DCD4CA",
+      "trim_hex": "#7D3C3A",
+      "facade": "punched",
+      "roof_type": "solar_flat"
+    },
+    "ext_civil_workshop_vaults": {
+      "label": "Civil Workshop Vaulted Annex",
+      "levels": 2.0,
+      "wall_hex": "#E8E5DD",
+      "trim_hex": "#8C9398",
+      "facade": "punched",
+      "roof_type": "barrel_vaults_3"
+    },
+    "w361838531": { "label": "Aryabhatta Hostel (Block A)", "levels": 4.5, "wall_hex": "#D8D6CF", "trim_hex": "#9E4B3B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w1544302875": { "label": "Aryabhatta Hostel (Block B)", "levels": 4.5, "wall_hex": "#D8D6CF", "trim_hex": "#9E4B3B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838530": { "label": "Aryabhatta Hostel (Block C)", "levels": 4, "wall_hex": "#D8D6CF", "trim_hex": "#9E4B3B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838499": { "label": "Aryabhatta Hostel (Block D)", "levels": 4, "wall_hex": "#D8D6CF", "trim_hex": "#9E4B3B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838529": { "label": "Aryabhatta Hostel (Block E)", "levels": 4, "wall_hex": "#D8D6CF", "trim_hex": "#9E4B3B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838528": { "label": "Aryabhatta Hostel (Block F)", "levels": 4, "wall_hex": "#D8D6CF", "trim_hex": "#9E4B3B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838532": { "label": "Gargi Girls Hostel (Main Solar Wing)", "levels": 3.5, "wall_hex": "#ECE8DD", "trim_hex": "#A3493B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838509": { "label": "Gargi Girls Hostel (NE Wing)", "levels": 3.5, "wall_hex": "#ECE8DD", "trim_hex": "#A3493B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838476": { "label": "Gargi Girls Hostel (SE Wing)", "levels": 3.5, "wall_hex": "#ECE8DD", "trim_hex": "#A3493B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838517": { "label": "Gargi Girls Hostel (South Wing)", "levels": 3.5, "wall_hex": "#ECE8DD", "trim_hex": "#A3493B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838507": { "label": "Gargi Girls Hostel (East Wing)", "levels": 3.5, "wall_hex": "#ECE8DD", "trim_hex": "#A3493B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w1544302874": { "label": "RNT Hostel (Central Mess & Hub)", "levels": 2.5, "wall_hex": "#B4B9BD", "trim_hex": "#A64B3E", "facade": "punched", "roof_type": "flat" },
+    "w361838500": { "label": "RNT Hostel (ENE Wing)", "levels": 6.5, "wall_hex": "#C8CCD0", "trim_hex": "#A64B3E", "facade": "punched", "roof_type": "solar_flat" },
+    "ext_rnt_nnw_tower": { "label": "RNT Hostel (NNW Radial Tower)", "levels": 7.0, "wall_hex": "#C8CCD0", "trim_hex": "#A64B3E", "facade": "punched", "roof_type": "solar_flat" },
+    "ext_rnt_block_4": { "label": "RNT Hostel (Block 4 — East Wing)", "levels": 7.0, "wall_hex": "#C8CCD0", "trim_hex": "#A64B3E", "facade": "punched", "roof_type": "solar_flat" },
+    "ext_rnt_block_3_west": { "label": "RNT Hostel (Block 3 — West Wing)", "levels": 7.0, "wall_hex": "#C8CCD0", "trim_hex": "#A64B3E", "facade": "punched", "roof_type": "solar_flat" },
+    "ext_rnt_sw_wing": { "label": "RNT Hostel (SW Radial Wing)", "levels": 6.5, "wall_hex": "#C8CCD0", "trim_hex": "#A64B3E", "facade": "punched", "roof_type": "solar_flat" },
+    "w361838535": { "label": "Dhalai Hostel", "levels": 4, "wall_hex": "#DCE4EA", "trim_hex": "#2E7E99", "facade": "punched", "roof_type": "flat" },
+    "w361838660": { "label": "Gomati Hostel (IIITA)", "levels": 4, "wall_hex": "#DCE4EA", "trim_hex": "#2E7E99", "facade": "punched", "roof_type": "flat" },
+    "w361838692": { "label": "Old Howrah Hostel", "levels": 3, "wall_hex": "#E2E6E8", "trim_hex": "#3B7A9E", "facade": "punched", "roof_type": "flat" },
+    "w1544302876": { "label": "Guest House", "levels": 2.5, "wall_hex": "#EAE3D5", "trim_hex": "#B3523B", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "w361838521": { "label": "Health Centre (New Solar Wing)", "levels": 2.0, "wall_hex": "#F1F4F2", "trim_hex": "#3A9A98", "facade": "ribbon", "roof_type": "solar_flat" },
+    "w1544302877": { "label": "NIT Agartala Shopping Complex", "levels": 2, "wall_hex": "#F3E5C8", "trim_hex": "#D89A38", "facade": "storefront", "roof_type": "flat" },
+    "w361838601": { "label": "Monty Xerox & Common Room", "levels": 1.2, "wall_hex": "#EFE5CF", "trim_hex": "#2D8EA8", "facade": "storefront", "roof_type": "flat" },
+    "ext_sports_ew_hall": { "label": "Integrated Sports Complex (Main Hall)", "levels": 2.8, "wall_hex": "#E6E2DA", "trim_hex": "#C94A38", "facade": "ribbon", "roof_type": "solar_flat" },
+    "ext_sports_ns_hall": { "label": "Integrated Sports Complex (West Hall)", "levels": 2.6, "wall_hex": "#E4DFD7", "trim_hex": "#B34D39", "facade": "punched", "roof_type": "pitched_terracotta" },
+    "ext_sports_dome_arena": { "label": "Atal Bihari Vajpayee Sports Arena (Dome)", "levels": 2.8, "wall_hex": "#E4DFD7", "trim_hex": "#B3543B", "facade": "ribbon", "roof_type": "arena_dome", "hero_accent": "sports_dome" }
+  }
+}

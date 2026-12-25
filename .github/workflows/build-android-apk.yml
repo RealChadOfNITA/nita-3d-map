@@ -1,0 +1,75 @@
+name: Build Android Debug APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: android-debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Build NITA 3D Map APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # @capacitor/cli@9.2.1 requires Node >=24.0.0
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: nita-map-vgpu/package-lock.json
+
+      - name: Setup Java (JDK 21 Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+          cache: "gradle"
+
+      # Keep compileSdkVersion/targetSdkVersion 37 (required by AGP 9.4.1 & androidx.core 1.19.1)
+      # and ensure SDK platform 37 + licenses are available on the runner.
+      - name: Ensure Android SDK Platform 37 & accept licenses
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          if [ ! -d "$SDK_ROOT/platforms/android-37" ] && [ ! -d "$SDK_ROOT/platforms/android-37.0" ]; then
+            "$SDKMANAGER" --install "platforms;android-37" || "$SDKMANAGER" --install "platforms;android-37.0"
+          fi
+          if [ ! -d "$SDK_ROOT/build-tools/36.0.0" ] && [ ! -d "$SDK_ROOT/build-tools/37.0.0" ]; then
+            "$SDKMANAGER" --install "build-tools;36.0.0"
+          fi
+
+      - name: Install npm dependencies
+        working-directory: nita-map-vgpu
+        run: npm ci
+
+      - name: Build web assets and sync Capacitor Android
+        working-directory: nita-map-vgpu
+        run: npm run build && npx cap sync android
+
+      - name: Build debug APK with Gradle
+        working-directory: nita-map-vgpu/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NITA-3D-Map-debug-apk
+          path: nita-map-vgpu/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
