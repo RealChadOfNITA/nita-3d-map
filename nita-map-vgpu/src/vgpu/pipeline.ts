@@ -38,7 +38,7 @@ import { CAMPUS_VERTEX_STRIDE, patchBuildingStyle, type BuiltCampusMesh } from "
 import {
   BOARD_HALF_X,
   BOARD_HALF_Z,
-  HERO_FOCUS_WORLD_XZ,
+  metersToWorldXZ,
   OUTER_HALF_X,
   OUTER_HALF_Z,
   type CategoryId,
@@ -56,12 +56,13 @@ import shadowShader from "./shadow.wgsl";
 
 export const LENS: Lens = { fov: 30, near: 2, far: 1400 };
 const LENS_RISE = 0.08;
-// Centered on Google Maps focal point (23.8408767, 91.4214196 — NIT Agartala Academic Core)
+// Frames the built-up campus, from Gate 1 to the sports complex
+const HOME_XZ = metersToWorldXZ(-10, -190);
 export const HOME_VIEW = {
-  target: [HERO_FOCUS_WORLD_XZ[0], 0.8, HERO_FOCUS_WORLD_XZ[1]] as [number, number, number],
+  target: [HOME_XZ[0], 0.8, HOME_XZ[1]] as [number, number, number],
   yaw: 0.72,
   pitch: 0.62,
-  distance: 146,
+  distance: 92,
 };
 export const SHADOW_SIZE = 2048;
 const OUTLINE_CSS_PX = 4.8;

@@ -9,12 +9,14 @@ const repoRoot = path.resolve(root, "..");
 const featuresPath = path.join(repoRoot, "data", "campus_features.json");
 const overridesPath = path.join(root, "src", "data", "campus_overrides.json");
 const visualPath = path.join(root, "src", "data", "landmark_visual_overrides.json");
+const tracesPath = path.join(root, "src", "data", "satellite_traces.json");
 const outPath = path.join(root, "src", "data", "campus_data.json");
 const locationsOutPath = path.join(repoRoot, "output", "locations_3d.json");
 
 const features = JSON.parse(fs.readFileSync(featuresPath, "utf-8"));
 const overrides = JSON.parse(fs.readFileSync(overridesPath, "utf-8"));
 const visualSpec = JSON.parse(fs.readFileSync(visualPath, "utf-8"));
+const sat = JSON.parse(fs.readFileSync(tracesPath, "utf-8"));
 
 const originLat = features.meta.projection.origin_lat;
 const originLon = features.meta.projection.origin_lon;
@@ -35,15 +37,15 @@ const slugify = (s) =>
 
 const LEVEL_HEIGHT_M = 3.4;
 const DEFAULT_LEVELS = {
-  academics: 4.0,
-  hostels: 4.0,
-  sports: 2.8,
-  food_canteen: 1.5,
-  shops: 1.3,
-  admin: 3.5,
-  medical: 2.0,
-  residential: 2.0,
-  other: 2.0,
+  academics: 2,
+  hostels: 2,
+  sports: 1,
+  food_canteen: 1,
+  shops: 1,
+  admin: 2,
+  medical: 2,
+  residential: 2,
+  other: 1,
 };
 
 function rectRingLatLon(lat, lon, widthM, depthM, angleDeg) {
@@ -131,7 +133,7 @@ for (const fb of features.buildings) {
   } else {
     const a = fb.area_m2 || 100;
     if (category === "other") {
-      levels = a < 80 ? 1.1 : a < 250 ? 1.8 : a < 650 ? 2.6 : a < 1200 ? 3.2 : 4.0;
+      levels = a < 650 ? 1 : 2;
       heightSource = "area_default";
     } else {
       levels = DEFAULT_LEVELS[category] ?? 2.0;
@@ -214,6 +216,106 @@ for (const eb of overrides.extra_buildings || []) {
   });
 }
 
+// Corrections traced from the satellite image described in satellite_traces.json. All values are local
+// metres (+x east, +z south). Tall roofs lean north in the image, so outlines traced at roof level are
+// moved back to ground level in proportion to building height.
+function ringCenter(ring) {
+  let a = 0, x = 0, z = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length];
+    const k = p[0] * q[1] - q[0] * p[1];
+    a += k; x += (p[0] + q[0]) * k; z += (p[1] + q[1]) * k;
+  }
+  return [x / (3 * a), z / (3 * a)];
+}
+const round2 = (v) => Number(v.toFixed(2));
+const moveRing = (ring, dx, dz) => ring.map(([x, z]) => [round2(x + dx), round2(z + dz)]);
+
+/** One gable covering a simple building, aligned to its longest wall. */
+function autoGable(ring, col) {
+  let best = 0, ang = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length];
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (l > best) { best = l; ang = Math.atan2(q[1] - p[1], q[0] - p[0]); }
+  }
+  const c = Math.cos(ang), s = Math.sin(ang);
+  const us = ring.map(([x, z]) => x * c + z * s), vs = ring.map(([x, z]) => -x * s + z * c);
+  const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
+  const u = (u0 + u1) / 2, v = (v0 + v1) / 2;
+  return {
+    t: "gable", c: [round2(u * c - v * s), round2(u * s + v * c)], l: round2(u1 - u0), w: round2(v1 - v0),
+    a: round2((ang * 180) / Math.PI), h: Math.min(2, round2((v1 - v0) * 0.16)), col,
+  };
+}
+
+const campusRings = (features.campus_boundaries || []).map((cb) => cb.outer.map(toLocalMeters));
+function pointInRing([x, z], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, az] = ring[i], [bx, bz] = ring[j];
+    if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) inside = !inside;
+  }
+  return inside;
+}
+
+const isOldOutline = (id) => id.startsWith("w361838") || id.startsWith("r53859");
+const removedIds = new Set(sat.removed.map((r) => r.osm_id));
+for (let i = buildings.length - 1; i >= 0; i--) if (removedIds.has(buildings[i].osm_id)) buildings.splice(i, 1);
+
+const seenTraces = new Set();
+function applyTrace(b, t) {
+  if (t?.unname) Object.assign(b, { display_name: null, is_named: false, aliases: [], mesh_name: uniqueMeshName(null, b.osm_id) });
+  for (const k of ["display_name", "aliases", "category", "wall_hex", "trim_hex", "facade", "roof_type", "height_m", "levels"]) {
+    if (t?.[k] != null) b[k] = t[k];
+  }
+  if (t?.material) b.material_override = t.material === "facade" ? null : t.material;
+  if (t?.height_m != null) b.height_source = t.height_from ?? "satellite_estimate";
+  const lean = b.height_m * sat.roof_lean_per_metre;
+  if (t?.roof_outline_xz) {
+    b.outer_xz = moveRing(t.roof_outline_xz, 0, lean);
+    b.source = "satellite_trace";
+  } else if (isOldOutline(b.osm_id)) {
+    const [dx, dz] = sat.old_outline_shift_m;
+    b.outer_xz = moveRing(b.outer_xz, dx, dz);
+    b.inners_xz = b.inners_xz.map((r) => moveRing(r, dx, dz));
+  } else if (b.source === "osm") {
+    b.outer_xz = moveRing(b.outer_xz, 0, lean);
+    b.inners_xz = b.inners_xz.map((r) => moveRing(r, 0, lean));
+  }
+  if (t?.roof_outline_xz) b.inners_xz = [];
+  if (t?.holes_xz) b.inners_xz = t.holes_xz.map((r) => moveRing(r, 0, lean));
+  if (t?.roof_parts) b.roof_parts = t.roof_parts.map((p) => ({ ...p, c: [p.c[0], round2(p.c[1] + lean)] }));
+  if (b.roof_type === "gable_auto") {
+    b.roof_type = "traced";
+    b.roof_parts = [autoGable(b.outer_xz, b.trim_hex)];
+  }
+  const { origin_lat, origin_lon } = features.meta.projection;
+  b.center_xz = ringCenter(b.outer_xz).map(round2);
+  b.lat = Number((origin_lat - b.center_xz[1] / mpdLat).toFixed(7));
+  b.lon = Number((origin_lon + b.center_xz[0] / mpdLon).toFixed(7));
+  b.area_m2 = Number((ringAreaM2(b.outer_xz) - b.inners_xz.reduce((s, r) => s + ringAreaM2(r), 0)).toFixed(1));
+  b.levels = Math.max(1, Math.round(b.levels));
+  // Decides whether the building stands on the raised campus slab or the ground around it.
+  b.on_campus = campusRings.some((ring) => pointInRing(b.center_xz, ring));
+}
+for (const b of buildings) {
+  seenTraces.add(b.osm_id);
+  applyTrace(b, sat.buildings[b.osm_id]);
+}
+for (const [id, t] of Object.entries(sat.buildings)) {
+  if (seenTraces.has(id)) continue;
+  if (!t.roof_outline_xz) throw new Error(`satellite_traces: ${id} matches no building and has no outline`);
+  const b = {
+    pick_id: pickId++, mesh_name: uniqueMeshName(t.display_name ?? null, id), display_name: t.display_name ?? null,
+    osm_id: id, category: t.category, is_named: Boolean(t.display_name), aliases: [], lat: 0, lon: 0, area_m2: 0,
+    height_m: t.height_m, levels: t.levels, height_source: t.height_from, wall_hex: null, trim_hex: null, facade: null,
+    material_override: null, roof_type: "flat", source: "satellite_trace", on_campus: true, center_xz: [0, 0], outer_xz: [], inners_xz: [],
+  };
+  applyTrace(b, t);
+  buildings.push(b);
+}
+
 const campusBoundaries = (features.campus_boundaries || []).map((cb) => ({
   osm_id: cb.osm_id,
   name: cb.name,
@@ -221,14 +323,17 @@ const campusBoundaries = (features.campus_boundaries || []).map((cb) => ({
   inners_xz: (cb.inners || []).map((ring) => ring.map(toLocalMeters)),
 }));
 
-const zoneOverlays = (overrides.zone_overlays || []).map((z) => ({
+const replacedZones = new Set(sat.zone_overlays.map((z) => z.id));
+const zoneOverlays = (overrides.zone_overlays || []).filter((z) => !replacedZones.has(z.id)).map((z) => ({
   ...z,
   outer_xz: z.outer.map(toLocalMeters),
 }));
 
-const heroStructures = (overrides.hero_structures || []).map((hs) => ({
+zoneOverlays.push(...sat.zone_overlays);
+
+const heroStructures = (overrides.hero_structures || []).filter((hs) => !sat.landmarks_drawn_as_roofs.includes(hs.id)).map((hs) => ({
   ...hs,
-  pos_xz: toLocalMeters([hs.lat, hs.lon]),
+  pos_xz: sat.moved_landmarks[hs.id] ?? toLocalMeters([hs.lat, hs.lon]),
   corners_xz: Array.isArray(hs.corners) ? hs.corners.map(toLocalMeters) : undefined,
 }));
 
@@ -240,7 +345,11 @@ const roads = (features.roads || []).map((r) => ({
   points_xz: (r.points || []).map(toLocalMeters),
 }));
 
-const poiMarkers = (overrides.poi_markers || []).map((p) => ({
+const toLatLon = ([x, z]) => ({
+  lat: Number((originLat - z / mpdLat).toFixed(7)),
+  lon: Number((originLon + x / mpdLon).toFixed(7)),
+});
+const poiMarkers = (overrides.poi_markers || []).map((p) => (sat.moved_landmarks[p.id] ? { ...p, ...toLatLon(sat.moved_landmarks[p.id]) } : p)).map((p) => ({
   id: p.id,
   osm_id: p.id,
   display_name: p.display_name,
@@ -290,6 +399,7 @@ const payload = {
   buildings,
   roads,
   poi_markers: poiMarkers,
+  tree_cover: sat.tree_cover,
 };
 
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
@@ -344,7 +454,7 @@ fs.writeFileSync(locationsOutPath, JSON.stringify(locPayload, null, 2), "utf-8")
 console.log(
   `Prepared ${outPath}: ${buildings.length} buildings (${buildings.filter((b) => b.is_named).length} named, ` +
     `${buildings.filter((b) => !b.is_named).length} unnamed, ` +
-    `${enrichedCount} enriched OSM unnamed, ${(overrides.extra_buildings || []).length} extra GMaps traced/pin buildings), ` +
+    `${enrichedCount} enriched OSM unnamed, ${(overrides.extra_buildings || []).length} extra GMaps traced/pin buildings, ${Object.keys(sat.buildings).length} satellite corrections, ${sat.removed.length} removed), ` +
     `${roads.length} roads, ${zoneOverlays.length} zone overlays, ${heroStructures.length} hero structures, ` +
     `${poiMarkers.length} POIs (${(fs.statSync(outPath).size / 1024).toFixed(1)} KB)`
 );

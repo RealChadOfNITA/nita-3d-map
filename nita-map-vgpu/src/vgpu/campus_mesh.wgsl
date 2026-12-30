@@ -29,7 +29,9 @@ import {
 @group(0) @binding(2) var shadowMap: texture_depth_2d;
 @group(0) @binding(3) var shadowSampler: sampler_comparison;
 
-const FLOOR: f32 = 0.36;
+// One 3.4 m storey at HEIGHT_SCALE (types.ts); window sizes below were tuned for 0.36 and follow it.
+const FLOOR: f32 = 0.204;
+const DETAIL: f32 = FLOOR / 0.36;
 const FACADE_HOUSE: u32 = 0u;
 const FACADE_RIBBON: u32 = 2u;
 const FACADE_STOREFRONT: u32 = 3u;
@@ -174,7 +176,7 @@ fn fs_main(input: CampusVarying) -> @location(0) vec4f {
     let u = input.wallUv.x;
     let v = input.wallUv.y;
     let faceWidth = max(0.35, input.wallUv.z);
-    let height = max(0.4, input.wallUv.w);
+    let height = max(0.16, input.wallUv.w);
 
     let floorCount = max(1.0, round(height / FLOOR));
     let floorHeight = height / floorCount;
@@ -190,6 +192,8 @@ fn fs_main(input: CampusVarying) -> @location(0) vec4f {
       spacing = 0.50;
       half = vec2f(0.20, 0.11);
     }
+    spacing *= DETAIL;
+    half *= DETAIL;
     let columns = max(1.0, round(faceWidth / spacing));
     let cell = vec2f(faceWidth / columns, floorHeight);
     let coord = vec2f(u, v);
@@ -197,8 +201,8 @@ fn fs_main(input: CampusVarying) -> @location(0) vec4f {
 
     // Architectural plinth + category cornice/accent strip at top edge!
     let topDist = height - v;
-    let cornice = 1.0 - smoothstep(0.065 - uvFp.y, 0.065 + uvFp.y, topDist);
-    let plinth = 1.0 - smoothstep(0.09 - uvFp.y, 0.09 + uvFp.y, v);
+    let cornice = 1.0 - smoothstep(0.034 - uvFp.y, 0.034 + uvFp.y, topDist);
+    let plinth = 1.0 - smoothstep(0.035 - uvFp.y, 0.035 + uvFp.y, v);
     windowMask *= (1.0 - smoothstep(0.02, 0.09, cornice)) * (1.0 - smoothstep(0.02, 0.07, plinth));
 
     let faceHash = i32(floor(input.extra.x * 13.0));
@@ -230,25 +234,25 @@ fn fs_main(input: CampusVarying) -> @location(0) vec4f {
 
       // Subtle warm shopfront awnings & signage on restaurants/shops (Gate 2 Market + canteens)!
       if (facade == FACADE_STOREFRONT) {
-        let awning = (1.0 - smoothstep(0.08, 0.28 + uvFp.y, v)) * smoothstep(0.03, 0.08 + uvFp.y, v);
+        let awning = (1.0 - smoothstep(0.05, 0.15 + uvFp.y, v)) * smoothstep(0.02, 0.045 + uvFp.y, v);
         albedo = mix(albedo, input.trimTint * mix(1.0, 0.75, scene.nightBlend), awning * 0.72);
         emission += mix(vec3f(1.0, 0.78, 0.48), input.trimTint * 1.15, 0.50) * awning * mix(0.05, 0.52, scene.nightBlend) * zoomEmissiveFade;
       }
 
       // Subtle storey line between floors
       let floorPhase = fract(v / floorHeight);
-      let floorLine = 1.0 - smoothstep(0.012, 0.03 + uvFp.y, min(floorPhase, 1.0 - floorPhase) * floorHeight);
+      let floorLine = 1.0 - smoothstep(0.007, 0.017 + uvFp.y, min(floorPhase, 1.0 - floorPhase) * floorHeight);
       albedo *= 1.0 - floorLine * 0.14 * (1.0 - windowMask);
     }
 
     // Subtle crisp accent strip just under the roof cornice on named landmarks!
     if (isNamed) {
-      let strip = 1.0 - smoothstep(0.018, 0.028 + uvFp.y, abs(topDist - 0.105));
+      let strip = 1.0 - smoothstep(0.008, 0.014 + uvFp.y, abs(topDist - 0.05));
       emission += input.trimTint * strip * mix(0.10, 0.48, scene.nightBlend);
       albedo = mix(albedo, input.trimTint * 1.08, strip * 0.58);
     }
 
-    occlusion = mix(0.55, 1.0, smoothstep(0.0, 0.45, v));
+    occlusion = mix(0.62, 1.0, smoothstep(0.0, 0.26, v));
   } else if (mat == MATERIAL_ROOF_TOP) {
     // Clean flat Modular City roof deck (real 3D parapet rim strips handle category edges — zero radial spokes!)
     let gravel = cellHash(vec3i(floor(input.worldPosition * 4.5)), seed).x;

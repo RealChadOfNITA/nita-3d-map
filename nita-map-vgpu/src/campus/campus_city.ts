@@ -13,6 +13,8 @@ import {
   SLAB_TOP_Y,
   WORLD_SCALE,
   buildingWorldHeight,
+  CENTER_OFFSET_Z,
+  CENTER_OFFSET_X,
   metersToWorldXZ,
   type CampusBuildingData,
   type CategoryId,
@@ -196,7 +198,7 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
     const inners = b.inners_xz.map((r) => r.map(([mx, mz]) => metersToWorldXZ(mx, mz)));
     const centerInside =
       pointInRingXZ(cx, cz, outer) && !inners.some((hole) => pointInRingXZ(cx, cz, hole));
-    if (!centerInside) continue;
+    if (!centerInside || b.roof_type === "traced") continue;
 
     const h = buildingWorldHeight(b, 1);
     const baseY = b.on_campus === false || b.source === "gmaps_pin_footprint" ? 0.08 : SLAB_TOP_Y - 0.04;
@@ -211,7 +213,7 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
     if (b.roof_type === "pitched_terracotta" && b.area_m2 >= 200) {
       const rw = Math.min(2.6, approxSide * 0.92);
       const rd = Math.min(2.2, approxSide * 0.72);
-      const rh = 0.42;
+      const rh = 0.2;
       const capRoof = addInstancedPart(
         parent,
         "roof",
@@ -258,7 +260,7 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
       // Hero architectural crown / penthouse box + HVAC unit on major landmarks
       const cw = Math.min(1.15, approxSide * 0.34);
       const cd = Math.min(0.85, approxSide * 0.25);
-      const ch = Math.min(0.42, h * 0.20 + 0.12);
+      const ch = Math.min(0.2, h * 0.12 + 0.05);
       const crown = addInstancedPart(
         parent,
         "box",
@@ -289,8 +291,8 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
       const cap = addInstancedPart(
         parent,
         "box",
-        [cx, roofY + ch + 0.035, cz],
-        [cw * 1.06, 0.07, cd * 1.06],
+        [cx, roofY + ch + 0.015, cz],
+        [cw * 1.06, 0.03, cd * 1.06],
         ang,
         b.pick_id,
         trimCol,
@@ -302,7 +304,7 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
         handle: cap.handle,
         baseY,
         buildingHeight: h,
-        heightOffset: ch + 0.035,
+        heightOffset: ch + 0.015,
         isCrown: false,
         pickId: b.pick_id,
         x: cx,
@@ -319,8 +321,8 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
         const hvac = addInstancedPart(
           parent,
           "box",
-          [cx + ox, roofY + 0.11, cz + oz],
-          [0.24, 0.22, 0.22],
+          [cx + ox, roofY + 0.05, cz + oz],
+          [0.2, 0.1, 0.18],
           ang,
           b.pick_id,
           HVAC_COLOR,
@@ -332,7 +334,7 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
           handle: hvac.handle,
           baseY,
           buildingHeight: h,
-          heightOffset: 0.11,
+          heightOffset: 0.05,
           isCrown: false,
           pickId: b.pick_id,
           x: cx + ox,
@@ -346,7 +348,7 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
       // Subtle HVAC / stairwell box on medium-to-large campus buildings
       const mw = Math.min(0.45, approxSide * 0.26);
       const md = Math.min(0.36, approxSide * 0.21);
-      const mh = 0.16;
+      const mh = 0.09;
       const box = addInstancedPart(
         parent,
         "box",
@@ -370,36 +372,6 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
         z: cz,
         category: cat,
         isTrim: false,
-      });
-      roofPartCount++;
-    } else if (b.area_m2 >= 45 && b.area_m2 < 260 && b.roof_type === "flat" && seededRand(rng) > 0.55) {
-      // Modular City terracotta hip roof accent on small residential cottages / kiosks
-      const rw = Math.min(0.75, approxSide * 0.92);
-      const rd = Math.min(0.75, approxSide * 0.92);
-      const rh = 0.22;
-      const pyr = addInstancedPart(
-        parent,
-        "roof",
-        [cx, roofY + rh * 0.5, cz],
-        [rw, rh, rd],
-        ang,
-        b.pick_id,
-        cat === "other" ? srgb("#b5532f") : trimCol,
-        [MATERIAL.roof, 99, catIdx, b.pick_id]
-      );
-      rooftopRefs.push({
-        node: pyr.node,
-        mesh: "roof",
-        handle: pyr.handle,
-        baseY,
-        buildingHeight: h,
-        heightOffset: rh * 0.5,
-        isCrown: false,
-        pickId: b.pick_id,
-        x: cx,
-        z: cz,
-        category: cat,
-        isTrim: true,
       });
       roofPartCount++;
     }
@@ -428,38 +400,33 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
     if (hs.kind === "gate_1") {
       // Main Gate: cream twin pillars + terracotta canopy + 3 small domes (from Google Maps photo!)
       const gY = SLAB_TOP_Y;
-      addInstancedPart(heroGroup, "box", rel(-0.62, gY + 0.42, 0), [0.24, 0.84, 0.24], rotY, 0, creamCol, [MATERIAL.plain, 0, 9, 501]);
-      addInstancedPart(heroGroup, "box", rel(0.62, gY + 0.42, 0), [0.24, 0.84, 0.24], rotY, 0, creamCol, [MATERIAL.plain, 0, 9, 502]);
-      addInstancedPart(heroGroup, "box", rel(0, gY + 0.90, 0), [1.62, 0.16, 0.42], rotY, 0, terraCol, [MATERIAL.plain, 0, 9, 503]);
+      addInstancedPart(heroGroup, "box", rel(-0.62, gY + 0.231, 0), [0.24, 0.462, 0.24], rotY, 0, creamCol, [MATERIAL.plain, 0, 9, 501]);
+      addInstancedPart(heroGroup, "box", rel(0.62, gY + 0.231, 0), [0.24, 0.462, 0.24], rotY, 0, creamCol, [MATERIAL.plain, 0, 9, 502]);
+      addInstancedPart(heroGroup, "box", rel(0, gY + 0.495, 0), [1.62, 0.088, 0.42], rotY, 0, terraCol, [MATERIAL.plain, 0, 9, 503]);
       for (const dx of [-0.46, 0, 0.46]) {
-        addInstancedPart(heroGroup, "tree", rel(dx, gY + 1.06, 0), [0.28, 0.24, 0.28], rotY, 0, creamCol, [MATERIAL.plain, 0, 9, 504]);
+        addInstancedPart(heroGroup, "tree", rel(dx, gY + 0.583, 0), [0.28, 0.132, 0.28], rotY, 0, creamCol, [MATERIAL.plain, 0, 9, 504]);
       }
       roofPartCount += 6;
     } else if (hs.kind === "gate_2") {
       // Gate 2: dark steel gate + brick-red central guard pillar + flanking concrete posts
       const gY = 0.08;
-      addInstancedPart(heroGroup, "box", rel(0, gY + 0.42, 0), [0.22, 0.84, 0.22], rotY, 0, brickRed, [MATERIAL.plain, 0, 9, 511]);
-      addInstancedPart(heroGroup, "box", rel(-0.56, gY + 0.34, 0), [0.16, 0.68, 0.16], rotY, 0, srgb("#a6a59f"), [MATERIAL.plain, 0, 9, 512]);
-      addInstancedPart(heroGroup, "box", rel(0.56, gY + 0.34, 0), [0.16, 0.68, 0.16], rotY, 0, srgb("#a6a59f"), [MATERIAL.plain, 0, 9, 513]);
-      addInstancedPart(heroGroup, "box", rel(0, gY + 0.52, 0), [1.14, 0.08, 0.06], rotY, 0, darkSteel, [MATERIAL.plain, 0, 9, 514]);
+      addInstancedPart(heroGroup, "box", rel(0, gY + 0.231, 0), [0.22, 0.462, 0.22], rotY, 0, brickRed, [MATERIAL.plain, 0, 9, 511]);
+      addInstancedPart(heroGroup, "box", rel(-0.56, gY + 0.187, 0), [0.16, 0.374, 0.16], rotY, 0, srgb("#a6a59f"), [MATERIAL.plain, 0, 9, 512]);
+      addInstancedPart(heroGroup, "box", rel(0.56, gY + 0.187, 0), [0.16, 0.374, 0.16], rotY, 0, srgb("#a6a59f"), [MATERIAL.plain, 0, 9, 513]);
+      addInstancedPart(heroGroup, "box", rel(0, gY + 0.286, 0), [1.14, 0.044, 0.06], rotY, 0, darkSteel, [MATERIAL.plain, 0, 9, 514]);
       roofPartCount += 4;
     } else if (hs.kind === "gate_3") {
       // Gate 3: reddish-brown masonry piers + dark metal crossbar
       const gY = SLAB_TOP_Y;
-      addInstancedPart(heroGroup, "box", rel(-0.48, gY + 0.38, 0), [0.22, 0.76, 0.22], rotY, 0, masonryBrown, [MATERIAL.plain, 0, 9, 521]);
-      addInstancedPart(heroGroup, "box", rel(0.48, gY + 0.38, 0), [0.22, 0.76, 0.22], rotY, 0, masonryBrown, [MATERIAL.plain, 0, 9, 522]);
-      addInstancedPart(heroGroup, "box", rel(0, gY + 0.60, 0), [0.98, 0.09, 0.07], rotY, 0, darkSteel, [MATERIAL.plain, 0, 9, 523]);
+      addInstancedPart(heroGroup, "box", rel(-0.48, gY + 0.209, 0), [0.22, 0.418, 0.22], rotY, 0, masonryBrown, [MATERIAL.plain, 0, 9, 521]);
+      addInstancedPart(heroGroup, "box", rel(0.48, gY + 0.209, 0), [0.22, 0.418, 0.22], rotY, 0, masonryBrown, [MATERIAL.plain, 0, 9, 522]);
+      addInstancedPart(heroGroup, "box", rel(0, gY + 0.330, 0), [0.98, 0.050, 0.07], rotY, 0, darkSteel, [MATERIAL.plain, 0, 9, 523]);
       roofPartCount += 3;
     } else if (hs.kind === "admin_portico") {
       // Admin Building projecting white portico canopy + circular terracotta oculus accent
-      const aB = CAMPUS_DATA.buildings.find((b) => b.osm_id === "w1544302856");
-      const baseH = aB ? buildingWorldHeight(aB, 1) : 1.9;
-      const pRef = addInstancedPart(heroGroup, "box", rel(0, SLAB_TOP_Y + 0.45, 0), [0.85, 0.9, 0.52], rotY, aB?.pick_id ?? 0, srgb("#f2efe9"), [MATERIAL.plain, 99, CATEGORY_INDEX.admin, 531]);
-      const pCap = addInstancedPart(heroGroup, "box", rel(0, SLAB_TOP_Y + 0.96, 0), [0.96, 0.14, 0.60], rotY, aB?.pick_id ?? 0, srgb("#b85236"), [MATERIAL.plain, 99, CATEGORY_INDEX.admin, 532]);
-      if (aB) {
-        rooftopRefs.push({ node: pRef.node, mesh: "box", handle: pRef.handle, baseY: SLAB_TOP_Y, buildingHeight: baseH * 0.25, heightOffset: 0.2, isCrown: false, pickId: aB.pick_id, x: hx, z: hz, category: "admin", isTrim: false });
-        rooftopRefs.push({ node: pCap.node, mesh: "box", handle: pCap.handle, baseY: SLAB_TOP_Y, buildingHeight: baseH * 0.48, heightOffset: 0.14, isCrown: false, pickId: aB.pick_id, x: hx, z: hz, category: "admin", isTrim: true });
-      }
+      const pickId = CAMPUS_DATA.buildings.find((b) => b.osm_id === "w1544302856")?.pick_id ?? 0;
+      addInstancedPart(heroGroup, "box", rel(0, SLAB_TOP_Y + 0.2, 0), [0.46, 0.4, 0.2], rotY, pickId, srgb("#f2efe9"), [MATERIAL.plain, 99, CATEGORY_INDEX.admin, 531]);
+      addInstancedPart(heroGroup, "box", rel(0, SLAB_TOP_Y + 0.42, 0), [0.52, 0.05, 0.25], rotY, pickId, srgb("#b85236"), [MATERIAL.plain, 99, CATEGORY_INDEX.admin, 532]);
       roofPartCount += 2;
     } else if (hs.kind === "knowledge_park") {
       // Golden Swami Vivekananda statue on stepped pedestal + black bollards + corner banyan tree + park lamps!
@@ -491,55 +458,22 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
       addInstancedPart(heroGroup, "tree", [banyanPos[0], SLAB_TOP_Y + 0.62, banyanPos[2]], [0.82, 0.60, 0.82], 0.4, 0, srgb("#4e733b"), [MATERIAL.foliage, 0, 9, 631]);
       roofPartCount += 21;
     } else if (hs.kind === "visvesvaraya_plaza") {
-      // Deep cantilevered charcoal entrance canopy + Sir M. Visvesvaraya statue pedestal on plaza!
-      const vB = CAMPUS_DATA.buildings.find((b) => b.osm_id === "w361838514");
-      const canPos = rel(-0.26, SLAB_TOP_Y + 0.46, -0.34);
-      addInstancedPart(heroGroup, "box", canPos, [0.76, 0.09, 0.36], rotY, vB?.pick_id ?? 0, srgb("#2f3438"), [MATERIAL.plain, 99, CATEGORY_INDEX.academics, 641]);
-      addInstancedPart(heroGroup, "box", [hx - 0.16, SLAB_TOP_Y + 0.18, hz + 0.28], [0.18, 0.26, 0.18], rotY, 0, srgb("#484c52"), [MATERIAL.plain, 0, 9, 642]);
-      addInstancedPart(heroGroup, "tree", [hx - 0.16, SLAB_TOP_Y + 0.37, hz + 0.28], [0.09, 0.16, 0.09], rotY, 0, srgb("#d1c9b8"), [MATERIAL.plain, 0, 9, 643]);
-      roofPartCount += 3;
-    } else if (hs.kind === "library_dome") {
-      // Golden Jubilee Knowledge Centre: cream colonnaded drum + iconic METALLIC GOLD central dome (step_119_shot_1.png!)
-      const lB = CAMPUS_DATA.buildings.find((b) => b.osm_id === "w1544302854");
-      const lH = lB ? buildingWorldHeight(lB, 1) : 1.7;
-      const lY = SLAB_TOP_Y - 0.04 + lH;
-      const goldDome = srgb("#cfa346");
-      const drum = addInstancedPart(heroGroup, "box", [hx, lY + 0.16, hz], [0.88, 0.32, 0.88], 0, lB?.pick_id ?? 0, srgb("#f0ebe0"), [MATERIAL.plain, 99, CATEGORY_INDEX.academics, 541]);
-      const dome = addInstancedPart(heroGroup, "tree", [hx, lY + 0.42, hz], [0.96, 0.62, 0.96], 0, lB?.pick_id ?? 0, goldDome, [MATERIAL.plain, 99, CATEGORY_INDEX.academics, 542]);
-      // 4 square corner tower caps matching step_119_shot_1.png!
-      for (const [dx, dz] of [[-0.68, -0.68], [0.68, -0.68], [0.68, 0.68], [-0.68, 0.68]]) {
-        const tw = addInstancedPart(heroGroup, "box", [hx + dx, lY + 0.10, hz + dz], [0.38, 0.20, 0.38], 0, lB?.pick_id ?? 0, srgb("#d8c4a3"), [MATERIAL.plain, 99, CATEGORY_INDEX.academics, 543]);
-        if (lB) rooftopRefs.push({ node: tw.node, mesh: "box", handle: tw.handle, baseY: SLAB_TOP_Y - 0.04, buildingHeight: lH, heightOffset: 0.10, isCrown: false, pickId: lB.pick_id, x: hx + dx, z: hz + dz, category: "academics", isTrim: false });
-      }
-      if (lB) {
-        rooftopRefs.push({ node: drum.node, mesh: "box", handle: drum.handle, baseY: SLAB_TOP_Y - 0.04, buildingHeight: lH, heightOffset: 0.16, isCrown: false, pickId: lB.pick_id, x: hx, z: hz, category: "academics", isTrim: false });
-        rooftopRefs.push({ node: dome.node, mesh: "tree", handle: dome.handle, baseY: SLAB_TOP_Y - 0.04, buildingHeight: lH, heightOffset: 0.42, isCrown: false, pickId: lB.pick_id, x: hx, z: hz, category: "academics", isTrim: false });
-      }
-      roofPartCount += 6;
-    } else if (hs.kind === "sports_dome") {
-      // ABV Sports Complex true EAST circular terracotta arena dome (darkened from pale grey so it pops sharply!)
-      const sB = CAMPUS_DATA.buildings.find((b) => b.osm_id === "ext_sports_dome_arena");
-      const sH = sB ? buildingWorldHeight(sB, 1) : 1.6;
-      const sY = SLAB_TOP_Y - 0.04 + sH;
-      const fascia = addInstancedPart(heroGroup, "box", [hx, sY + 0.08, hz], [1.96, 0.16, 1.96], rotY, sB?.pick_id ?? 0, srgb("#8e392a"), [MATERIAL.plain, 99, CATEGORY_INDEX.sports, 551]);
-      const dome = addInstancedPart(heroGroup, "tree", [hx, sY + 0.36, hz], [2.16, 0.92, 2.16], rotY, sB?.pick_id ?? 0, srgb("#b3543b"), [MATERIAL.roof, 99, CATEGORY_INDEX.sports, 552]);
-      if (sB) {
-        rooftopRefs.push({ node: fascia.node, mesh: "box", handle: fascia.handle, baseY: SLAB_TOP_Y - 0.04, buildingHeight: sH, heightOffset: 0.08, isCrown: false, pickId: sB.pick_id, x: hx, z: hz, category: "sports", isTrim: true });
-        rooftopRefs.push({ node: dome.node, mesh: "tree", handle: dome.handle, baseY: SLAB_TOP_Y - 0.04, buildingHeight: sH, heightOffset: 0.36, isCrown: false, pickId: sB.pick_id, x: hx, z: hz, category: "sports", isTrim: false });
-      }
+      // Sir M. Visvesvaraya statue
+      addInstancedPart(heroGroup, "box", [hx - 0.16, SLAB_TOP_Y + 0.08, hz + 0.28], [0.09, 0.12, 0.09], rotY, 0, srgb("#484c52"), [MATERIAL.plain, 0, 9, 642]);
+      addInstancedPart(heroGroup, "tree", [hx - 0.16, SLAB_TOP_Y + 0.19, hz + 0.28], [0.05, 0.11, 0.05], rotY, 0, srgb("#d1c9b8"), [MATERIAL.plain, 0, 9, 643]);
       roofPartCount += 2;
     } else if (hs.kind === "tsr_water_tower") {
       // Elevated circular concrete water tank in TSR Camp (step_90_shot_1.png!)
       const wtCol = srgb("#d8d3c8");
       const wtTrim = srgb("#8c9296");
-      addInstancedPart(heroGroup, "box", [hx, 0.65, hz], [0.22, 1.25, 0.22], 0, 0, wtTrim, [MATERIAL.plain, 0, 9, 650]);
-      addInstancedPart(heroGroup, "tree", [hx, 1.38, hz], [0.62, 0.42, 0.62], 0, 0, wtCol, [MATERIAL.plain, 0, 9, 651]);
+      addInstancedPart(heroGroup, "box", [hx, 0.5, hz], [0.16, 0.95, 0.16], 0, 0, wtTrim, [MATERIAL.plain, 0, 9, 650]);
+      addInstancedPart(heroGroup, "tree", [hx, 1.05, hz], [0.46, 0.32, 0.46], 0, 0, wtCol, [MATERIAL.plain, 0, 9, 651]);
       roofPartCount += 2;
     }
   }
 
-  // 2. Scatter ~1,220 lush low-poly instanced trees across expanded campus + TSR/outer border
-  const targetTrees = 1220;
+  // 2. Trees, placed according to the tree cover measured from satellite imagery
+  const targetTrees = 2100;
   const placed: [number, number][] = [];
   const pCell = 1.0;
   const pGrid = new Map<string, number[]>();
@@ -547,7 +481,7 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
 
   const bGridCell = 4.0;
   const bGrid = new Map<string, number[]>();
-  const bPad = 0.35;
+  const bPad = 0.2;
   campusMesh.buildingFootprints.forEach((fp, idx) => {
     for (let gx = Math.floor((fp.minX - bPad) / bGridCell); gx <= Math.floor((fp.maxX + bPad) / bGridCell); gx++) {
       for (let gz = Math.floor((fp.minZ - bPad) / bGridCell); gz <= Math.floor((fp.maxZ + bPad) / bGridCell); gz++) {
@@ -587,24 +521,29 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
     const bk = `${Math.floor(x / bGridCell)},${Math.floor(z / bGridCell)}`;
     for (const i of bGrid.get(bk) ?? []) {
       const fp = campusMesh.buildingFootprints[i]!;
-      if (x >= fp.minX - bPad && x <= fp.maxX + bPad && z >= fp.minZ - bPad && z <= fp.maxZ + bPad) return false;
+      if (x < fp.minX - bPad || x > fp.maxX + bPad || z < fp.minZ - bPad || z > fp.maxZ + bPad) continue;
+      if (pointInRingXZ(x, z, fp.outer)) return false;
+      for (let k = 0; k < fp.outer.length; k++) {
+        const p = fp.outer[k]!, q = fp.outer[(k + 1) % fp.outer.length]!;
+        if (pointToSegDist(x, z, p[0], p[1], q[0], q[1]) < bPad) return false;
+      }
     }
     for (const i of sGrid.get(bk) ?? []) {
       const seg = campusMesh.roadSegments[i]!;
-      if (pointToSegDist(x, z, seg.ax, seg.az, seg.bx, seg.bz) < seg.halfWidth + 0.22) return false;
+      if (pointToSegDist(x, z, seg.ax, seg.az, seg.bx, seg.bz) < seg.halfWidth + 0.16) return false;
     }
     // Keep Stadium pitch, Knowledge Park, Circular Radial Garden, Visvesvaraya Plaza, TSR Parade Ground, KV Playground & Gate 2 Market clear of random trees
     for (const hs of CAMPUS_DATA.hero_structures || []) {
       const [hx, hz] = metersToWorldXZ(hs.pos_xz[0], hs.pos_xz[1]);
-      if (hs.kind === "stadium_pitch" && Math.hypot(x - hx, z - hz) < 2.8) return false;
+      if (hs.kind === "stadium_pitch" && Math.hypot(x - hx, z - hz) < 2.2) return false;
       if (hs.kind === "knowledge_park" && Math.hypot(x - hx, z - hz) < 1.85) return false;
-      if (hs.kind === "rnt_courtyard" && Math.hypot(x - hx, z - hz) < 2.55) return false;
+      if (hs.kind === "rnt_courtyard" && Math.hypot(x - hx, z - hz) < 1.0) return false;
       if (hs.kind === "radial_garden" && Math.hypot(x - hx, z - hz) < 1.48) return false;
       if (hs.kind === "visvesvaraya_plaza" && Math.hypot(x - hx, z - hz) < 1.05) return false;
       if (hs.kind === "tsr_parade_ground" && Math.abs(x - hx) < 1.55 && Math.abs(z - hz) < 1.85) return false;
     }
     for (const zo of CAMPUS_DATA.zone_overlays || []) {
-      if (zo.kind === "market" || zo.kind === "kv_playground") {
+      if (zo.kind === "market" || zo.kind === "lake" || zo.kind === "field") {
         const ring = zo.outer_xz.map(([mx, mz]) => metersToWorldXZ(mx, mz));
         if (pointInRingXZ(x, z, ring)) return false;
       }
@@ -620,67 +559,31 @@ export function createCampusCity(campusMesh: BuiltCampusMesh, overrides: Overrid
     list.push(id);
   };
 
-  // Avenue trees flanking wider roads inside campus
-  for (const seg of campusMesh.roadSegments) {
-    if (placed.length >= Math.floor(targetTrees * 0.28)) break;
-    if (seg.halfWidth < 0.11) continue;
-    const dx = seg.bx - seg.ax;
-    const dz = seg.bz - seg.az;
-    const len = Math.hypot(dx, dz);
-    if (len < 1.1) continue;
-    const ux = dx / len;
-    const uz = dz / len;
-    const nx = -uz;
-    const nz = ux;
-    const offset = seg.halfWidth + 0.34;
-    for (let d = 0.5; d < len - 0.4; d += 0.95 + seededRand(rng) * 0.5) {
-      if (placed.length >= Math.floor(targetTrees * 0.28)) break;
-      const side = seededRand(rng) > 0.5 ? 1 : -1;
-      const tx = seg.ax + ux * d + nx * offset * side;
-      const tz = seg.az + uz * d + nz * offset * side;
-      if (inCampus(tx, tz) && isClear(tx, tz, 0.72)) pushTree(tx, tz);
-    }
-  }
-
-  // Lush groves inside the campus boundary
+  const cover = CAMPUS_DATA.tree_cover;
+  const coverAt = (x: number, z: number): number => {
+    const col = Math.floor((x / WORLD_SCALE + CENTER_OFFSET_X - cover.min_x) / cover.cell_m);
+    const row = Math.floor((z / WORLD_SCALE + CENTER_OFFSET_Z - cover.min_z) / cover.cell_m);
+    return Number(cover.rows[row]?.[col] ?? 0) / 9;
+  };
   let attempts = 0;
-  while (placed.length < Math.floor(targetTrees * 0.88) && attempts < 18000) {
+  while (placed.length < targetTrees && attempts < 60000) {
     attempts++;
-    const x = (seededRand(rng) * 2 - 1) * (BOARD_HALF_X - 1.2);
-    const z = (seededRand(rng) * 2 - 1) * (BOARD_HALF_Z - 1.2);
-    if (!inCampus(x, z)) continue;
-    if (isClear(x, z, 0.68)) {
-      pushTree(x, z);
-      const companions = 1 + Math.floor(seededRand(rng) * 2);
-      for (let c = 0; c < companions && placed.length < Math.floor(targetTrees * 0.88); c++) {
-        const ang = seededRand(rng) * Math.PI * 2;
-        const dist = 0.52 + seededRand(rng) * 0.58;
-        const nx = x + Math.cos(ang) * dist;
-        const nz = z + Math.sin(ang) * dist;
-        if (inCampus(nx, nz) && isClear(nx, nz, 0.52)) pushTree(nx, nz);
-      }
-    }
-  }
-
-  // Light framing trees in outer meadow
-  attempts = 0;
-  while (placed.length < targetTrees && attempts < 6000) {
-    attempts++;
-    const x = (seededRand(rng) * 2 - 1) * (BOARD_HALF_X - 1.0);
-    const z = (seededRand(rng) * 2 - 1) * (BOARD_HALF_Z - 1.0);
-    if (inCampus(x, z)) continue;
-    if (isClear(x, z, 1.35)) pushTree(x, z);
+    const x = (seededRand(rng) * 2 - 1) * (BOARD_HALF_X - 0.8);
+    const z = (seededRand(rng) * 2 - 1) * (BOARD_HALF_Z - 0.8);
+    // Dense woodland wins most of the budget; the campus itself gets more than its surroundings.
+    const chance = coverAt(x, z) ** 2 * (inCampus(x, z) ? 1 : 0.4);
+    if (seededRand(rng) < chance && isClear(x, z, 0.46)) pushTree(x, z);
   }
 
   // Emit trunk + canopy instances (category = 9 means exempt from building category dimming!)
   for (let i = 0; i < placed.length; i++) {
     const [tx, tz] = placed[i]!;
     const groundY = inCampus(tx, tz) ? SLAB_TOP_Y : 0.0;
-    const radius = 0.30 + seededRand(rng) * 0.24;
-    const trunkH = 0.26 + seededRand(rng) * 0.24;
+    const radius = 0.21 + seededRand(rng) * 0.15;
+    const trunkH = 0.10 + seededRand(rng) * 0.10;
     const leafCol = treeProtos[i % treeProtos.length]!;
-    addInstancedPart(foliageGroup, "box", [tx, groundY + trunkH * 0.5, tz], [0.08, trunkH, 0.08], 0, 0, TRUNK_COLOR, [MATERIAL.trunk, 0, 9, i + 1]);
-    addInstancedPart(foliageGroup, "tree", [tx, groundY + trunkH + radius * 0.86, tz], [radius * 2, radius * 2.2, radius * 2], seededRand(rng) * Math.PI, 0, leafCol, [MATERIAL.foliage, 0, 9, i + 1]);
+    addInstancedPart(foliageGroup, "box", [tx, groundY + trunkH * 0.5, tz], [0.05, trunkH, 0.05], 0, 0, TRUNK_COLOR, [MATERIAL.trunk, 0, 9, i + 1]);
+    addInstancedPart(foliageGroup, "tree", [tx, groundY + trunkH + radius * 0.72, tz], [radius * 2, radius * 1.8, radius * 2], seededRand(rng) * Math.PI, 0, leafCol, [MATERIAL.foliage, 0, 9, i + 1]);
   }
 
   let worldRevision = 1;

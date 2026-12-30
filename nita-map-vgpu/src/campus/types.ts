@@ -258,6 +258,36 @@ export interface CampusBuildingData {
   readonly center_xz: readonly [number, number];
   readonly outer_xz: readonly (readonly [number, number])[];
   readonly inners_xz: readonly (readonly (readonly [number, number])[])[];
+  readonly roof_parts?: readonly RoofPartData[];
+}
+
+/** A roof element traced from satellite imagery. Lengths in metres, `a` in degrees from east towards south. */
+export interface RoofPartData {
+  readonly t: "hip" | "gable" | "vault" | "rows" | "box" | "dome" | "cone";
+  readonly c: readonly [number, number];
+  readonly l: number;
+  readonly w: number;
+  readonly a: number;
+  /** Rise above the wall top. */
+  readonly h: number;
+  readonly col: string;
+  /** Vault bays, panel rows, or cone sides. */
+  readonly n?: number;
+  /** Offset above the wall top. */
+  readonly y?: number;
+  /** Solar panels on the south-facing slope of a gable. */
+  readonly sol?: number;
+  readonly ridge?: string;
+  /** Surface colour under panel rows. */
+  readonly bg?: string;
+}
+
+/** Share of each square covered by trees (0-9), row by row from the north-west corner. */
+export interface TreeCoverData {
+  readonly min_x: number;
+  readonly min_z: number;
+  readonly cell_m: number;
+  readonly rows: readonly string[];
 }
 
 export interface CampusRoadData {
@@ -348,13 +378,14 @@ export interface CampusDataset {
   readonly buildings: readonly CampusBuildingData[];
   readonly roads: readonly CampusRoadData[];
   readonly poi_markers: readonly PoiMarkerData[];
+  readonly tree_cover: TreeCoverData;
 }
 
 export const CAMPUS_DATA = rawData as unknown as CampusDataset;
 
 export const WORLD_SCALE = 0.04;
-export const BASE_HEIGHT_SCALE = 0.11;
-export const HERO_HEIGHT_SCALE = 0.14;
+/** Same for every building so relative heights are true. 1.5x the ground scale keeps the model readable from above. */
+export const HEIGHT_SCALE = 0.06;
 export const SLAB_TOP_Y = 0.24;
 export const SLAB_BOTTOM_Y = -0.75;
 
@@ -388,8 +419,7 @@ export function isWithinCampusBounds(lat: number, lon: number): boolean {
 }
 
 export function buildingWorldHeight(b: CampusBuildingData, heightMultiplier = 1): number {
-  const scale = b.is_named ? HERO_HEIGHT_SCALE : BASE_HEIGHT_SCALE;
-  return Math.max(0.42, b.height_m * scale * heightMultiplier);
+  return Math.max(0.18, b.height_m * HEIGHT_SCALE * heightMultiplier);
 }
 
 export interface SelectedEntity {

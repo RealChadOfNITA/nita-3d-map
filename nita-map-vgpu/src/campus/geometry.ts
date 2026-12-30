@@ -11,9 +11,11 @@ import {
   SLAB_TOP_Y,
   WORLD_SCALE,
   buildingWorldHeight,
+  HEIGHT_SCALE,
   metersToWorldXZ,
   type CampusBuildingData,
   type CategoryId,
+  type RoofPartData,
 } from "./types";
 import type { OverrideMap } from "./dev_overrides";
 
@@ -492,9 +494,8 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
     const outer = ensureCCWTop(cleanRing(zo.outer_xz));
     if (outer.length < 3) continue;
     const zCol = srgb(zo.color_hex) as [number, number, number];
-    const yOverlay = zo.kind === "market" ? 0.08 : zo.kind === "kv_playground" ? SLAB_TOP_Y + 0.03 : 0.05;
-    const matOverlay = zo.kind === "kv_playground" ? MATERIAL.sportsTurf : MATERIAL.zoneOverlay;
-    buildExtrudedRoofCap(mb, outer, [], yOverlay, 0, zCol, zCol, 0, matOverlay, 0, 9, 31);
+    const yOverlay = zo.kind === "market" ? 0.08 : zo.kind === "lake" || zo.kind === "field" ? SLAB_TOP_Y + 0.02 : 0.05;
+    buildExtrudedRoofCap(mb, outer, [], yOverlay, 0, zCol, zCol, 0, MATERIAL.zoneOverlay, 0, 9, 31);
   }
 
   // Helper to push a flat horizontal quad at y with normal +Y
@@ -578,6 +579,100 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
     mb.pushOrientedTri(p0, p1, p2, nx, ny, nz, i0, i1, i2);
   };
 
+  // Roof shapes traced from satellite imagery
+  const addRoofPart = (p: RoofPartData, pickId: number, metaW: number, baseY: number, wallTopY: number, h: number, seedF: number) => {
+    const [cx, cz] = metersToWorldXZ(p.c[0], p.c[1]);
+    const rad = (p.a * Math.PI) / 180;
+    const ca = Math.cos(rad), sa = Math.sin(rad);
+    const y0 = wallTopY + (p.y ?? 0) * HEIGHT_SCALE;
+    const y1 = y0 + p.h * HEIGHT_SCALE;
+    const hl = p.l * 0.5 * WORLD_SCALE, hw = p.w * 0.5 * WORLD_SCALE;
+    const col = srgb(p.col) as [number, number, number];
+    type V3 = [number, number, number];
+    const at = (u: number, v: number, y: number): V3 => [cx + u * ca - v * sa, y, cz + u * sa + v * ca];
+    const quad = (a: V3, b: V3, c: V3, d: V3, tint = col) => pushRoofQuad3D(a, b, c, d, tint, pickId, metaW, baseY, h, seedF);
+    /** (nu, ny, nv) is the outward direction in the part's own axes. */
+    const tri = (a: V3, b: V3, c: V3, nu: number, ny: number, nv: number) =>
+      pushRoofTri3D(a, b, c, nu * ca - nv * sa, ny, nu * sa + nv * ca, col, pickId, metaW, baseY, h, seedF);
+
+    if (p.t === "gable") {
+      quad(at(-hl, -hw, y0), at(hl, -hw, y0), at(hl, 0, y1), at(-hl, 0, y1));
+      quad(at(-hl, 0, y1), at(hl, 0, y1), at(hl, hw, y0), at(-hl, hw, y0));
+      tri(at(-hl, -hw, y0), at(-hl, hw, y0), at(-hl, 0, y1), -1, 0, 0);
+      tri(at(hl, hw, y0), at(hl, -hw, y0), at(hl, 0, y1), 1, 0, 0);
+      const onSlope = (u: number, t: number, side: number, lift: number) => at(u, side * hw * t, y1 + (y0 - y1) * t + lift);
+      if (p.ridge) {
+        const rc = srgb(p.ridge) as V3;
+        for (const side of [-1, 1]) quad(onSlope(-hl, 0, side, 0.012), onSlope(hl, 0, side, 0.012), onSlope(hl, 0.16, side, 0.012), onSlope(-hl, 0.16, side, 0.012), rc);
+      }
+      if (p.sol) {
+        const side = ca >= 0 ? 1 : -1;
+        const panel = srgb("#2c4258") as V3;
+        const cols = Math.max(2, Math.round(p.l / 16));
+        for (let k = 0; k < cols; k++) {
+          const u0 = -hl * 0.92 + ((hl * 1.84) / cols) * k;
+          const u1 = u0 + ((hl * 1.84) / cols) * 0.88;
+          quad(onSlope(u0, 0.24, side, 0.014), onSlope(u1, 0.24, side, 0.014), onSlope(u1, 0.84, side, 0.014), onSlope(u0, 0.84, side, 0.014), panel);
+        }
+      }
+    } else if (p.t === "hip") {
+      const r = Math.max(0, hl - hw);
+      quad(at(-hl, -hw, y0), at(hl, -hw, y0), at(r, 0, y1), at(-r, 0, y1));
+      quad(at(-hl, hw, y0), at(hl, hw, y0), at(r, 0, y1), at(-r, 0, y1));
+      tri(at(-hl, hw, y0), at(-hl, -hw, y0), at(-r, 0, y1), -(y1 - y0), hl - r, 0);
+      tri(at(hl, -hw, y0), at(hl, hw, y0), at(r, 0, y1), y1 - y0, hl - r, 0);
+    } else if (p.t === "vault") {
+      // One vault runs along the length; several sit side by side across it.
+      const bays = p.n ?? 1;
+      const along = bays === 1;
+      const span = along ? hw * 2 : (hl * 2) / bays;
+      const half = along ? hl : hw;
+      const vp = (s: number, e: number, y: number) => (along ? at(e, s, y) : at(s, e, y));
+      const segs = 8;
+      for (let b = 0; b < bays; b++) {
+        const mid = along ? 0 : -hl + span * (b + 0.5);
+        for (let k = 0; k < segs; k++) {
+          const a0 = (k / segs) * Math.PI, a1 = ((k + 1) / segs) * Math.PI;
+          const s0 = mid - Math.cos(a0) * span * 0.5, s1 = mid - Math.cos(a1) * span * 0.5;
+          const h0 = y0 + Math.sin(a0) * (y1 - y0), h1 = y0 + Math.sin(a1) * (y1 - y0);
+          quad(vp(s0, -half, h0), vp(s1, -half, h1), vp(s1, half, h1), vp(s0, half, h0));
+          for (const e of [-1, 1]) tri(vp(mid, e * half, y0), vp(s0, e * half, h0), vp(s1, e * half, h1), along ? e : 0, 0, along ? 0 : e);
+        }
+      }
+    } else if (p.t === "rows") {
+      if (p.bg) quad(at(-hl, -hw, y0 + 0.006), at(hl, -hw, y0 + 0.006), at(hl, hw, y0 + 0.006), at(-hl, hw, y0 + 0.006), srgb(p.bg) as V3);
+      const n = p.n ?? 1;
+      const pitch = (hw * 2) / n;
+      const depth = n === 1 ? pitch : pitch * 0.62;
+      for (let k = 0; k < n; k++) {
+        const v0 = -hw + pitch * k + (pitch - depth) * 0.5;
+        quad(at(-hl, v0, y1), at(hl, v0, y1), at(hl, v0 + depth, y0 + 0.012), at(-hl, v0 + depth, y0 + 0.012));
+      }
+    } else if (p.t === "box") {
+      const cs: [number, number][] = [[-hl, -hw], [hl, -hw], [hl, hw], [-hl, hw]];
+      const ns: [number, number][] = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+      for (let k = 0; k < 4; k++) {
+        const [u0, v0] = cs[k]!, [u1, v1] = cs[(k + 1) % 4]!, [nu, nv] = ns[k]!;
+        tri(at(u0, v0, y0), at(u1, v1, y0), at(u1, v1, y1), nu, 0, nv);
+        tri(at(u0, v0, y0), at(u1, v1, y1), at(u0, v0, y1), nu, 0, nv);
+      }
+      quad(at(-hl, -hw, y1), at(hl, -hw, y1), at(hl, hw, y1), at(-hl, hw, y1));
+    } else if (p.t === "cone") {
+      const n = p.n ?? 24;
+      for (let k = 0; k < n; k++) {
+        const a0 = (k / n) * Math.PI * 2, a1 = ((k + 1) / n) * Math.PI * 2, am = (a0 + a1) * 0.5;
+        tri(at(Math.cos(a0) * hl, Math.sin(a0) * hw, y0), at(Math.cos(a1) * hl, Math.sin(a1) * hw, y0), at(0, 0, y1), Math.cos(am) * (y1 - y0), hl, Math.sin(am) * (y1 - y0));
+      }
+    } else {
+      const n = 16, rings = 5;
+      const sp = (i: number, j: number) => {
+        const lat = (i / rings) * Math.PI * 0.5, lon = (j / n) * Math.PI * 2;
+        return at(Math.cos(lat) * Math.cos(lon) * hl, Math.cos(lat) * Math.sin(lon) * hw, y0 + Math.sin(lat) * (y1 - y0));
+      };
+      for (let i = 0; i < rings; i++) for (let j = 0; j < n; j++) quad(sp(i, j), sp(i, j + 1), sp(i + 1, j + 1), sp(i + 1, j));
+    }
+  };
+
   // 1c. Satellite-accurate hero open spaces (Knowledge Park, Circular Radial Garden, Visvesvaraya Plaza, Stadium, TSR Parade Ground)
   for (const hs of CAMPUS_DATA.hero_structures || []) {
     const [hx, hz] = metersToWorldXZ(hs.pos_xz[0], hs.pos_xz[1]);
@@ -634,22 +729,15 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
       // RNT Hostel radial star hub courtyard, circular ring walkway & spoke connectors (step_76_shot_1.png!)
       const lawnCol = srgb("#4e8a40") as [number, number, number];
       const walkCol = srgb("#d2ccc1") as [number, number, number];
-      pushDisc(hx, hz, 2.38, 2.38, 36, SLAB_TOP_Y + 0.020, lawnCol, MATERIAL.sportsTurf, 83);
+      pushDisc(hx, hz, 0.92, 0.92, 36, SLAB_TOP_Y + 0.020, lawnCol, MATERIAL.sportsTurf, 83);
       const outerR: Pt[] = [];
       const innerR: Pt[] = [];
       for (let k = 0; k < 36; k++) {
         const a = (k / 36) * Math.PI * 2;
-        outerR.push([hx + Math.cos(a) * 2.32, hz + Math.sin(a) * 2.32]);
-        innerR.push([hx + Math.cos(a) * 1.92, hz + Math.sin(a) * 1.92]);
+        outerR.push([hx + Math.cos(a) * 0.90, hz + Math.sin(a) * 0.90]);
+        innerR.push([hx + Math.cos(a) * 0.80, hz + Math.sin(a) * 0.80]);
       }
       buildExtrudedRoofCap(mb, ensureCCWTop(outerR), [ensureCWHole(innerR)], SLAB_TOP_Y + 0.036, 0, walkCol, walkCol, 0, MATERIAL.zoneOverlay, 0, 9, 84);
-      // 4 radial concrete connector spokes reaching NNW, W, SW, Block 4 & ENE wings
-      for (const deg of [-99, -162, 156, 16, -22]) {
-        const ar = (deg * Math.PI) / 180;
-        const dc = Math.cos(ar), ds = Math.sin(ar);
-        const sPt = (u: number, v: number): Pt => [hx + u * dc - v * ds, hz + u * ds + v * dc];
-        pushFlatQuad(sPt(0.4, -0.14), sPt(2.65, -0.14), sPt(2.65, 0.14), sPt(0.4, 0.14), SLAB_TOP_Y + 0.040, walkCol, MATERIAL.zoneOverlay, 85);
-      }
       // Small central courtyard planter ring
       pushDisc(hx, hz, 0.48, 0.48, 20, SLAB_TOP_Y + 0.046, walkCol, MATERIAL.zoneOverlay, 86);
       pushDisc(hx, hz, 0.34, 0.34, 20, SLAB_TOP_Y + 0.056, lawnCol, MATERIAL.sportsTurf, 87);
@@ -681,16 +769,16 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
       pushDisc(hx, hz, 0.13, 0.13, 18, SLAB_TOP_Y + 0.068, rimCol, MATERIAL.zoneOverlay, 74);
       pushDisc(hx, hz, 0.09, 0.09, 18, SLAB_TOP_Y + 0.078, poolCol, MATERIAL.waterPool, 75);
       // Grand SSE promenade down to main campus road + short N promenade toward Central Library
-      const promDirX = Math.sin((26 * Math.PI) / 180);
-      const promDirZ = Math.cos((26 * Math.PI) / 180);
+      const promDirX = Math.sin((32 * Math.PI) / 180);
+      const promDirZ = Math.cos((32 * Math.PI) / 180);
       const pxN = -promDirZ * 0.16;
       const pzN = promDirX * 0.16;
       const s0: Pt = [hx + promDirX * 1.0 - pxN, hz + promDirZ * 1.0 - pzN];
       const s1: Pt = [hx + promDirX * 1.0 + pxN, hz + promDirZ * 1.0 + pzN];
-      const s2: Pt = [hx + promDirX * 2.65 + pxN, hz + promDirZ * 2.65 + pzN];
-      const s3: Pt = [hx + promDirX * 2.65 - pxN, hz + promDirZ * 2.65 - pzN];
+      const s2: Pt = [hx + promDirX * 3.6 + pxN, hz + promDirZ * 3.6 + pzN];
+      const s3: Pt = [hx + promDirX * 3.6 - pxN, hz + promDirZ * 3.6 - pzN];
       pushFlatQuad(s0, s1, s2, s3, SLAB_TOP_Y + 0.042, walkCol, MATERIAL.zoneOverlay, 76);
-      pushFlatQuad([hx - 0.16, hz - 1.02], [hx + 0.16, hz - 1.02], [hx + 0.16, hz - 2.15], [hx - 0.16, hz - 2.15], SLAB_TOP_Y + 0.042, walkCol, MATERIAL.zoneOverlay, 77);
+      pushFlatQuad([hx - 0.16, hz - 1.02], [hx + 0.16, hz - 1.02], [hx + 0.16, hz - 2.6], [hx - 0.16, hz - 2.6], SLAB_TOP_Y + 0.042, walkCol, MATERIAL.zoneOverlay, 77);
     } else if (hs.kind === "visvesvaraya_plaza") {
       // Tan/grey interlocking-paver forecourt + circular blue-rimmed dandelion fountain SE of Visvesvaraya Auditorium!
       const plazaCol = srgb("#d5ccbc") as [number, number, number];
@@ -700,18 +788,18 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
       pushDisc(hx + 0.14, hz + 0.12, 0.30, 0.30, 20, SLAB_TOP_Y + 0.052, rimCol, MATERIAL.zoneOverlay, 79);
       pushDisc(hx + 0.14, hz + 0.12, 0.23, 0.23, 20, SLAB_TOP_Y + 0.064, poolCol, MATERIAL.waterPool, 80);
     } else if (hs.kind === "stadium_pitch") {
-      // Oval turf pitch + terracotta running track rim at verified Sports Ground coordinates
+      // Open sports ground with a worn boundary line
       const trackRing: Pt[] = [];
       const turfRing: Pt[] = [];
       for (let k = 0; k < 28; k++) {
         const a = (k / 28) * Math.PI * 2;
-        trackRing.push(rotPt(Math.cos(a) * 1.98, Math.sin(a) * 2.52));
-        turfRing.push(rotPt(Math.cos(a) * 1.68, Math.sin(a) * 2.20));
+        trackRing.push(rotPt(Math.cos(a) * 1.85, Math.sin(a) * 2.1));
+        turfRing.push(rotPt(Math.cos(a) * 1.74, Math.sin(a) * 1.98));
       }
-      const trCol = srgb("#c57d5e") as [number, number, number];
-      const tfCol = srgb("#4e9447") as [number, number, number];
+      const trCol = srgb("#cdb88f") as [number, number, number];
+      const tfCol = srgb("#8f9a5c") as [number, number, number];
       buildExtrudedRoofCap(mb, ensureCCWTop(trackRing), [], SLAB_TOP_Y + 0.045, 0, trCol, trCol, 0, MATERIAL.zoneOverlay, 0, 9, 43);
-      buildExtrudedRoofCap(mb, ensureCCWTop(turfRing), [], SLAB_TOP_Y + 0.065, 0, tfCol, tfCol, 0, MATERIAL.sportsTurf, 0, 9, 44);
+      buildExtrudedRoofCap(mb, ensureCCWTop(turfRing), [], SLAB_TOP_Y + 0.065, 0, tfCol, tfCol, 0, MATERIAL.zoneOverlay, 0, 9, 44);
     } else if (hs.kind === "tsr_parade_ground") {
       // 10 Battalion TSR Camp Parade Ground with central cricket pitch strip!
       const fieldCol = srgb("#659150") as [number, number, number];
@@ -931,8 +1019,8 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
     }
 
     // Crisp 3D perimeter parapet rim lip around every roof edge (category color, zero radial artifacts!)
-    const rimW = isNamed ? 0.085 : 0.055;
-    const rimH = isNamed ? 0.08 : 0.05;
+    const rimW = 0.05;
+    const rimH = 0.045;
     const rimY = topY + rimH;
     for (const { ring, isHole } of allLoops) {
       const smoothN = ringVertexNormals(ring, isHole);
@@ -971,6 +1059,8 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
       }
     }
 
+    for (const part of b.roof_parts ?? []) addRoofPart(part, b.pick_id, metaW, baseY, rimY, h, seedF);
+
     // Custom satellite-accurate hero roof silhouettes (Visvesvaraya pitched+solar, New Audi fan roof, Civil Workshop 3 barrel vaults, solar panel arrays!)
     if (b.roof_type === "visvesvaraya_pitched_solar") {
       // Maroon/dark-red pitched roof oriented along NNW-SSE axis with crisp solar array strips!
@@ -978,7 +1068,7 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
       const ang = -1.03; // NNW-SSE matching w361838514 orientation (~59° from +X)
       const ca = Math.cos(ang), sa = Math.sin(ang);
       const rPt = (u: number, v: number, y: number): [number, number, number] => [cx + u * ca - v * sa, y, cz + u * sa + v * ca];
-      const hw = 0.86, hd = 0.56, rH = 0.52;
+      const hw = 0.80, hd = 0.52, rH = 0.20;
       const maroon = srgb("#6e3438") as [number, number, number];
       const solar = srgb("#233a52") as [number, number, number];
       pushRoofQuad3D(rPt(-hw, -hd, rimY), rPt(hw, -hd, rimY), rPt(hw, 0, rimY + rH), rPt(-hw, 0, rimY + rH), maroon, b.pick_id, metaW, baseY, h, seedF);
@@ -1001,7 +1091,7 @@ export function buildCampusMesh(overrides: OverrideMap): BuiltCampusMesh {
       const rPt = (u: number, v: number, y: number): [number, number, number] => [cx + u * ca - v * sa, y, cz + u * sa + v * ca];
       const sage = srgb("#6e917d") as [number, number, number];
       const sageDark = srgb("#5b7c69") as [number, number, number];
-      const rH = 0.44;
+      const rH = 0.20;
       const rearW = 0.74, frontW = 0.40, zRear = -0.78, zFront = 0.56;
       pushRoofQuad3D(rPt(-rearW, zRear, rimY), rPt(0, zRear, rimY + rH), rPt(0, zFront, rimY + rH * 0.72), rPt(-frontW, zFront, rimY), sage, b.pick_id, metaW, baseY, h, seedF);
       pushRoofQuad3D(rPt(0, zRear, rimY + rH), rPt(rearW, zRear, rimY), rPt(frontW, zFront, rimY), rPt(0, zFront, rimY + rH * 0.72), sageDark, b.pick_id, metaW, baseY, h, seedF);

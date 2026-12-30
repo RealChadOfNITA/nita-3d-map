@@ -507,6 +507,8 @@ void main() {
 
 const CAMPUS_FS = /* glsl */ `
 ${GLSL_COMMON}
+// One 3.4 m storey at HEIGHT_SCALE; window sizes were tuned for 0.36 and follow it.
+const float FLOOR = 0.204;
 in vec3 vWorldPos;
 in vec3 vWorldNormal;
 in vec4 vWallUv;
@@ -539,9 +541,9 @@ void main() {
     float u = vWallUv.x;
     float v = vWallUv.y;
     float faceWidth = max(0.35, vWallUv.z);
-    float height = max(0.4, vWallUv.w);
+    float height = max(0.16, vWallUv.w);
 
-    float floorCount = max(1.0, round(height / 0.36));
+    float floorCount = max(1.0, round(height / FLOOR));
     float floorHeight = height / floorCount;
     float spacing = 0.36;
     vec2 halfSz = vec2(0.095, 0.095);
@@ -555,14 +557,16 @@ void main() {
       spacing = 0.50;
       halfSz = vec2(0.20, 0.11);
     }
+    spacing *= FLOOR / 0.36;
+    halfSz *= FLOOR / 0.36;
     float columns = max(1.0, round(faceWidth / spacing));
     vec2 cell = vec2(faceWidth / columns, floorHeight);
     vec2 coord = vec2(u, v);
     float windowMask = cellRect(coord, cell, halfSz, uvFp);
 
     float topDist = height - v;
-    float cornice = 1.0 - smoothstep(0.065 - uvFp.y, 0.065 + uvFp.y, topDist);
-    float plinth = 1.0 - smoothstep(0.09 - uvFp.y, 0.09 + uvFp.y, v);
+    float cornice = 1.0 - smoothstep(0.034 - uvFp.y, 0.034 + uvFp.y, topDist);
+    float plinth = 1.0 - smoothstep(0.035 - uvFp.y, 0.035 + uvFp.y, v);
     windowMask *= (1.0 - smoothstep(0.02, 0.09, cornice)) * (1.0 - smoothstep(0.02, 0.07, plinth));
 
     float faceHash = floor(vExtra.x * 13.0);
@@ -590,22 +594,22 @@ void main() {
       emission = glowHue * lit * windowMask * windowEmissionStr(uNightBlend, uGoldenBlend, 0.55) * zoomFade;
 
       if (abs(vFacade - 3.0) < 0.5) {
-        float awning = (1.0 - smoothstep(0.08, 0.28 + uvFp.y, v)) * smoothstep(0.03, 0.08 + uvFp.y, v);
+        float awning = (1.0 - smoothstep(0.05, 0.15 + uvFp.y, v)) * smoothstep(0.02, 0.045 + uvFp.y, v);
         albedo = mix(albedo, vTrimTint * mix(1.0, 0.75, uNightBlend), awning * 0.72);
         emission += mix(vec3(1.0, 0.78, 0.48), vTrimTint * 1.15, 0.50) * awning * mix(0.05, 0.52, uNightBlend) * zoomFade;
       }
 
       float floorPhase = fract(v / floorHeight);
-      float floorLine = 1.0 - smoothstep(0.012, 0.03 + uvFp.y, min(floorPhase, 1.0 - floorPhase) * floorHeight);
+      float floorLine = 1.0 - smoothstep(0.007, 0.017 + uvFp.y, min(floorPhase, 1.0 - floorPhase) * floorHeight);
       albedo *= 1.0 - floorLine * 0.14 * (1.0 - windowMask);
     }
 
     if (isNamed) {
-      float strip = 1.0 - smoothstep(0.018, 0.028 + uvFp.y, abs(topDist - 0.105));
+      float strip = 1.0 - smoothstep(0.008, 0.014 + uvFp.y, abs(topDist - 0.05));
       emission += vTrimTint * strip * mix(0.10, 0.48, uNightBlend);
       albedo = mix(albedo, vTrimTint * 1.08, strip * 0.58);
     }
-    occlusion = mix(0.55, 1.0, smoothstep(0.0, 0.45, v));
+    occlusion = mix(0.62, 1.0, smoothstep(0.0, 0.26, v));
   } else if (abs(vMat - MATERIAL_ROOF_TOP) < 0.5) {
     float gravel = cellHash(floor(vWorldPos * 4.5), seed).x;
     if (vExtra.w > 0.5) {
@@ -1613,7 +1617,7 @@ export function createThreeFallbackRenderer(
 
       const pins: ProjectedPin[] = poiPositions.map((p) => ({
         id: p.id,
-        ...project(p.xz[0], SLAB_TOP_Y + 2.1 * heightScale, p.xz[1], cssW, cssH),
+        ...project(p.xz[0], SLAB_TOP_Y + 1.35 * heightScale, p.xz[1], cssW, cssH),
       }));
       const gpsPin = gpsWorldXZ ? project(gpsWorldXZ[0], SLAB_TOP_Y + 0.85, gpsWorldXZ[1], cssW, cssH) : null;
       callbacks.onProjectPins(pins, gpsPin, framed.distance);
@@ -1627,7 +1631,7 @@ export function createThreeFallbackRenderer(
           const selB = city.buildingByPickId.get(city.selectedBuilding);
           if (selB) {
             const [sx, sz] = metersToWorldXZ(selB.center_xz[0], selB.center_xz[1]);
-            const sy = SLAB_TOP_Y + buildingWorldHeight(selB, heightScale) + 0.65;
+            const sy = SLAB_TOP_Y + buildingWorldHeight(selB, heightScale) + 0.5;
             liveProjected.push({ id: "__selected_badge__", ...project(sx, sy, sz, cssW, cssH) });
           }
         }

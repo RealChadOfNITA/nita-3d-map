@@ -431,7 +431,7 @@ export function createCampusRenderer(
 
       // Project floating POI markers + Locate Me GPS pin cleanly into CSS pixels
       const pins: ProjectedPin[] = poiPositions.map((p) => {
-        const proj = pipeline!.projectToScreen(p.xz[0], SLAB_TOP_Y + 2.1 * heightScale, p.xz[1], w, h);
+        const proj = pipeline!.projectToScreen(p.xz[0], SLAB_TOP_Y + 1.35 * heightScale, p.xz[1], w, h);
         return { id: p.id, ...proj };
       });
       const gpsPin = gpsWorldXZ
@@ -447,7 +447,7 @@ export function createCampusRenderer(
           const selB = city.buildingByPickId.get(city.selectedBuilding);
           if (selB) {
             const [sx, sz] = metersToWorldXZ(selB.center_xz[0], selB.center_xz[1]);
-            const sy = SLAB_TOP_Y + buildingWorldHeight(selB, heightScale) + 0.65;
+            const sy = SLAB_TOP_Y + buildingWorldHeight(selB, heightScale) + 0.5;
             liveProjected.push({ id: "__selected_badge__", ...pipeline!.projectToScreen(sx, sy, sz, w, h) });
           }
         }
