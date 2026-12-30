@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+    # Every published APK adds about 18 MB to the repository, so build only when the app changes.
+    paths:
+      - "nita-map-vgpu/**"
+      - "!nita-map-vgpu/public/downloads/**"
+      - "data/campus_features.json"
+      - ".github/workflows/build-android-apk.yml"
   workflow_dispatch:
 
 concurrency:
@@ -14,6 +20,8 @@ jobs:
   build-apk:
     name: Build NITA 3D Map APK
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # commits the APK that the website offers for download
 
     steps:
       - name: Checkout repository
@@ -77,3 +85,16 @@ jobs:
           path: nita-map-vgpu/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      # A push made with the workflow's own token does not start another build.
+      - name: Publish APK to the website
+        if: github.ref == 'refs/heads/main'
+        run: |
+          APK=nita-map-vgpu/public/downloads/NITA-3D-Map.apk
+          cp nita-map-vgpu/android/app/build/outputs/apk/debug/app-debug.apk "$APK"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify "$APK"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$APK"
+          git commit -m "Update hosted APK from ${GITHUB_SHA::7}"
+          git push origin HEAD:main
