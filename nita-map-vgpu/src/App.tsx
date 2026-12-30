@@ -46,15 +46,31 @@ import { WebGpuFallback } from "./components/WebGpuFallback";
 import { SOS_NEARBY_RADIUS_M } from "./config/emergency";
 import {
   createRealtimeMesh,
+  hasLocation,
   haversineMeters,
   pickUserColor,
   type LiveUser,
   type MeshStatus,
   type RealtimeMeshClient,
   type SosAlert,
+  type SosReach,
   type SosTag,
 } from "./services/realtimeMesh";
 import { createCampusRenderer, type CampusRendererHandle, type HoverPayload } from "./vgpu/renderer";
+
+interface GpsFix {
+  readonly lat: number;
+  readonly lon: number;
+  readonly at: number;
+}
+
+/** Older fixes are not presented as someone's current position in an emergency. */
+const SOS_FIX_MAX_AGE_MS = 5 * 60_000;
+const SOS_LOCATE_TIMEOUT_MS = 8_000;
+
+function freshFix(fix: GpsFix | null): GpsFix | null {
+  return fix && Date.now() - fix.at <= SOS_FIX_MAX_AGE_MS ? fix : null;
+}
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -98,7 +114,10 @@ export default function App() {
     other: 0,
   });
   const [locating, setLocating] = useState(false);
-  const [localGps, setLocalGps] = useState<{ lat: number; lon: number } | null>(null);
+  const [localGps, setLocalGps] = useState<GpsFix | null>(null);
+  const [locatingSos, setLocatingSos] = useState(false);
+  const sosFixRef = useRef<Promise<GpsFix | null> | null>(null);
+  const [sosReach, setSosReach] = useState<SosReach>("none");
   const [liveUsers, setLiveUsers] = useState<LiveUser[]>([]);
   const [sosAlerts, setSosAlerts] = useState<SosAlert[]>([]);
   const [selfId, setSelfId] = useState("");
@@ -372,6 +391,7 @@ export default function App() {
         setMeshStatus(status);
         setPeerCount(peers);
       },
+      onSosReachChange: (reach) => setSosReach(reach),
     });
     realtimeRef.current = rt;
     setSelfId(rt.selfId);
@@ -422,16 +442,19 @@ export default function App() {
     return sosAlerts
       .map((alert) => {
         const isSelf = alert.senderId === selfId;
-        const distanceM = localGps
+        const distanceM = localGps && hasLocation(alert)
           ? haversineMeters(localGps.lat, localGps.lon, alert.lat, alert.lon)
           : null;
         return { alert, distanceM, isSelf };
       })
       .filter((item) => item.isSelf || item.distanceM === null || item.distanceM <= SOS_NEARBY_RADIUS_M)
-      .sort((a, b) => (a.distanceM ?? 0) - (b.distanceM ?? 0));
+      .sort((a, b) => Number(b.isSelf) - Number(a.isSelf) || (a.distanceM ?? 0) - (b.distanceM ?? 0));
   }, [sosAlerts, selfId, localGps]);
 
-  const visibleSosAlerts = useMemo(() => visibleSosItems.map((x) => x.alert), [visibleSosItems]);
+  const locatedSosAlerts = useMemo(
+    () => visibleSosItems.map((x) => x.alert).filter(hasLocation),
+    [visibleSosItems]
+  );
   const selfActiveSos = useMemo(
     () => sosAlerts.find((a) => a.senderId === selfId) ?? null,
     [sosAlerts, selfId]
@@ -441,10 +464,17 @@ export default function App() {
   useEffect(() => {
     const markers = [
       ...liveUsers.map((u) => ({ id: `u_${u.id}`, lat: u.lat, lon: u.lon, isSos: false })),
-      ...visibleSosAlerts.map((a) => ({ id: `s_${a.id}`, lat: a.lat, lon: a.lon, isSos: true })),
+      ...locatedSosAlerts.map((a) => ({ id: `s_${a.id}`, lat: a.lat, lon: a.lon, isSos: true })),
     ];
     rendererRef.current?.setLiveMarkers(markers);
-  }, [liveUsers, visibleSosAlerts, ready, renderMode]);
+  }, [liveUsers, locatedSosAlerts, ready, renderMode]);
+
+  const recordFix = useCallback((lat: number, lon: number): GpsFix => {
+    const fix = { lat, lon, at: Date.now() };
+    setLocalGps(fix);
+    rendererRef.current?.setGpsLocation({ lat, lon });
+    return fix;
+  }, []);
 
   const handleStopLiveShare = useCallback(() => {
     const wid = watchIdRef.current;
@@ -459,29 +489,10 @@ export default function App() {
   }, [showToast]);
 
   const handleStartLiveShare = useCallback(
-    async (name: string, useDemoLocation: boolean) => {
+    async (name: string) => {
       setShowLiveModal(false);
       setMyDisplayName(name);
       const color = pickUserColor(realtimeRef.current?.selfId || name);
-
-      if (useDemoLocation) {
-        const jitterLat = (Math.random() - 0.5) * 0.0005;
-        const jitterLon = (Math.random() - 0.5) * 0.0005;
-        const simLat = 23.840909 + jitterLat;
-        const simLon = 91.421407 + jitterLon;
-        setLocalGps({ lat: simLat, lon: simLon });
-        rendererRef.current?.setGpsLocation({ lat: simLat, lon: simLon });
-        const [wx, wz] = gpsToWorldXZ(simLat, simLon);
-        rendererRef.current?.flyToWorldXZ(wx, wz, 28);
-        setIsSharingLive(true);
-        void realtimeRef.current?.startSharing({ name, lat: simLat, lon: simLon, color, simulated: true });
-        showToast(
-          `Sharing live as "${name}" (${
-            meshStatus === "online" ? "Online" : meshStatus === "p2p_mesh" ? "P2P Mesh" : "Demo Mode"
-          })`
-        );
-        return;
-      }
 
       const prevWid = watchIdRef.current;
       if (prevWid !== null) {
@@ -491,8 +502,7 @@ export default function App() {
 
       let started = false;
       const onFix = (latitude: number, longitude: number, accuracy?: number) => {
-        setLocalGps({ lat: latitude, lon: longitude });
-        rendererRef.current?.setGpsLocation({ lat: latitude, lon: longitude });
+        recordFix(latitude, longitude);
         if (!started) {
           started = true;
           void realtimeRef.current?.startSharing({ name, lat: latitude, lon: longitude, accuracy, color });
@@ -536,7 +546,7 @@ export default function App() {
       }
 
       if (!navigator.geolocation) {
-        showToast("Geolocation unavailable — enable simulated campus location to test.");
+        showToast("Geolocation is unavailable in this browser.");
         return;
       }
       setIsSharingLive(true);
@@ -549,56 +559,64 @@ export default function App() {
         { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 }
       );
     },
-    [handleStopLiveShare, meshStatus, showToast]
+    [handleStopLiveShare, recordFix, showToast]
   );
 
-  const handleSendSos = useCallback(
-    async (tag: SosTag, note: string, useDemoLocation: boolean) => {
-      let coords = localGps;
-      if (!coords && useDemoLocation) {
-        coords = { lat: 23.84548, lon: 91.42515 };
-        setLocalGps(coords);
-        rendererRef.current?.setGpsLocation(coords);
-      }
-      if (!coords && Capacitor.isNativePlatform()) {
-        try {
+  // Looks up a real position. Resolves null on denial, failure or an unanswered permission prompt.
+  const requestSosFix = useCallback((): Promise<GpsFix | null> => {
+    const options = { enableHighAccuracy: true, timeout: SOS_LOCATE_TIMEOUT_MS };
+    const lookup = async (): Promise<GpsFix | null> => {
+      try {
+        if (Capacitor.isNativePlatform()) {
           await Geolocation.requestPermissions();
-          const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 6000 });
-          coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-          setLocalGps(coords);
-          rendererRef.current?.setGpsLocation(coords);
-        } catch {
-          coords = { lat: 23.840909, lon: 91.421407 };
+          const pos = await Geolocation.getCurrentPosition(options);
+          return recordFix(pos.coords.latitude, pos.coords.longitude);
         }
-      } else if (!coords && navigator.geolocation) {
-        try {
-          const pos = await new Promise<GeolocationPosition>((resolve, reject) =>
-            navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 6000 })
-          );
-          coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-          setLocalGps(coords);
-          rendererRef.current?.setGpsLocation(coords);
-        } catch {
-          coords = { lat: 23.840909, lon: 91.421407 };
-        }
+        if (!navigator.geolocation) return null;
+        const pos = await new Promise<GeolocationPosition>((resolve, reject) =>
+          navigator.geolocation.getCurrentPosition(resolve, reject, options)
+        );
+        return recordFix(pos.coords.latitude, pos.coords.longitude);
+      } catch {
+        return null;
       }
-      if (!coords) coords = { lat: 23.840909, lon: 91.421407 };
+    };
+    const giveUp = new Promise<null>((resolve) => window.setTimeout(() => resolve(null), SOS_LOCATE_TIMEOUT_MS));
+    return Promise.race([lookup(), giveUp]);
+  }, [recordFix]);
 
-      const alert = await realtimeRef.current?.sendSos({
+  const handleOpenSos = useCallback(() => {
+    setShowSosModal(true);
+    setLocatingSos(true);
+    const pending = requestSosFix();
+    sosFixRef.current = pending;
+    void pending.then(() => {
+      if (sosFixRef.current === pending) setLocatingSos(false);
+    });
+  }, [requestSosFix]);
+
+  const handleSendSos = useCallback(
+    async (tag: SosTag, note: string) => {
+      let coords = freshFix(localGps);
+      if (!coords) {
+        if (locatingSos) showToast("Getting your location, then sending SOS…");
+        coords = (await sosFixRef.current) ?? null;
+      }
+
+      const sending = realtimeRef.current?.sendSos({
         senderName: myDisplayName || "NITA Student",
-        lat: coords.lat,
-        lon: coords.lon,
+        lat: coords?.lat ?? null,
+        lon: coords?.lon ?? null,
         tag,
         note: note || undefined,
-        simulated: useDemoLocation && !localGps,
       });
-      if (alert) {
-        const [wx, wz] = gpsToWorldXZ(alert.lat, alert.lon);
+      if (coords && isWithinCampusBounds(coords.lat, coords.lon)) {
+        const [wx, wz] = gpsToWorldXZ(coords.lat, coords.lon);
         rendererRef.current?.flyToWorldXZ(wx, wz, 24);
-        showToast(`SOS broadcast (${tag}). Tap "I'm Safe" anytime to cancel.`);
       }
+      await sending;
     },
-    [localGps, myDisplayName, showToast]
+    [localGps, locatingSos, myDisplayName, showToast]
   );
 
   const handleCancelSos = useCallback(
@@ -680,8 +698,7 @@ export default function App() {
         showToast(`GPS found (${latitude.toFixed(4)}, ${longitude.toFixed(4)}) — outside NIT Agartala campus bounds.`);
         return;
       }
-      setLocalGps({ lat: latitude, lon: longitude });
-      rendererRef.current?.setGpsLocation({ lat: latitude, lon: longitude });
+      recordFix(latitude, longitude);
       const { origin_lat, origin_lon, meters_per_deg_lat, meters_per_deg_lon } = CAMPUS_DATA.projection;
       const [wx, wz] = metersToWorldXZ(
         (longitude - origin_lon) * meters_per_deg_lon,
@@ -794,7 +811,7 @@ export default function App() {
       <LiveLayer
         ref={liveLayerRef}
         users={liveUsers}
-        alerts={visibleSosAlerts}
+        alerts={locatedSosAlerts}
         selfId={selfId}
         onFocusLocation={(lat, lon) => {
           const [wx, wz] = gpsToWorldXZ(lat, lon);
@@ -805,7 +822,10 @@ export default function App() {
       {/* Nearby SOS receiver alert banner */}
       <SosAlertBanner
         items={visibleSosItems}
+        selfReach={sosReach}
+        meshStatus={meshStatus}
         onLocate={(alert) => {
+          if (!hasLocation(alert)) return;
           const [wx, wz] = gpsToWorldXZ(alert.lat, alert.lon);
           rendererRef.current?.flyToWorldXZ(wx, wz, 22);
         }}
@@ -838,13 +858,13 @@ export default function App() {
         }}
         className="pointer-events-none fixed inset-x-0 top-0 z-20 flex flex-col gap-2 pb-2 md:flex-row md:items-start md:justify-between md:p-5"
       >
-        <div className="flex w-full flex-col gap-2 pr-[56px] md:max-w-[calc(100vw-88px)] md:pr-0">
-          <div className="flex items-center gap-2">
-            <div
-              className={`pointer-events-auto flex min-h-[44px] shrink-0 items-center gap-2 rounded-2xl px-3 py-2 ${glassClass} ${
-                isNight ? "text-[#f8fafc]" : "text-stone-900"
-              }`}
-            >
+        <div
+          className={`pointer-events-auto mr-[56px] flex flex-col gap-1 rounded-2xl p-1.5 md:mr-0 md:w-[660px] md:max-w-[calc(100vw-88px)] ${glassClass} ${
+            isNight ? "text-[#f8fafc]" : "text-stone-900"
+          }`}
+        >
+          <div className="relative z-10 flex items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-2 px-2 sm:pr-3">
               <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#c96a42] text-[11px] font-bold text-white">
                 N
               </span>
@@ -854,7 +874,7 @@ export default function App() {
             </div>
             <SearchBar items={searchItems} isNight={isNight} glassClass={glassClass} onSelect={handleSelectSearch} />
           </div>
-          <FilterPills active={activeFilter} isNight={isNight} glassClass={glassClass} onChange={handleCategoryChange} />
+          <FilterPills active={activeFilter} isNight={isNight} onChange={handleCategoryChange} />
         </div>
       </header>
 
@@ -949,7 +969,7 @@ export default function App() {
       <SosButton
         hasActiveSelfSos={Boolean(selfActiveSos)}
         hasOpenSheet={Boolean(selected)}
-        onOpenModal={() => setShowSosModal(true)}
+        onOpenModal={handleOpenSos}
         onCancelSelfSos={() => handleCancelSos(selfActiveSos?.id)}
       />
 
@@ -1024,8 +1044,8 @@ export default function App() {
           glassClass={glassClass}
           meshStatus={meshStatus}
           defaultName={myDisplayName}
-          onConfirm={(n, d) => {
-            void handleStartLiveShare(n, d);
+          onConfirm={(n) => {
+            void handleStartLiveShare(n);
           }}
           onClose={() => setShowLiveModal(false)}
         />
@@ -1037,9 +1057,11 @@ export default function App() {
           glassClass={glassClass}
           meshStatus={meshStatus}
           hasActiveSelfSos={Boolean(selfActiveSos)}
-          currentCoords={localGps}
-          onSendSos={(t, n, d) => {
-            void handleSendSos(t, n, d);
+          selfReach={sosReach}
+          currentCoords={freshFix(localGps)}
+          locating={locatingSos}
+          onSendSos={(t, n) => {
+            void handleSendSos(t, n);
           }}
           onCancelSos={() => handleCancelSos(selfActiveSos?.id)}
           onClose={() => setShowSosModal(false)}

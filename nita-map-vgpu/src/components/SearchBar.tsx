@@ -64,8 +64,15 @@ export function SearchBar({ items, isNight, glassClass, onSelect }: SearchBarPro
   const rowHover = isNight ? "bg-white/12" : "bg-stone-900/6";
 
   return (
-    <div ref={wrapRef} className="relative w-full max-w-md pointer-events-auto">
-      <div className={`flex min-h-[44px] items-center gap-2.5 rounded-2xl px-3.5 py-1.5 transition-colors ${glass}`}>
+    // Not positioned: the results list anchors to the header row so it gets the panel's full width.
+    <div ref={wrapRef} className="min-w-0 flex-1">
+      <div
+        className={`flex h-11 items-center gap-2.5 rounded-[10px] pl-3.5 pr-1 transition-colors md:h-10 ${
+          isNight
+            ? "bg-white/8 text-[#f8fafc] focus-within:bg-white/14"
+            : "bg-stone-900/6 text-stone-900 focus-within:bg-stone-900/10"
+        }`}
+      >
         <Search className={`h-4 w-4 shrink-0 ${muted}`} />
         <input
           type="text"
@@ -116,7 +123,13 @@ export function SearchBar({ items, isNight, glassClass, onSelect }: SearchBarPro
       {open && results.length > 0 && (
         <ul
           role="listbox"
-          className={`mt-2 max-h-72 overflow-y-auto rounded-2xl p-1.5 ${glass}`}
+          // Near-opaque so the filter pills underneath do not show through the results.
+          style={{
+            backgroundColor: isNight ? "rgba(15, 20, 33, 0.98)" : "rgba(255, 253, 249, 0.98)",
+            colorScheme: isNight ? "dark" : "light",
+            scrollbarWidth: "thin",
+          }}
+          className={`absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-2xl p-1.5 ${glass}`}
         >
           {results.map((item, idx) => {
             const meta = CATEGORY_META[item.category];

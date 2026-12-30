@@ -1,6 +1,7 @@
-import { CheckCircle2, ExternalLink, Navigation, ShieldAlert } from "lucide-react";
+import { CheckCircle2, ExternalLink, Navigation, PhoneCall, ShieldAlert } from "lucide-react";
 
-import { formatDistance, type SosAlert } from "../realtime/campus_realtime";
+import { formatDistance, hasLocation, type SosAlert } from "../realtime/campus_realtime";
+import type { MeshStatus, SosReach } from "../services/realtimeMesh";
 
 export interface VisibleSosItem {
   readonly alert: SosAlert;
@@ -10,16 +11,36 @@ export interface VisibleSosItem {
 
 interface SosAlertBannerProps {
   readonly items: readonly VisibleSosItem[];
+  readonly selfReach: SosReach;
+  readonly meshStatus: MeshStatus;
   readonly onLocate: (alert: SosAlert) => void;
   readonly onCancelSelf: (alertId: string) => void;
 }
 
-export function SosAlertBanner({ items, onLocate, onCancelSelf }: SosAlertBannerProps) {
+function reachText(reach: SosReach, meshStatus: MeshStatus): string {
+  if (reach === "sending") return "Sending your alert…";
+  if (reach === "online") return "Sent to people with the map open. We can't tell if anyone has seen it.";
+  if (reach === "nearby") return "Sent to nearby phones. We can't tell if anyone has seen it.";
+  return meshStatus === "p2p_mesh"
+    ? "Nobody has received this yet. Still looking for nearby phones."
+    : "Nobody has received this alert. Call 112 for help.";
+}
+
+export function SosAlertBanner({ items, selfReach, meshStatus, onLocate, onCancelSelf }: SosAlertBannerProps) {
   if (items.length === 0) return null;
   const top = items[0]!;
   const { alert, distanceM, isSelf } = top;
-  const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${alert.lat.toFixed(6)},${alert.lon.toFixed(6)}`;
-  const distLabel = distanceM !== null ? `${formatDistance(distanceM)} away` : "Campus-wide";
+  const navUrl = hasLocation(alert)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${alert.lat.toFixed(6)},${alert.lon.toFixed(6)}`
+    : null;
+  const undelivered = isSelf && selfReach === "none";
+  const distLabel = !navUrl
+    ? "No location"
+    : isSelf
+    ? "Location attached"
+    : distanceM !== null
+    ? `${formatDistance(distanceM)} away`
+    : "Campus-wide";
 
   return (
     <div
@@ -36,7 +57,7 @@ export function SosAlertBanner({ items, onLocate, onCancelSelf }: SosAlertBanner
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs font-black uppercase tracking-wide">
-                {isSelf ? "Your SOS Active" : `SOS: ${alert.tag}`}
+                {undelivered ? "SOS not delivered" : isSelf ? "Your SOS" : `SOS: ${alert.tag}`}
               </span>
               <span className="rounded-full bg-white/22 px-2 py-0.5 text-[10px] font-bold">
                 {distLabel}
@@ -47,31 +68,48 @@ export function SosAlertBanner({ items, onLocate, onCancelSelf }: SosAlertBanner
                 </span>
               )}
             </div>
-            <p className="truncate text-[11px] text-red-50">
-              {alert.senderName}
-              {alert.note ? ` — "${alert.note}"` : ""}
-            </p>
+            {isSelf ? (
+              <p className="text-[11px] text-red-50">{reachText(selfReach, meshStatus)}</p>
+            ) : (
+              <p className="truncate text-[11px] text-red-50">
+                {alert.senderName}
+                {alert.note ? ` — "${alert.note}"` : ""}
+              </p>
+            )}
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => onLocate(alert)}
-            className="inline-flex items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold text-red-700 shadow transition hover:bg-red-50"
-          >
-            <Navigation className="h-3 w-3" />
-            Locate
-          </button>
-          <a
-            href={navUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-xl bg-white/20 px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-white/30"
-          >
-            <ExternalLink className="h-3 w-3" />
-            Maps
-          </a>
+          {isSelf && (
+            <a
+              href="tel:112"
+              className="inline-flex items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold text-red-700 shadow transition hover:bg-red-50"
+            >
+              <PhoneCall className="h-3 w-3" />
+              Call 112
+            </a>
+          )}
+          {!isSelf && navUrl && (
+            <>
+              <button
+                type="button"
+                onClick={() => onLocate(alert)}
+                className="inline-flex items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold text-red-700 shadow transition hover:bg-red-50"
+              >
+                <Navigation className="h-3 w-3" />
+                Locate
+              </button>
+              <a
+                href={navUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-xl bg-white/20 px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-white/30"
+              >
+                <ExternalLink className="h-3 w-3" />
+                Maps
+              </a>
+            </>
+          )}
           {isSelf && (
             <button
               type="button"

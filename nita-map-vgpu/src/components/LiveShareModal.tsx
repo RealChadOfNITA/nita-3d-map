@@ -8,7 +8,7 @@ interface LiveShareModalProps {
   readonly glassClass: string;
   readonly meshStatus: MeshStatus;
   readonly defaultName: string;
-  readonly onConfirm: (name: string, useDemoLocation: boolean) => void;
+  readonly onConfirm: (name: string) => void;
   readonly onClose: () => void;
 }
 
@@ -21,7 +21,6 @@ export function LiveShareModal({
   onClose,
 }: LiveShareModalProps) {
   const [name, setName] = useState(defaultName);
-  const [useDemo, setUseDemo] = useState(false);
 
   const glass = `${glassClass} ${isNight ? "text-[#f8fafc]" : "text-stone-900"}`;
   const muted = isNight ? "text-[#94a3b8]" : "text-stone-500";
@@ -85,25 +84,6 @@ export function LiveShareModal({
           />
         </label>
 
-        <label
-          className={`mb-3 flex cursor-pointer items-start gap-2.5 rounded-xl border p-2.5 text-xs ${
-            isNight ? "border-white/10 bg-white/5" : "border-stone-900/10 bg-stone-900/[0.03]"
-          }`}
-        >
-          <input
-            type="checkbox"
-            checked={useDemo}
-            onChange={(e) => setUseDemo(e.target.checked)}
-            className="mt-0.5 accent-emerald-600"
-          />
-          <span>
-            <span className="font-semibold">Use simulated campus location</span>
-            <span className={`block text-[11px] ${muted}`}>
-              Useful for testing inside NIT Agartala when off-campus or without GPS.
-            </span>
-          </span>
-        </label>
-
         <div className={`mb-4 flex items-center gap-2 text-[11px] ${muted}`}>
           <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
           <span>Strictly opt-in. Your pin is removed when you stop sharing or close the tab.</span>
@@ -123,7 +103,7 @@ export function LiveShareModal({
           </button>
           <button
             type="button"
-            onClick={() => onConfirm(name.trim() || "NITA Student", useDemo)}
+            onClick={() => onConfirm(name.trim() || "NITA Student")}
             className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow transition hover:bg-emerald-500"
           >
             <Radio className="h-3.5 w-3.5" />

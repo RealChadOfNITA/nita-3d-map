@@ -8,6 +8,7 @@ import { createClient, type RealtimeChannel, type SupabaseClient } from "@supaba
 import { CAMPUS_DATA } from "../campus/types";
 import {
   formatDistance,
+  hasLocation,
   haversineMeters,
   makeSessionId,
   pickUserColor,
@@ -16,10 +17,17 @@ import {
   type SosTag,
 } from "../realtime/campus_realtime";
 
-export { formatDistance, haversineMeters, makeSessionId, pickUserColor };
+export { formatDistance, hasLocation, haversineMeters, makeSessionId, pickUserColor };
 export type { LiveUser, SosAlert, SosTag };
 
 export type MeshStatus = "online" | "p2p_mesh" | "local_demo" | "offline";
+
+/**
+ * Who this device's own SOS actually got to:
+ * "online" = accepted by the realtime server, "nearby" = handed to at least one nearby phone,
+ * "none" = it has not left this device.
+ */
+export type SosReach = "sending" | "online" | "nearby" | "none";
 
 interface NearbyMeshPlugin {
   checkPermissions(): Promise<{ granted: boolean; missing: string[] }>;
@@ -69,8 +77,8 @@ type MeshPacket =
       senderName: string;
       tag: SosTag;
       note?: string;
-      lat: number;
-      lon: number;
+      lat: number | null;
+      lon: number | null;
       ts: number;
       hops: number;
     }
@@ -95,8 +103,9 @@ const USER_STALE_MS = 25_000;
 const SOS_STALE_MS = 30 * 60_000;
 const MAX_SOS_HOPS = 3;
 
-export function nearestBuildingName(lat: number, lon: number): string {
-  let bestName = "NIT Agartala Campus";
+/** Closest named building, or null when the position is not on or near campus. */
+export function nearestBuildingName(lat: number, lon: number): string | null {
+  let bestName = "";
   let bestDist = Infinity;
   for (const b of CAMPUS_DATA.buildings) {
     if (!b.is_named || !b.display_name) continue;
@@ -106,17 +115,26 @@ export function nearestBuildingName(lat: number, lon: number): string {
       bestName = b.display_name;
     }
   }
-  return bestDist < 800 ? `${bestName} (~${Math.round(bestDist)} m)` : "NIT Agartala Campus";
+  return bestDist < 800 ? `${bestName} (~${Math.round(bestDist)} m)` : null;
 }
 
-export function buildOfflineSmsUri(tag: SosTag, lat: number, lon: number, note?: string): string {
-  const nearest = nearestBuildingName(lat, lon);
-  const lines = [
-    `SOS [${tag}] — Need help at NIT Agartala`,
-    `Nearest: ${nearest}`,
-    `GPS: ${lat.toFixed(6)}, ${lon.toFixed(6)}`,
-    `Map: https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`,
-  ];
+/** Only states a place when there is a real GPS fix to back it up. */
+export function buildOfflineSmsUri(
+  tag: SosTag,
+  coords: { lat: number; lon: number } | null,
+  note?: string
+): string {
+  const lines: string[] = [];
+  if (coords) {
+    const lat = coords.lat.toFixed(6);
+    const lon = coords.lon.toFixed(6);
+    const nearest = nearestBuildingName(coords.lat, coords.lon);
+    lines.push(`SOS [${tag}] — Need help${nearest ? " at NIT Agartala" : ""}`);
+    if (nearest) lines.push(`Nearest: ${nearest}`);
+    lines.push(`GPS: ${lat}, ${lon}`, `Map: https://maps.google.com/?q=${lat},${lon}`);
+  } else {
+    lines.push(`SOS [${tag}] — Need help`, "My GPS location is not available. Please call me.");
+  }
   if (note && note.trim()) lines.push(`Note: ${note.trim()}`);
   return `sms:?body=${encodeURIComponent(lines.join("\n"))}`;
 }
@@ -125,6 +143,8 @@ export interface RealtimeMeshHandlers {
   readonly onUsersChange: (users: LiveUser[]) => void;
   readonly onSosChange: (alerts: SosAlert[]) => void;
   readonly onMeshStatusChange: (status: MeshStatus, peerCount: number) => void;
+  /** Fires as this device's own SOS gets out, including later retries. */
+  readonly onSosReachChange: (reach: SosReach) => void;
 }
 
 export interface RealtimeMeshClient {
@@ -153,6 +173,7 @@ export function createRealtimeMesh(handlers: RealtimeMeshHandlers): RealtimeMesh
 
   let myUser: LiveUser | null = null;
   let myAlert: SosAlert | null = null;
+  let sosReach: SosReach = "none";
   let disposed = false;
   let connected = typeof navigator !== "undefined" ? navigator.onLine : true;
   let currentStatus: MeshStatus = "offline";
@@ -193,13 +214,48 @@ export function createRealtimeMesh(handlers: RealtimeMeshHandlers): RealtimeMesh
     handlers.onSosChange(sorted);
   };
 
-  const sendP2pPacket = async (pkt: MeshPacket): Promise<void> => {
-    if (!isNative || !p2pActive) return;
+  /** Returns how many nearby phones the packet was handed to. */
+  const sendP2pPacket = async (pkt: MeshPacket): Promise<number> => {
+    if (!isNative || !p2pActive) return 0;
     try {
-      await NearbyMesh.broadcast({ payload: JSON.stringify(pkt) });
+      const { sentTo } = await NearbyMesh.broadcast({ payload: JSON.stringify(pkt) });
+      return sentTo;
     } catch (err) {
       console.warn("[NearbyMesh] broadcast failed:", err);
+      return 0;
     }
+  };
+
+  const setSosReach = (next: SosReach) => {
+    sosReach = next;
+    handlers.onSosReachChange(next);
+  };
+
+  const sendAlertOnline = async (alert: SosAlert): Promise<void> => {
+    if (!supaChannel || !supaSubscribed || !connected) return;
+    try {
+      const res = await supaChannel.send({ type: "broadcast", event: "sos_alert", payload: alert });
+      if (res === "ok" && myAlert?.id === alert.id) setSosReach("online");
+      else if (res !== "ok") console.warn("[RealtimeMesh] SOS not accepted:", res);
+    } catch (err) {
+      console.warn("[RealtimeMesh] SOS send failed:", err);
+    }
+  };
+
+  const sendAlertNearby = async (alert: SosAlert): Promise<void> => {
+    const sentTo = await sendP2pPacket({
+      type: "sos",
+      id: selfId,
+      msgId: alert.id,
+      senderName: alert.senderName,
+      tag: alert.tag,
+      note: alert.note,
+      lat: alert.lat,
+      lon: alert.lon,
+      ts: alert.createdAt,
+      hops: 0,
+    });
+    if (sentTo > 0 && myAlert?.id === alert.id && sosReach !== "online") setSosReach("nearby");
   };
 
   const handleIncomingMeshPacket = (raw: string) => {
@@ -233,8 +289,8 @@ export function createRealtimeMesh(handlers: RealtimeMeshHandlers): RealtimeMesh
         senderName: pkt.senderName || "NITA Student",
         tag: pkt.tag,
         note: pkt.note,
-        lat: pkt.lat,
-        lon: pkt.lon,
+        lat: pkt.lat ?? null,
+        lon: pkt.lon ?? null,
         createdAt: pkt.ts || Date.now(),
       });
       emitAlerts();
@@ -283,20 +339,7 @@ export function createRealtimeMesh(handlers: RealtimeMeshHandlers): RealtimeMesh
                 ts: Date.now(),
               });
             }
-            if (myAlert) {
-              void sendP2pPacket({
-                type: "sos",
-                id: selfId,
-                msgId: myAlert.id,
-                senderName: myAlert.senderName,
-                tag: myAlert.tag,
-                note: myAlert.note,
-                lat: myAlert.lat,
-                lon: myAlert.lon,
-                ts: myAlert.createdAt,
-                hops: 0,
-              });
-            }
+            if (myAlert) void sendAlertNearby(myAlert);
           }),
           await NearbyMesh.addListener("peerDisconnected", ({ endpointId }) => {
             nativePeers.delete(endpointId);
@@ -334,7 +377,7 @@ export function createRealtimeMesh(handlers: RealtimeMeshHandlers): RealtimeMesh
     if (!hasSupabase || !supaUrl || !supaKey || supaChannel) return;
     supaClient = createClient(supaUrl, supaKey);
     supaChannel = supaClient.channel(CHANNEL_NAME, {
-      config: { presence: { key: selfId }, broadcast: { self: false } },
+      config: { presence: { key: selfId }, broadcast: { self: false, ack: true } },
     });
     supaChannel
       .on("presence", { event: "sync" }, () => {
@@ -371,6 +414,8 @@ export function createRealtimeMesh(handlers: RealtimeMeshHandlers): RealtimeMesh
         if (disposed) return;
         if (status === "SUBSCRIBED") {
           supaSubscribed = true;
+          // An SOS raised before the channel was ready still has to go out.
+          if (myAlert && sosReach !== "online") void sendAlertOnline(myAlert);
           if (myUser && supaChannel) await supaChannel.track(myUser);
         } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
           console.error("[RealtimeMesh] Supabase error:", status, err);
@@ -556,31 +601,18 @@ export function createRealtimeMesh(handlers: RealtimeMeshHandlers): RealtimeMesh
       };
       myAlert = alert;
       alerts.set(msgId, alert);
+      setSosReach("sending");
       emitAlerts();
-      if (connected && hasSupabase) {
-        ensureSupabase();
-        if (supaChannel && supaSubscribed) {
-          await supaChannel.send({ type: "broadcast", event: "sos_alert", payload: alert });
-        }
-      }
-      if (isNative) {
-        await ensureNativeMesh(alert.senderName);
-        await sendP2pPacket({
-          type: "sos",
-          id: selfId,
-          msgId,
-          senderName: alert.senderName,
-          tag: alert.tag,
-          note: alert.note,
-          lat: alert.lat,
-          lon: alert.lon,
-          ts: alert.createdAt,
-          hops: 0,
-        });
-      }
       if (bc) {
         postLocal({ type: "sos_alert", alert });
       }
+      if (connected && hasSupabase) ensureSupabase();
+      // Both routes at once, so a slow network never holds up nearby phones.
+      await Promise.all([
+        sendAlertOnline(alert),
+        isNative ? ensureNativeMesh(alert.senderName).then(() => sendAlertNearby(alert)) : undefined,
+      ]);
+      if (myAlert?.id === alert.id && sosReach === "sending") setSosReach("none");
       return alert;
     },
     async cancelSos(alertId) {
@@ -596,7 +628,7 @@ export function createRealtimeMesh(handlers: RealtimeMeshHandlers): RealtimeMesh
       const cancelMsgId = `cancel_${selfId}_${Date.now()}`;
       seenMsgIds.add(cancelMsgId);
       if (supaChannel && supaSubscribed && connected) {
-        await supaChannel.send({
+        void supaChannel.send({
           type: "broadcast",
           event: "sos_cancel",
           payload: { senderId: selfId, alertId: idToCancel },

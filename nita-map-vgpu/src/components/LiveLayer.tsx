@@ -1,7 +1,7 @@
 import { Radio, ShieldAlert } from "lucide-react";
 import { forwardRef, useImperativeHandle, useRef } from "react";
 
-import type { LiveUser, SosAlert } from "../realtime/campus_realtime";
+import type { LiveUser, LocatedSosAlert } from "../realtime/campus_realtime";
 
 export interface ProjectedLivePoint {
   readonly id: string;
@@ -16,7 +16,7 @@ export interface LiveLayerHandle {
 
 interface LiveLayerProps {
   readonly users: readonly LiveUser[];
-  readonly alerts: readonly SosAlert[];
+  readonly alerts: readonly LocatedSosAlert[];
   readonly selfId: string;
   readonly onFocusLocation: (lat: number, lon: number, label: string) => void;
 }

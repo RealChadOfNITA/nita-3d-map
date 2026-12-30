@@ -15,19 +15,24 @@ export interface LiveUser {
   readonly accuracy?: number;
   readonly updatedAt: number;
   readonly color: string;
-  readonly simulated?: boolean;
 }
 
 export interface SosAlert {
   readonly id: string;
   readonly senderId: string;
   readonly senderName: string;
-  readonly lat: number;
-  readonly lon: number;
+  /** null when the sender had no real GPS fix. Never substitute a placeholder position. */
+  readonly lat: number | null;
+  readonly lon: number | null;
   readonly tag: SosTag;
   readonly note?: string;
   readonly createdAt: number;
-  readonly simulated?: boolean;
+}
+
+export type LocatedSosAlert = SosAlert & { readonly lat: number; readonly lon: number };
+
+export function hasLocation(alert: SosAlert): alert is LocatedSosAlert {
+  return typeof alert.lat === "number" && typeof alert.lon === "number";
 }
 
 export type RealtimeMode = "supabase" | "local_demo";

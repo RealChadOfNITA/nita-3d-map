@@ -3,29 +3,35 @@ import { FILTER_PILLS, type FilterPillId } from "../campus/types";
 interface FilterPillsProps {
   readonly active: FilterPillId;
   readonly isNight: boolean;
-  readonly glassClass: string;
   readonly onChange: (filter: FilterPillId) => void;
 }
 
-export function FilterPills({ active, isNight, glassClass, onChange }: FilterPillsProps) {
-  const idleClass = `${glassClass} ${
-    isNight
-      ? "text-[#f8fafc] hover:bg-white/12"
-      : "text-stone-800 hover:bg-white/95"
-  }`;
+/** Tab row inside the header panel. Dots match the building colours on the map. */
+export function FilterPills({ active, isNight, onChange }: FilterPillsProps) {
+  const tabClass = (isActive: boolean) =>
+    `flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-3.5 text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] md:h-9 md:grow md:px-2.5 ${
+      isNight ? "focus-visible:outline-white" : "focus-visible:outline-stone-900"
+    } ${
+      isActive
+        ? isNight
+          ? "bg-slate-100 text-slate-950"
+          : "bg-stone-900 text-white"
+        : isNight
+        ? "text-slate-300 hover:bg-white/10 hover:text-white"
+        : "text-stone-700 hover:bg-stone-900/8 hover:text-stone-950"
+    }`;
 
   return (
-    <div className="no-scrollbar flex max-w-full items-center gap-1.5 overflow-x-auto py-0.5 pointer-events-auto">
+    <div
+      role="group"
+      aria-label="Filter buildings by category"
+      className="no-scrollbar tab-scroll-fade flex items-center gap-0.5 overflow-x-auto"
+    >
       <button
         type="button"
+        aria-pressed={active === "all"}
         onClick={() => onChange("all")}
-        className={`font-display min-h-[44px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold tracking-tight transition active:scale-95 md:min-h-[34px] md:px-3.5 md:py-1.5 ${
-          active === "all"
-            ? isNight
-              ? "bg-cyan-400 text-slate-950 shadow-md"
-              : "bg-stone-950 text-amber-50 shadow-md"
-            : idleClass
-        }`}
+        className={tabClass(active === "all")}
       >
         All
       </button>
@@ -35,19 +41,14 @@ export function FilterPills({ active, isNight, glassClass, onChange }: FilterPil
           <button
             key={pill.id}
             type="button"
-            onClick={() => onChange(isActive ? "all" : pill.id)}
-            style={
-              isActive
-                ? { backgroundColor: pill.activeBg, color: "#fffdf8", borderColor: "transparent" }
-                : undefined
-            }
-            className={`flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide transition active:scale-95 md:min-h-[34px] md:px-3 md:py-1.5 ${
-              isActive ? "shadow-md" : idleClass
-            }`}
+            aria-pressed={isActive}
+            onClick={(e) => {
+              e.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
+              onChange(isActive ? "all" : pill.id);
+            }}
+            className={tabClass(isActive)}
           >
-            {!isActive && (
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: pill.dotHex }} />
-            )}
+            <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: pill.dotHex }} />
             {pill.label}
           </button>
         );

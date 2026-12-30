@@ -100,6 +100,16 @@
   }
 }
 
+/* On phones the filter tabs scroll sideways; fade the edges instead of cutting a label in half. */
+@media (width < 48rem) {
+  .tab-scroll-fade {
+    padding-right: 28px;
+    mask-image: linear-gradient(to right, transparent, #000 6px, #000 calc(100% - 28px), transparent);
+    padding-left: 6px;
+    margin-left: -6px;
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

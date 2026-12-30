@@ -6,6 +6,7 @@ import {
   buildOfflineSmsUri,
   nearestBuildingName,
   type MeshStatus,
+  type SosReach,
   type SosTag,
 } from "../services/realtimeMesh";
 
@@ -14,8 +15,10 @@ interface SosModalProps {
   readonly glassClass: string;
   readonly meshStatus: MeshStatus;
   readonly hasActiveSelfSos: boolean;
+  readonly selfReach: SosReach;
   readonly currentCoords: { lat: number; lon: number } | null;
-  readonly onSendSos: (tag: SosTag, note: string, useDemoLocation: boolean) => void;
+  readonly locating: boolean;
+  readonly onSendSos: (tag: SosTag, note: string) => void;
   readonly onCancelSos: () => void;
   readonly onClose: () => void;
 }
@@ -27,18 +30,24 @@ export function SosModal({
   glassClass,
   meshStatus,
   hasActiveSelfSos,
+  selfReach,
   currentCoords,
+  locating,
   onSendSos,
   onCancelSos,
   onClose,
 }: SosModalProps) {
-  const hasLocalGps = Boolean(currentCoords);
   const [tag, setTag] = useState<SosTag>("Need Help");
   const [note, setNote] = useState("");
-  const [useDemo, setUseDemo] = useState(!hasLocalGps);
-  const smsCoords = currentCoords ?? { lat: 23.840909, lon: 91.421407 };
-  const smsHref = buildOfflineSmsUri(tag, smsCoords.lat, smsCoords.lon, note);
-  const nearestLabel = nearestBuildingName(smsCoords.lat, smsCoords.lon);
+  const smsHref = buildOfflineSmsUri(tag, currentCoords, note);
+  const nearestLabel = currentCoords && nearestBuildingName(currentCoords.lat, currentCoords.lon);
+  const locationText = currentCoords
+    ? `${currentCoords.lat.toFixed(5)}, ${currentCoords.lon.toFixed(5)}${nearestLabel ? ` · ${nearestLabel}` : ""}`
+    : locating
+    ? "Finding your location…"
+    : "No GPS. Say where you are in the note.";
+  // On the web without a live connection there is no route off this device at all.
+  const cannotReachAnyone = meshStatus === "local_demo" || meshStatus === "offline";
 
   const glass = `${glassClass} ${isNight ? "text-[#f8fafc]" : "text-stone-900"}`;
   const muted = isNight ? "text-[#94a3b8]" : "text-stone-500";
@@ -71,12 +80,10 @@ export function SosModal({
               </h2>
               <p className={`text-[11px] ${muted}`}>
                 {meshStatus === "online"
-                  ? "Broadcasts online via Supabase Realtime"
+                  ? "Alerts people who have the map open right now"
                   : meshStatus === "p2p_mesh"
-                  ? "Relays offline via Bluetooth/Wi-Fi P2P Mesh (up to 3 hops)"
-                  : meshStatus === "local_demo"
-                  ? "Local Demo Mode — broadcasts across browser tabs"
-                  : "Offline — use SMS / 112 fallback or enable P2P on Android"}
+                  ? "Only reaches nearby phones with this app open"
+                  : "In-app alerts are not available here"}
               </p>
             </div>
           </div>
@@ -95,7 +102,11 @@ export function SosModal({
         {hasActiveSelfSos ? (
           <div className="mb-4 rounded-2xl border border-red-500/30 bg-red-500/10 p-3.5 text-center">
             <p className={`text-xs font-semibold ${isNight ? "text-red-300" : "text-red-700"}`}>
-              Your red pulsing SOS beacon is live on the campus map.
+              {selfReach === "none"
+                ? "Nobody has received your alert. Call 112 or send the SMS below."
+                : selfReach === "sending"
+                ? "Sending your alert…"
+                : "Your alert was sent, but we can't tell if anyone has seen it. Call 112 if you are in danger."}
             </p>
             <button
               type="button"
@@ -111,6 +122,29 @@ export function SosModal({
           </div>
         ) : (
           <>
+            {cannotReachAnyone && (
+              <div
+                role="alert"
+                className={`mb-3 rounded-2xl border p-3 text-xs ${
+                  isNight ? "border-red-400/40 bg-red-500/15 text-red-100" : "border-red-600/30 bg-red-600/10 text-red-900"
+                }`}
+              >
+                <p className="font-bold">This alert will not reach anyone.</p>
+                <p className="mt-0.5">
+                  {meshStatus === "offline"
+                    ? "You are offline. Call 112 or send the SMS below."
+                    : "The website is not connected to an alert service. Call 112 or send the SMS below."}
+                </p>
+                <a
+                  href="tel:112"
+                  className="mt-2.5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg transition hover:bg-red-500"
+                >
+                  <PhoneCall className="h-4 w-4" />
+                  Call 112
+                </a>
+              </div>
+            )}
+
             <div className="mb-3">
               <div className={`mb-1.5 text-xs font-medium ${muted}`}>Alert type (1-tap)</div>
               <div className="grid grid-cols-3 gap-1.5">
@@ -142,34 +176,22 @@ export function SosModal({
               className={`mb-3 w-full rounded-xl border px-3 py-2 text-xs outline-none focus:border-red-500 ${inputCls}`}
             />
 
-            {!hasLocalGps && (
-              <label
-                className={`mb-3 flex cursor-pointer items-start gap-2 rounded-xl border p-2 text-[11px] ${
-                  isNight ? "border-white/10 bg-white/5" : "border-stone-900/10 bg-stone-900/[0.03]"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={useDemo}
-                  onChange={(e) => setUseDemo(e.target.checked)}
-                  className="mt-0.5 accent-red-600"
-                />
-                <span>
-                  Use simulated campus location (near RNT Hostel / Academic Core) for testing without live GPS.
-                </span>
-              </label>
-            )}
-
             <button
               type="button"
               onClick={() => {
-                onSendSos(tag, note.trim(), useDemo);
+                onSendSos(tag, note.trim());
                 onClose();
               }}
-              className="mb-4 flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg transition hover:bg-red-500 active:scale-[0.98]"
+              className={`mb-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition active:scale-[0.98] ${
+                cannotReachAnyone
+                  ? isNight
+                    ? "border border-white/18 hover:bg-white/12"
+                    : "border border-stone-900/15 hover:bg-stone-900/6"
+                  : "bg-red-600 text-white shadow-lg hover:bg-red-500"
+              }`}
             >
               <ShieldAlert className="h-4 w-4" />
-              Confirm &amp; Broadcast SOS
+              {cannotReachAnyone ? "Show SOS on this device only" : "Confirm & Broadcast SOS"}
             </button>
           </>
         )}
@@ -192,47 +214,32 @@ export function SosModal({
               <div className="min-w-0 pr-2">
                 <div>Pre-filled Offline SMS</div>
                 <div className={`truncate font-mono text-[10px] font-normal ${muted}`}>
-                  {smsCoords.lat.toFixed(5)}, {smsCoords.lon.toFixed(5)} · {nearestLabel}
+                  {locationText}
                 </div>
               </div>
               <MessageSquareText className="h-4 w-4 shrink-0" />
             </a>
-            {EMERGENCY_CONTACTS.map((c) =>
-              c.phone ? (
-                <a
-                  key={c.id}
-                  href={`tel:${c.phone}`}
-                  className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${
-                    c.id === "india_112"
-                      ? isNight
-                        ? "bg-red-500/20 text-red-200 hover:bg-red-500/30"
-                        : "bg-red-600/12 text-red-700 hover:bg-red-600/20"
-                      : isNight
-                      ? "bg-white/10 text-[#f8fafc] hover:bg-white/16"
-                      : "bg-stone-900/6 text-stone-900 hover:bg-stone-900/10"
-                  }`}
-                >
-                  <div>
-                    <div>{c.label}</div>
-                    <div className={`text-[10px] font-normal ${muted}`}>{c.subtitle}</div>
-                  </div>
-                  <PhoneCall className="h-4 w-4 shrink-0" />
-                </a>
-              ) : (
-                <div
-                  key={c.id}
-                  className={`flex items-center justify-between rounded-xl border border-dashed px-3 py-1.5 text-xs ${
-                    isNight ? "border-white/15 text-slate-400" : "border-stone-900/15 text-stone-500"
-                  }`}
-                >
-                  <div>
-                    <div className="font-medium">{c.label}</div>
-                    <div className="text-[10px]">{c.subtitle}</div>
-                  </div>
-                  <PhoneCall className="h-3.5 w-3.5 opacity-45" />
+            {EMERGENCY_CONTACTS.map((c) => (
+              <a
+                key={c.id}
+                href={`tel:${c.phone}`}
+                className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                  c.id === "india_112"
+                    ? isNight
+                      ? "bg-red-500/20 text-red-200 hover:bg-red-500/30"
+                      : "bg-red-600/12 text-red-700 hover:bg-red-600/20"
+                    : isNight
+                    ? "bg-white/10 text-[#f8fafc] hover:bg-white/16"
+                    : "bg-stone-900/6 text-stone-900 hover:bg-stone-900/10"
+                }`}
+              >
+                <div>
+                  <div>{c.label}</div>
+                  <div className={`text-[10px] font-normal ${muted}`}>{c.subtitle}</div>
                 </div>
-              )
-            )}
+                <PhoneCall className="h-4 w-4 shrink-0" />
+              </a>
+            ))}
           </div>
         </div>
       </div>
