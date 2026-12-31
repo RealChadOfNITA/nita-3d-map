@@ -56,7 +56,7 @@ export function SosAlertBanner({ items, selfReach, meshStatus, onLocate, onCance
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-black uppercase tracking-wide">
+              <span className="text-xs font-black">
                 {undelivered ? "SOS not delivered" : isSelf ? "Your SOS" : `SOS: ${alert.tag}`}
               </span>
               <span className="rounded-full bg-white/22 px-2 py-0.5 text-[10px] font-bold">

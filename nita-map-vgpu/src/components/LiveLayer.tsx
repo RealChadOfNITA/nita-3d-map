@@ -97,7 +97,7 @@ export const LiveLayer = forwardRef<LiveLayerHandle, LiveLayerProps>(function Li
           style={{ opacity: 0, willChange: "transform, opacity" }}
           className="absolute left-0 top-0 flex flex-col items-center"
         >
-          <span className="mb-1 flex items-center gap-1 whitespace-nowrap rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-xl ring-2 ring-white/85">
+          <span className="mb-1 flex items-center gap-1 whitespace-nowrap rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-black text-white shadow-xl ring-2 ring-white/85">
             <ShieldAlert className="h-3 w-3" />
             SOS · {a.tag}
           </span>

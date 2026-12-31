@@ -50,6 +50,8 @@ export interface CampusRendererCallbacks {
     cameraDistance: number
   ): void;
   onProjectLive?(points: ProjectedPin[]): void;
+  /** `front` is false for points behind the camera, which have no screen position. */
+  onProjectRoute?(points: { x: number; y: number; front: boolean }[]): void;
   onFatalError(message: string): void;
   onReady?(stats: { buildings: number; trees: number; roofParts: number; roads: number }): void;
 }
@@ -68,6 +70,8 @@ export interface CampusRendererHandle {
   setNeighborhoodLift(category: CategoryId, lift: number): void;
   setGpsLocation(coords: { lat: number; lon: number } | null): void;
   setLiveMarkers(markers: readonly LiveMarkerInput[]): void;
+  /** Ground points in local metres, projected to the screen every frame. */
+  setRoute(points: readonly (readonly [number, number])[] | null): void;
   applyBuildingOverride(pickId: number, category: CategoryId, isNamed: boolean): void;
   dispose(): void;
 }
@@ -143,6 +147,7 @@ export function createCampusRenderer(
   let flyActive = false;
   let gpsWorldXZ: [number, number] | null = null;
   let liveMarkers: { id: string; wx: number; wz: number; isSos: boolean }[] = [];
+  let routeWorld: [number, number][] = [];
   let lastHoverCss: { x: number; y: number } | null = null;
   let lastHoverPickAt = 0;
   let heightScale = 1.0;
@@ -438,6 +443,14 @@ export function createCampusRenderer(
         ? pipeline!.projectToScreen(gpsWorldXZ[0], SLAB_TOP_Y + 0.85, gpsWorldXZ[1], w, h)
         : null;
       callbacks.onProjectPins(pins, gpsPin, framed.distance);
+      if (routeWorld.length > 0) {
+        callbacks.onProjectRoute?.(
+          routeWorld.map(([x, z]) => {
+            const p = pipeline!.projectToScreen(x, SLAB_TOP_Y + 0.08, z, w, h);
+            return { x: p.x, y: p.y, front: p.x !== -9999 };
+          })
+        );
+      }
       if (callbacks.onProjectLive) {
         const liveProjected: ProjectedPin[] = liveMarkers.map((m) => ({
           id: m.id,
@@ -511,6 +524,9 @@ export function createCampusRenderer(
     },
     setGpsLocation(coords) {
       gpsWorldXZ = coords ? gpsToWorldXZ(coords.lat, coords.lon) : null;
+    },
+    setRoute(points) {
+      routeWorld = (points ?? []).map(([x, z]) => metersToWorldXZ(x, z));
     },
     setLiveMarkers(markers) {
       liveMarkers = markers.map((m) => {

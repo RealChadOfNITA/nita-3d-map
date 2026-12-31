@@ -1093,6 +1093,7 @@ export function createThreeFallbackRenderer(
   let heightScale = 1.0;
   let gpsWorldXZ: [number, number] | null = null;
   let liveMarkers: { id: string; wx: number; wz: number; isSos: boolean }[] = [];
+  let routeWorld: [number, number][] = [];
   let lastHoverAt = 0;
   let shadowDirty = true;
   let lastWorldRev = -1;
@@ -1621,6 +1622,15 @@ export function createThreeFallbackRenderer(
       }));
       const gpsPin = gpsWorldXZ ? project(gpsWorldXZ[0], SLAB_TOP_Y + 0.85, gpsWorldXZ[1], cssW, cssH) : null;
       callbacks.onProjectPins(pins, gpsPin, framed.distance);
+      if (routeWorld.length > 0) {
+        callbacks.onProjectRoute?.(
+          routeWorld.map(([x, z]) => {
+            const p = project(x, SLAB_TOP_Y + 0.08, z, cssW, cssH);
+            // After projecting, tempVec.z is outside -1..1 for points behind the camera.
+            return { x: p.x, y: p.y, front: Math.abs(tempVec.z) <= 1 };
+          })
+        );
+      }
 
       if (callbacks.onProjectLive) {
         const liveProjected: ProjectedPin[] = liveMarkers.map((m) => ({
@@ -1727,6 +1737,9 @@ export function createThreeFallbackRenderer(
         gpsMesh.position.set(wx, SLAB_TOP_Y + 0.35, wz);
         gpsMesh.visible = true;
       }
+    },
+    setRoute(points) {
+      routeWorld = (points ?? []).map(([x, z]) => metersToWorldXZ(x, z));
     },
     setLiveMarkers(markers: readonly LiveMarkerInput[]) {
       liveMarkers = markers.map((m) => {

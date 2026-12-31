@@ -42,7 +42,7 @@ export const SelectionBadge = forwardRef<SelectionBadgeHandle, SelectionBadgePro
       >
         <div className="selection-pin-float flex flex-col items-center">
           <div
-            className={`font-display flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-tight ${
+            className={`font-display flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
               isDark
                 ? "border-2 border-cyan-300 bg-[#0a0e18]/94 text-[#f8fafc] shadow-[0_0_20px_rgba(34,243,255,0.55)]"
                 : "border-2 border-[#ff4d2e] bg-stone-950/95 text-white shadow-[0_10px_24px_rgba(15,23,42,0.40)]"

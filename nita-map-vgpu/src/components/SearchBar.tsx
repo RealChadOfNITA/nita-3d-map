@@ -2,6 +2,7 @@ import Fuse from "fuse.js";
 import { MapPin, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { POPULAR_IDS } from "../campus/places";
 import { CATEGORY_META, type SearchItem } from "../campus/types";
 
 interface SearchBarProps {
@@ -36,7 +37,7 @@ export function SearchBar({ items, isNight, glassClass, onSelect }: SearchBarPro
   const results = useMemo(() => {
     const trimmed = query.trim();
     if (!trimmed) {
-      return items.slice(0, 7);
+      return POPULAR_IDS.map((id) => items.find((it) => it.key === id)).filter((it): it is SearchItem => Boolean(it));
     }
     return fuse.search(trimmed, { limit: 8 }).map((r) => r.item);
   }, [query, fuse, items]);
@@ -97,7 +98,7 @@ export function SearchBar({ items, isNight, glassClass, onSelect }: SearchBarPro
               setOpen(false);
             }
           }}
-          placeholder="Search NITA (KC, RNT, Gargi, CSE, Admin…)"
+          placeholder="Search KC, RNT, Admin, ATM…"
           aria-label="Search campus buildings"
           className={`w-full bg-transparent text-sm outline-none ${
             isNight ? "text-[#f8fafc] placeholder:text-[#94a3b8]" : "text-stone-900 placeholder:text-stone-500"
@@ -120,6 +121,11 @@ export function SearchBar({ items, isNight, glassClass, onSelect }: SearchBarPro
         )}
       </div>
 
+      {open && query.trim() && results.length === 0 && (
+        <p className={`absolute inset-x-0 top-full z-30 mt-1 rounded-2xl px-4 py-3 text-sm ${glass}`} style={{ backgroundColor: isNight ? "#0f1421" : "#fffdf9" }}>
+          Nothing called “{query.trim()}”. Try a short name, like KC or RNT.
+        </p>
+      )}
       {open && results.length > 0 && (
         <ul
           role="listbox"
@@ -131,10 +137,11 @@ export function SearchBar({ items, isNight, glassClass, onSelect }: SearchBarPro
           }}
           className={`absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-2xl p-1.5 ${glass}`}
         >
+          {!query.trim() && <li className={`px-3 pb-1 pt-1.5 text-xs ${muted}`}>Popular places</li>}
           {results.map((item, idx) => {
             const meta = CATEGORY_META[item.category];
             return (
-              <li key={item.key}>
+              <li key={item.key} className="rise-in" style={{ animationDelay: `${idx * 22}ms` }}>
                 <button
                   type="button"
                   role="option"
@@ -156,14 +163,11 @@ export function SearchBar({ items, isNight, glassClass, onSelect }: SearchBarPro
                       <MapPin className="h-3.5 w-3.5" style={{ color: isNight ? meta.trimHex : undefined }} />
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate font-medium">{item.displayName}</div>
-                      {item.kind === "poi" && (
-                        <div className={`text-[11px] ${muted}`}>Campus landmark pin</div>
-                      )}
+                      <div className="line-clamp-2 font-medium leading-snug">{item.displayName}</div>
                     </div>
                   </div>
                   <span
-                    className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium"
+                    className="hidden shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium sm:inline"
                     style={{
                       backgroundColor: isNight ? "rgba(255,255,255,0.12)" : meta.badgeBg,
                       color: isNight ? "#e2e8f0" : meta.badgeText,

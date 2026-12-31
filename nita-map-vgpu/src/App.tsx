@@ -1,7 +1,6 @@
 import { App as CapApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { Geolocation } from "@capacitor/geolocation";
-import { Download } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -10,6 +9,9 @@ import {
   saveOverrides,
   type OverrideMap,
 } from "./campus/dev_overrides";
+import { frameRoute, openingSweep, prefersStill, previewWalk } from "./campus/camera_moves";
+import { gpsToMeters, placeById, type CampusPlace } from "./campus/places";
+import { findWalkRoute, type Place } from "./campus/routing";
 import {
   CAMPUS_DATA,
   CATEGORY_META,
@@ -31,12 +33,15 @@ import {
 import { AndroidDownloadModal } from "./components/AndroidDownloadModal";
 import { ControlsBar } from "./components/ControlsBar";
 import { DevDrawer } from "./components/DevDrawer";
+import { DirectionsPanel } from "./components/DirectionsPanel";
 import { FilterPills } from "./components/FilterPills";
 import { HoverTooltip } from "./components/HoverTooltip";
 import { InfoPanel } from "./components/InfoPanel";
 import { LiveLayer, type LiveLayerHandle } from "./components/LiveLayer";
 import { LiveShareModal } from "./components/LiveShareModal";
+import { PlaceCarousel } from "./components/PlaceCarousel";
 import { PoiMarkers, type PoiMarkersHandle } from "./components/PoiMarkers";
+import { RouteLayer, type RouteLayerHandle } from "./components/RouteLayer";
 import { SearchBar } from "./components/SearchBar";
 import { SelectionBadge, type SelectionBadgeHandle } from "./components/SelectionBadge";
 import { SosAlertBanner, type VisibleSosItem } from "./components/SosAlertBanner";
@@ -95,8 +100,8 @@ export default function App() {
   const [selected, setSelected] = useState<SelectedEntity | null>(null);
   const [hoverInfo, setHoverInfo] = useState<{ label: string; category: CategoryId; x: number; y: number } | null>(null);
   const [activeFilter, setActiveFilter] = useState<FilterPillId>("all");
-  const [moodMode, setMoodMode] = useState<MoodMode>("auto");
-  const [mood, setMood] = useState<MoodId>(() => resolveAutoMood());
+  const [moodMode, setMoodMode] = useState<MoodMode>("day");
+  const [mood, setMood] = useState<MoodId>("day");
   const [devMode, setDevMode] = useState(false);
   const [tiltShift, setTiltShift] = useState(0.85);
   const [idleOrbit, setIdleOrbit] = useState(false);
@@ -114,6 +119,14 @@ export default function App() {
     other: 0,
   });
   const [locating, setLocating] = useState(false);
+  const [trip, setTrip] = useState<{ from: Place; to: Place } | null>(null);
+  const [walking, setWalking] = useState(false);
+  const [searchKey, setSearchKey] = useState(0);
+  const routeLayerRef = useRef<RouteLayerHandle | null>(null);
+  const tripRef = useRef(trip);
+  tripRef.current = trip;
+  /** Stops whichever camera animation is running. */
+  const stopCameraRef = useRef<() => void>(() => undefined);
   const [localGps, setLocalGps] = useState<GpsFix | null>(null);
   const [locatingSos, setLocatingSos] = useState(false);
   const sosFixRef = useRef<Promise<GpsFix | null> | null>(null);
@@ -262,9 +275,17 @@ export default function App() {
         if (cancelled) return;
         setReady(true);
         const h = getHandle();
-        if (h) handleShareLink(h);
+        if (!h) return;
+        if (new URLSearchParams(window.location.search).has("loc")) handleShareLink(h);
+        else if (!prefersStill()) stopCameraRef.current = openingSweep(h);
       },
       onSelectBuilding: (pickId: number) => {
+        // While directions are open, tapping a building picks where to start.
+        if (tripRef.current) {
+          const place = placeById(buildingByPickId.get(pickId)?.mesh_name ?? "");
+          if (place && place.id !== tripRef.current.to.id) setTrip({ ...tripRef.current, from: place });
+          return;
+        }
         if (pickId === 0) {
           setSelected(null);
           return;
@@ -312,6 +333,7 @@ export default function App() {
         liveLayerRef.current?.update(points);
         selectionBadgeRef.current?.update(points);
       },
+      onProjectRoute: (points: Parameters<RouteLayerHandle["update"]>[0]) => routeLayerRef.current?.update(points),
       onFatalError: onFatal,
     });
 
@@ -645,7 +667,106 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [showToast]);
 
+  const here = freshFix(localGps);
+  const me = here && isWithinCampusBounds(here.lat, here.lon) ? gpsToMeters(here.lat, here.lon) : null;
+  const route = useMemo(() => (trip ? findWalkRoute(trip.from, trip.to) : null), [trip]);
+
+  const stopWalk = useCallback(() => {
+    stopCameraRef.current();
+    routeLayerRef.current?.setWalker(null);
+    setWalking(false);
+  }, []);
+
+  // Show the route on the map and bring all of it into view.
+  useEffect(() => {
+    const map = rendererRef.current;
+    if (!map || !ready) return;
+    map.setRoute(route?.points ?? null);
+    if (route) {
+      stopWalk();
+      frameRoute(map, route);
+    }
+  }, [route, ready, renderMode, stopWalk]);
+
+  // Touching the map always wins over an automatic camera move.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.addEventListener("pointerdown", stopWalk);
+    canvas.addEventListener("wheel", stopWalk, { passive: true });
+    return () => {
+      canvas.removeEventListener("pointerdown", stopWalk);
+      canvas.removeEventListener("wheel", stopWalk);
+    };
+  }, [renderMode, stopWalk]);
+
+  const selectPlace = (place: CampusPlace) => {
+    stopWalk();
+    if (tripRef.current) {
+      if (place.id !== tripRef.current.to.id) setTrip({ ...tripRef.current, from: place });
+      return;
+    }
+    if (place.kind === "poi") {
+      const poi = CAMPUS_DATA.poi_markers.find((p) => p.id === place.id);
+      if (poi) handleSelectPoi(poi);
+      return;
+    }
+    const b = CAMPUS_DATA.buildings.find((x) => x.mesh_name === place.id);
+    if (b) {
+      setSelected(toBuildingEntity(b, overrides));
+      rendererRef.current?.selectBuilding(b.pick_id, true);
+    }
+  };
+
+  const openDirections = () => {
+    if (!selected) return;
+    const known = placeById(selected.id);
+    const { origin_lat, origin_lon, meters_per_deg_lat, meters_per_deg_lon } = CAMPUS_DATA.projection;
+    const to: Place = known ?? {
+      id: selected.id,
+      name: selected.displayName,
+      xz: [(selected.lon - origin_lon) * meters_per_deg_lon, -(selected.lat - origin_lat) * meters_per_deg_lat],
+    };
+    const gate = placeById(to.id === "poi_gate_1" ? "poi_gate_2" : "poi_gate_1")!;
+    setTrip({ from: me ? { id: "me", name: "My location", xz: me } : gate, to });
+  };
+
+  const startFromMe = async () => {
+    setLocating(true);
+    const fix = await requestSosFix();
+    setLocating(false);
+    if (!fix) showToast("Your location is not available. Pick a starting point instead.");
+    else if (!isWithinCampusBounds(fix.lat, fix.lon)) showToast("You are not on campus yet. Pick a gate to start from.");
+    else setTrip((t) => t && { ...t, from: { id: "me", name: "My location", xz: gpsToMeters(fix.lat, fix.lon) } });
+  };
+
+  const closeDirections = () => {
+    stopWalk();
+    setTrip(null);
+  };
+
+  const toggleWalk = () => {
+    const map = rendererRef.current;
+    if (walking || !map || !route) {
+      stopWalk();
+      return;
+    }
+    stopCameraRef.current();
+    setWalking(true);
+    stopCameraRef.current = previewWalk(map, route, (t) => routeLayerRef.current?.setWalker(t), () => {
+      stopWalk();
+      showToast(`You've reached ${trip?.to.name}`);
+      frameRoute(map, route);
+    });
+  };
+
   const handleSelectSearch = (item: SearchItem) => {
+    stopWalk();
+    if (tripRef.current) {
+      const place = placeById(item.key);
+      if (place) selectPlace(place);
+      return;
+    }
     if (item.kind === "building" && item.pickId !== null) {
       const b = buildingByPickId.get(item.pickId);
       if (b) {
@@ -661,6 +782,11 @@ export default function App() {
   };
 
   const handleSelectPoi = (poi: PoiMarkerData) => {
+    stopWalk();
+    if (tripRef.current) {
+      if (poi.id !== tripRef.current.to.id) setTrip({ ...tripRef.current, from: placeById(poi.id)! });
+      return;
+    }
     const [wx, wz] = metersToWorldXZ(poi.pos_xz[0], poi.pos_xz[1]);
     rendererRef.current?.selectBuilding(0, false);
     rendererRef.current?.flyToLandmark(poi.id, wx, wz, 26);
@@ -797,6 +923,8 @@ export default function App() {
         className="block h-full w-full cursor-grab touch-none overscroll-none active:cursor-grabbing"
       />
 
+      <RouteLayer ref={routeLayerRef} routeKey={trip && route ? `${trip.from.id}>${trip.to.id}` : null} isNight={isNight} />
+
       {/* Primary POI pins (7 always visible) + secondary pins revealed on zoom/filter/search */}
       <PoiMarkers
         ref={poiMarkersRef}
@@ -845,7 +973,7 @@ export default function App() {
       )}
 
       {/* Floating 3D Selection Pin/Badge anchored above the selected building */}
-      <SelectionBadge ref={selectionBadgeRef} entity={selected} isDark={isNight} />
+      <SelectionBadge ref={selectionBadgeRef} entity={trip ? null : selected} isDark={isNight} />
 
       {/* Top Overlay: Brand + Fuzzy Search + Category Filter Pills */}
       <header
@@ -859,7 +987,8 @@ export default function App() {
         className="pointer-events-none fixed inset-x-0 top-0 z-20 flex flex-col gap-2 pb-2 md:flex-row md:items-start md:justify-between md:p-5"
       >
         <div
-          className={`pointer-events-auto mr-[56px] flex flex-col gap-1 rounded-2xl p-1.5 md:mr-0 md:w-[660px] md:max-w-[calc(100vw-88px)] ${glassClass} ${
+          data-hud
+          className={`pointer-events-auto mr-[60px] flex flex-col gap-1 rounded-2xl p-1.5 md:mr-0 md:w-[660px] md:max-w-[calc(100vw-88px)] ${glassClass} ${
             isNight ? "text-[#f8fafc]" : "text-stone-900"
           }`}
         >
@@ -868,11 +997,11 @@ export default function App() {
               <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#c96a42] text-[11px] font-bold text-white">
                 N
               </span>
-              <span className="font-display hidden text-sm font-bold tracking-tight sm:inline">
+              <span className="font-display hidden text-[15px] font-medium sm:inline">
                 NIT Agartala
               </span>
             </div>
-            <SearchBar items={searchItems} isNight={isNight} glassClass={glassClass} onSelect={handleSelectSearch} />
+            <SearchBar key={searchKey} items={searchItems} isNight={isNight} glassClass={glassClass} onSelect={handleSelectSearch} />
           </div>
           <FilterPills active={activeFilter} isNight={isNight} onChange={handleCategoryChange} />
         </div>
@@ -894,8 +1023,13 @@ export default function App() {
           isSharingLive={isSharingLive}
           devMode={devMode}
           onSelectMoodMode={handleSelectMoodMode}
+          canShareLive={meshStatus === "online" || meshStatus === "p2p_mesh"}
+          onEmergency={handleOpenSos}
           onResetView={() => {
+            closeDirections();
             setSelected(null);
+            handleCategoryChange("all");
+            setSearchKey((k) => k + 1);
             rendererRef.current?.selectBuilding(0, false);
             rendererRef.current?.resetView();
           }}
@@ -909,7 +1043,7 @@ export default function App() {
       </div>
 
       {/* Responsive Info Panel (draggable bottom sheet on mobile / side card on desktop) */}
-      {selected && (
+      {selected && !trip && (
         <div
           onPointerDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
@@ -919,12 +1053,36 @@ export default function App() {
             isNight={isNight}
             glassClass={glassClass}
             devMode={devMode}
+            me={me}
+            onDirections={openDirections}
+            onSelectPlace={selectPlace}
             onClose={() => {
               setSelected(null);
               rendererRef.current?.selectBuilding(0, false);
             }}
           />
         </div>
+      )}
+
+      {trip && (
+        <DirectionsPanel
+          from={trip.from}
+          to={trip.to}
+          route={route}
+          isNight={isNight}
+          glassClass={glassClass}
+          locating={locating}
+          walking={walking}
+          onUseMyLocation={() => void startFromMe()}
+          onSetFrom={(from) => setTrip({ ...trip, from: from.id === trip.to.id ? trip.from : from })}
+          onSwap={() => setTrip({ from: trip.to, to: trip.from })}
+          onToggleWalk={toggleWalk}
+          onClose={closeDirections}
+        />
+      )}
+
+      {activeFilter !== "all" && !selected && !trip && (
+        <PlaceCarousel filter={activeFilter} isNight={isNight} glassClass={glassClass} me={me} onSelect={selectPlace} />
       )}
 
       {/* Shift + D Developer Naming & Visual Tuning Panel */}
@@ -965,67 +1123,24 @@ export default function App() {
         />
       )}
 
-      {/* Mobile-first Emergency SOS button (tap or hold 1.5s) / I'm Safe cancel pill */}
-      <SosButton
-        hasActiveSelfSos={Boolean(selfActiveSos)}
-        hasOpenSheet={Boolean(selected)}
-        onOpenModal={handleOpenSos}
-        onCancelSelfSos={() => handleCancelSos(selfActiveSos?.id)}
-      />
+      {selfActiveSos && <SosButton onCancel={() => handleCancelSos(selfActiveSos.id)} />}
 
-      {/* Frosted-glass bottom-left stack: Website-only Android APK download + connectivity pill */}
-      {!selected && (
+      {/* Quiet bottom-left corner: connection state when it matters, and the Android app */}
+      {!selected && !trip && activeFilter === "all" && (
         <div
           style={{
             bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
             left: "calc(env(safe-area-inset-left, 0px) + 12px)",
           }}
-          className="pointer-events-none fixed z-20 flex flex-col items-start gap-2 md:bottom-5 md:left-5"
+          className={`fixed z-20 flex items-center gap-3 text-xs font-medium ${isNight ? "text-slate-200" : "text-stone-600"}`}
         >
           {!isNativeApp && (
-            <button
-              type="button"
-              onClick={() => setShowDownloadModal(true)}
-              className={`pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold shadow-lg transition hover:scale-[1.02] active:scale-95 md:min-h-[38px] ${glassClass} ${
-                isNight ? "text-[#f8fafc] hover:bg-white/14" : "text-stone-900 hover:bg-white/95"
-              }`}
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-white">
-                <Download className="h-3.5 w-3.5" />
-              </span>
-              Get Android App
-              <span className={`font-mono text-[10px] font-medium ${isNight ? "text-[#94a3b8]" : "text-stone-500"}`}>
-                18.2 MB
-              </span>
+            <button type="button" onClick={() => setShowDownloadModal(true)} className="min-h-[36px] underline decoration-current/30 underline-offset-4 transition hover:decoration-current">
+              Android app
             </button>
           )}
-          <div
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium shadow-md ${glassClass} ${
-              isNight ? "text-[#f8fafc]" : "text-stone-800"
-            }`}
-          >
-            <span
-              className={`h-2 w-2 rounded-full ${
-                isSharingLive
-                  ? "animate-pulse bg-emerald-500"
-                  : meshStatus === "online"
-                  ? "bg-emerald-500"
-                  : meshStatus === "p2p_mesh"
-                  ? "bg-sky-500"
-                  : meshStatus === "local_demo"
-                  ? "bg-amber-500"
-                  : "bg-stone-400"
-              }`}
-            />
-            {meshStatus === "online"
-              ? "Online"
-              : meshStatus === "p2p_mesh"
-              ? `Offline P2P Mesh${peerCount > 0 ? ` · ${peerCount}` : ""}`
-              : meshStatus === "local_demo"
-              ? "Local Demo"
-              : "Offline"}
-            {isSharingLive ? ` · LIVE (${liveUsers.length})` : ""}
-          </div>
+          {meshStatus === "p2p_mesh" && <span>Offline{peerCount > 0 ? `, ${peerCount} nearby` : ""}</span>}
+          {isSharingLive && <span className="font-semibold text-emerald-600">Sharing live</span>}
         </div>
       )}
 
@@ -1069,14 +1184,14 @@ export default function App() {
       )}
 
       {/* Subtle renderer badge when automatically running on Three.js WebGL2 fallback */}
-      {renderMode === "webgl2" && ready && (
+      {devMode && renderMode === "webgl2" && ready && (
         <div
           title={fallbackReason || "Running on Three.js WebGL2 fallback"}
           style={{
             bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
             right: "calc(env(safe-area-inset-right, 0px) + 12px)",
           }}
-          className={`pointer-events-auto fixed z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide opacity-90 transition hover:opacity-100 md:bottom-5 md:right-5 ${glassClass} ${
+          className={`pointer-events-auto fixed z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold opacity-90 transition hover:opacity-100 md:bottom-5 md:right-5 ${glassClass} ${
             isNight ? "text-sky-200" : "text-stone-800"
           }`}
         >
@@ -1092,9 +1207,7 @@ export default function App() {
             isNight ? "text-[#f8fafc]" : "text-stone-900"
           }`}
         >
-          {renderMode === "webgl2"
-            ? "Loading WebGL2 campus map…"
-            : "Initializing WebGPU campus map…"}
+          Opening the campus…
         </div>
       )}
 

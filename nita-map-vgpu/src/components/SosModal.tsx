@@ -45,7 +45,7 @@ export function SosModal({
     ? `${currentCoords.lat.toFixed(5)}, ${currentCoords.lon.toFixed(5)}${nearestLabel ? ` · ${nearestLabel}` : ""}`
     : locating
     ? "Finding your location…"
-    : "No GPS. Say where you are in the note.";
+    : "No GPS. Add where you are to the text.";
   // On the web without a live connection there is no route off this device at all.
   const cannotReachAnyone = meshStatus === "local_demo" || meshStatus === "offline";
 
@@ -66,8 +66,8 @@ export function SosModal({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Emergency SOS Alert"
-        className={`w-full max-w-sm rounded-3xl p-5 shadow-2xl ${glass}`}
+        aria-label="Emergency"
+        className={`sheet-in w-full max-w-sm rounded-3xl p-5 shadow-2xl ${glass}`}
       >
         <div className="mb-3 flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -76,14 +76,14 @@ export function SosModal({
             </span>
             <div>
               <h2 className={`font-display text-base font-bold ${isNight ? "text-red-400" : "text-red-600"}`}>
-                {hasActiveSelfSos ? "SOS Alert Active" : "Send Nearby SOS"}
+                {hasActiveSelfSos ? "SOS alert active" : cannotReachAnyone ? "Emergency" : "Send nearby SOS"}
               </h2>
               <p className={`text-[11px] ${muted}`}>
                 {meshStatus === "online"
                   ? "Alerts people who have the map open right now"
                   : meshStatus === "p2p_mesh"
                   ? "Only reaches nearby phones with this app open"
-                  : "In-app alerts are not available here"}
+                  : "Call for help, or text someone your location"}
               </p>
             </div>
           </div>
@@ -120,31 +120,8 @@ export function SosModal({
               I&apos;m Safe / Cancel SOS
             </button>
           </div>
-        ) : (
+        ) : cannotReachAnyone ? null : (
           <>
-            {cannotReachAnyone && (
-              <div
-                role="alert"
-                className={`mb-3 rounded-2xl border p-3 text-xs ${
-                  isNight ? "border-red-400/40 bg-red-500/15 text-red-100" : "border-red-600/30 bg-red-600/10 text-red-900"
-                }`}
-              >
-                <p className="font-bold">This alert will not reach anyone.</p>
-                <p className="mt-0.5">
-                  {meshStatus === "offline"
-                    ? "You are offline. Call 112 or send the SMS below."
-                    : "The website is not connected to an alert service. Call 112 or send the SMS below."}
-                </p>
-                <a
-                  href="tel:112"
-                  className="mt-2.5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg transition hover:bg-red-500"
-                >
-                  <PhoneCall className="h-4 w-4" />
-                  Call 112
-                </a>
-              </div>
-            )}
-
             <div className="mb-3">
               <div className={`mb-1.5 text-xs font-medium ${muted}`}>Alert type (1-tap)</div>
               <div className="grid grid-cols-3 gap-1.5">
@@ -182,37 +159,28 @@ export function SosModal({
                 onSendSos(tag, note.trim());
                 onClose();
               }}
-              className={`mb-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition active:scale-[0.98] ${
-                cannotReachAnyone
-                  ? isNight
-                    ? "border border-white/18 hover:bg-white/12"
-                    : "border border-stone-900/15 hover:bg-stone-900/6"
-                  : "bg-red-600 text-white shadow-lg hover:bg-red-500"
-              }`}
+              className="mb-4 flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg transition hover:bg-red-500 active:scale-[0.98]"
             >
               <ShieldAlert className="h-4 w-4" />
-              {cannotReachAnyone ? "Show SOS on this device only" : "Confirm & Broadcast SOS"}
+              Send SOS
             </button>
           </>
         )}
 
         <div
-          className={`border-t pt-3 ${isNight ? "border-white/10" : "border-stone-900/10"}`}
+          className={hasActiveSelfSos || !cannotReachAnyone ? `border-t pt-3 ${isNight ? "border-white/10" : "border-stone-900/10"}` : ""}
         >
-          <div className={`mb-2 text-[10px] font-bold uppercase tracking-wider ${muted}`}>
-            Offline Emergency SMS &amp; Call Fallback
-          </div>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col-reverse gap-2">
             <a
               href={smsHref}
-              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${
+              className={`flex items-center justify-between min-h-[52px] rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
                 isNight
                   ? "bg-amber-400/15 text-amber-200 hover:bg-amber-400/25"
                   : "bg-amber-500/15 text-amber-900 hover:bg-amber-500/25"
               }`}
             >
               <div className="min-w-0 pr-2">
-                <div>Pre-filled Offline SMS</div>
+                <div>Text my location</div>
                 <div className={`truncate font-mono text-[10px] font-normal ${muted}`}>
                   {locationText}
                 </div>
@@ -223,7 +191,7 @@ export function SosModal({
               <a
                 key={c.id}
                 href={`tel:${c.phone}`}
-                className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                className={`flex items-center justify-between min-h-[52px] rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
                   c.id === "india_112"
                     ? isNight
                       ? "bg-red-500/20 text-red-200 hover:bg-red-500/30"

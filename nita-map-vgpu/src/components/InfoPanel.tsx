@@ -1,205 +1,118 @@
-import { Check, ExternalLink, Layers, Maximize2, Ruler, Share2, Wrench, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { Check, ExternalLink, Footprints, Share2, X } from "lucide-react";
+import { useState } from "react";
 
+import { formatMeters, knownFor, metersBetween, nearbyPlaces, placeById, categoryColor, type CampusPlace } from "../campus/places";
 import { CATEGORY_META, type SelectedEntity } from "../campus/types";
+import { useSheetDrag } from "./useSheetDrag";
 
 interface InfoPanelProps {
   readonly entity: SelectedEntity;
   readonly isNight: boolean;
   readonly glassClass: string;
   readonly devMode: boolean;
+  /** Visitor's position in local metres, when known. */
+  readonly me: readonly [number, number] | null;
+  readonly onDirections: () => void;
+  readonly onSelectPlace: (place: CampusPlace) => void;
   readonly onClose: () => void;
-  readonly onOpenDevRename?: () => void;
 }
 
-export function InfoPanel({ entity, isNight, glassClass, devMode, onClose, onOpenDevRename }: InfoPanelProps) {
+export function InfoPanel({ entity, isNight, glassClass, devMode, me, onDirections, onSelectPlace, onClose }: InfoPanelProps) {
   const [copied, setCopied] = useState(false);
-  const [compact, setCompact] = useState(false);
-  const dragStartY = useRef<number | null>(null);
-  const [dragOffsetY, setDragOffsetY] = useState(0);
-
+  const drag = useSheetDrag(onClose);
   const meta = CATEGORY_META[entity.category];
-  const glass = `${glassClass} ${isNight ? "text-[#f8fafc]" : "text-stone-900"}`;
-  const muted = isNight ? "text-[#94a3b8]" : "text-stone-500";
-  const statBox = isNight
-    ? "bg-white/8 border border-white/14"
-    : "bg-stone-900/[0.04] border border-stone-900/[0.08]";
-
-  const gmapsUrl = `https://www.google.com/maps?q=${entity.lat.toFixed(6)},${entity.lon.toFixed(6)}`;
+  const place = placeById(entity.id);
+  const chips = knownFor(entity);
+  const near = place ? nearbyPlaces(place.xz, place.id) : [];
+  const muted = isNight ? "text-slate-400" : "text-stone-500";
+  const soft = isNight ? "bg-white/10 hover:bg-white/16" : "bg-stone-900/6 hover:bg-stone-900/12";
+  const facts = [
+    meta.label,
+    entity.levels ? `${entity.levels} ${entity.levels === 1 ? "floor" : "floors"}` : null,
+    me && place ? `${formatMeters(metersBetween(me, place.xz))} away` : null,
+  ].filter(Boolean);
 
   const handleShare = async () => {
     const url = new URL(window.location.href);
+    url.search = "";
     url.searchParams.set("loc", entity.id);
+    if (navigator.share && window.matchMedia("(hover: none)").matches) {
+      try {
+        await navigator.share({ title: entity.displayName, url: url.toString() });
+      } catch {
+        // Closing the share sheet is not an error.
+      }
+      return;
+    }
     try {
       await navigator.clipboard.writeText(url.toString());
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
       window.history.replaceState(null, "", url.toString());
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
-
-  const onHandleTouchStart = (e: React.TouchEvent) => {
-    dragStartY.current = e.touches[0]?.clientY ?? null;
-  };
-  const onHandleTouchMove = (e: React.TouchEvent) => {
-    if (dragStartY.current === null) return;
-    const dy = (e.touches[0]?.clientY ?? dragStartY.current) - dragStartY.current;
-    setDragOffsetY(Math.max(-18, Math.min(140, dy)));
-  };
-  const onHandleTouchEnd = () => {
-    if (dragStartY.current === null) return;
-    if (dragOffsetY > 75) {
-      onClose();
-    } else if (dragOffsetY > 28) {
-      setCompact(true);
-    } else if (dragOffsetY < -10) {
-      setCompact(false);
-    }
-    dragStartY.current = null;
-    setDragOffsetY(0);
   };
 
   return (
-    <aside
-      aria-label="Selected building details"
-      style={{
-        bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
-        left: "calc(env(safe-area-inset-left, 0px) + 12px)",
-        right: "calc(env(safe-area-inset-right, 0px) + 12px)",
-        transform: dragOffsetY !== 0 ? `translate3d(0, ${dragOffsetY}px, 0)` : undefined,
-      }}
-      className={`pointer-events-auto fixed z-30 rounded-3xl p-4 pt-2 transition-transform md:inset-x-auto md:bottom-5 md:left-5 md:right-auto md:w-[348px] md:pt-4 ${glass}`}
-    >
-      {/* Mobile drag / compact-toggle handle */}
-      <button
-        type="button"
-        onClick={() => setCompact((v) => !v)}
-        onTouchStart={onHandleTouchStart}
-        onTouchMove={onHandleTouchMove}
-        onTouchEnd={onHandleTouchEnd}
-        aria-label={compact ? "Expand building details" : "Collapse building details"}
-        className="mx-auto mb-1 flex h-6 w-20 items-center justify-center md:hidden"
-      >
-        <span
-          className={`h-1 w-10 rounded-full ${isNight ? "bg-white/35" : "bg-stone-900/25"}`}
-        />
-      </button>
-
-      <div className="mb-2.5 flex items-start justify-between gap-2">
+    <aside key={entity.id} aria-label="Place details" data-hud style={drag.style} className={`sheet sheet-in ${glassClass} ${isNight ? "text-slate-50" : "text-stone-900"}`}>
+      <div {...drag.handle} className="sheet-grip" />
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-              style={{
-                backgroundColor: isNight ? "rgba(255,255,255,0.12)" : meta.badgeBg,
-                color: isNight ? "#f8fafc" : meta.badgeText,
-              }}
-            >
-              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: meta.trimHex }} />
-              {meta.label}
-            </span>
-            {entity.kind === "poi" && (
-              <span className={`text-[11px] font-medium ${muted}`}>Landmark Pin</span>
-            )}
-            {entity.kind === "building" && entity.source === "gmaps_pin_footprint" && (
-              <span className={`text-[11px] font-medium ${muted}`}>Google Maps Pin</span>
-            )}
-          </div>
-          <h2 className="font-display break-words text-base font-bold leading-snug">{entity.displayName}</h2>
-          {!compact && <p className={`mt-0.5 truncate font-mono text-[11px] ${muted}`}>{entity.id}</p>}
+          <h2 className="font-display text-lg font-bold leading-snug">{entity.displayName}</h2>
+          <p className={`mt-1 flex flex-wrap items-center gap-x-2 text-[13px] ${muted}`}>
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: meta.trimHex }} />
+            <span>{facts.join(", ")}</span>
+          </p>
+          {devMode && <p className={`font-mono text-[11px] ${muted}`}>{entity.id}</p>}
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close panel"
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${
-            isNight
-              ? "bg-white/8 text-[#f8fafc] hover:bg-white/16"
-              : "bg-stone-900/6 text-stone-800 hover:bg-stone-900/12"
-          }`}
-        >
-          <X className="h-4.5 w-4.5" />
+        <button type="button" onClick={onClose} aria-label="Close place details" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${soft}`}>
+          <X className="h-4 w-4" />
         </button>
       </div>
 
-      {!compact &&
-        (entity.kind === "building" ? (
-          <div className="mb-3 grid grid-cols-3 gap-2">
-            <div className={`rounded-2xl px-2.5 py-2 ${statBox}`}>
-              <div className={`flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider ${muted}`}>
-                <Layers className="h-3 w-3" /> Floors
-              </div>
-              <div className="mt-0.5 font-mono text-sm font-semibold">
-                {entity.levels !== null ? Number(entity.levels.toFixed(1)) : "—"}
-              </div>
-            </div>
-            <div className={`rounded-2xl px-2.5 py-2 ${statBox}`}>
-              <div className={`flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider ${muted}`}>
-                <Ruler className="h-3 w-3" /> Height
-              </div>
-              <div className="mt-0.5 font-mono text-sm font-semibold">
-                {entity.heightM !== null ? `${entity.heightM.toFixed(1)} m` : "—"}
-              </div>
-            </div>
-            <div className={`rounded-2xl px-2.5 py-2 ${statBox}`}>
-              <div className={`flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider ${muted}`}>
-                <Maximize2 className="h-3 w-3" /> Area
-              </div>
-              <div className="mt-0.5 font-mono text-sm font-semibold">
-                {entity.areaM2 !== null ? `${Math.round(entity.areaM2)} m²` : "—"}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <p className={`mb-3 text-xs leading-relaxed ${muted}`}>
-            {entity.note || "Named NIT Agartala landmark mapped from OpenStreetMap node data."}
-          </p>
-        ))}
+      {entity.kind === "poi" && entity.note && <p className={`mt-2 text-[13px] leading-relaxed ${muted}`}>{entity.note}</p>}
 
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={handleShare}
-          className={`flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition active:scale-[0.98] ${
-            copied
-              ? "bg-emerald-600 text-white"
-              : isNight
-              ? "bg-cyan-400 text-slate-950 hover:bg-cyan-300"
-              : "bg-stone-950 text-amber-50 hover:bg-stone-800"
-          }`}
-        >
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
-          {copied ? "Link Copied" : "Share Link"}
+      {chips.length > 0 && (
+        <div className="mt-3">
+          <h3 className={`text-xs ${muted}`}>Also known for</h3>
+          <ul className="mt-1.5 flex flex-wrap gap-1.5">
+            {chips.map((c, i) => (
+              <li key={c} style={{ animationDelay: `${120 + i * 35}ms` }} className={`pop-in rounded-lg px-2 py-1 text-xs font-medium ${isNight ? "bg-white/10" : "bg-stone-900/6"}`}>
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="mt-4 flex gap-2">
+        <button type="button" onClick={onDirections} className="btn-go group flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl text-sm font-bold text-white transition active:scale-[0.97]">
+          <Footprints className="h-4 w-4 transition-transform group-hover:-rotate-12" />
+          Walk here
         </button>
-        <a
-          href={gmapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition active:scale-[0.98] ${
-            isNight
-              ? "border-white/18 bg-white/10 text-[#f8fafc] hover:bg-white/16"
-              : "border-stone-900/14 bg-white/85 text-stone-900 hover:bg-white"
-          }`}
-        >
-          <ExternalLink className="h-3.5 w-3.5" />
-          Google Maps
+        <button type="button" onClick={handleShare} aria-label={copied ? "Link copied" : "Share this place"} title={copied ? "Link copied" : "Share"} className={`flex w-12 items-center justify-center rounded-xl transition active:scale-90 ${copied ? "bg-emerald-600 text-white" : soft}`}>
+          {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+        </button>
+        <a href={`https://www.google.com/maps?q=${entity.lat.toFixed(6)},${entity.lon.toFixed(6)}`} target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps" className={`flex w-12 items-center justify-center rounded-xl transition active:scale-90 ${soft}`}>
+          <ExternalLink className="h-4 w-4" />
         </a>
       </div>
 
-      {devMode && entity.kind === "building" && onOpenDevRename && (
-        <button
-          type="button"
-          onClick={onOpenDevRename}
-          className={`mt-2 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed px-3 py-1.5 text-xs font-medium transition ${
-            isNight
-              ? "border-cyan-400/50 text-cyan-200 hover:bg-cyan-400/10"
-              : "border-amber-700/40 text-amber-900 hover:bg-amber-500/10"
-          }`}
-        >
-          <Wrench className="h-3.5 w-3.5" />
-          Rename / Recategorize in Dev Mode
-        </button>
+      {near.length > 0 && (
+        <div className="mt-4">
+          <h3 className={`text-xs ${muted}`}>Close by</h3>
+          <ul className="mt-1">
+            {near.map((p) => (
+              <li key={p.id}>
+                <button type="button" onClick={() => onSelectPlace(p)} className={`-mx-2 flex min-h-[38px] w-[calc(100%+16px)] items-center gap-2.5 rounded-lg px-2 text-left text-[13px] font-medium transition ${isNight ? "hover:bg-white/8" : "hover:bg-stone-900/5"}`}>
+                  <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: categoryColor(p.category) }} />
+                  <span className="min-w-0 flex-1 truncate">{p.name}</span>
+                  <span className={`tabular-nums ${muted}`}>{formatMeters(metersBetween(p.xz, place!.xz))}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </aside>
   );

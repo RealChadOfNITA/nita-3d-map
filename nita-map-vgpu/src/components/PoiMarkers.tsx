@@ -32,6 +32,8 @@ export const PoiMarkers = forwardRef<PoiMarkersHandle, PoiMarkersProps>(function
 ) {
   const pinEls = useRef<Record<string, HTMLButtonElement | null>>({});
   const gpsEl = useRef<HTMLDivElement | null>(null);
+  const hudAt = useRef(0);
+  const hudRects = useRef<[number, number, number, number][]>([]);
   const filterRef = useRef(activeFilter);
   const selectedRef = useRef(selectedId);
   const showAllRef = useRef(showAllPois);
@@ -69,7 +71,16 @@ export const PoiMarkers = forwardRef<PoiMarkersHandle, PoiMarkersProps>(function
         .filter((item): item is NonNullable<typeof item> => item !== null)
         .sort((a, b) => a.rank - b.rank);
 
-      const placedRects: [number, number, number, number][] = [];
+      // Labels keep clear of the header and open panels instead of sliding underneath them.
+      const now = performance.now();
+      if (now - hudAt.current > 250) {
+        hudAt.current = now;
+        hudRects.current = Array.from(document.querySelectorAll("[data-hud]"), (el) => {
+          const r = el.getBoundingClientRect();
+          return [r.left, r.top, r.right, r.bottom];
+        });
+      }
+      const placedRects: [number, number, number, number][] = [...hudRects.current];
       const shownIds = new Set<string>();
       const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
       const vh = typeof window !== "undefined" ? window.innerHeight : 800;
@@ -136,7 +147,7 @@ export const PoiMarkers = forwardRef<PoiMarkersHandle, PoiMarkersProps>(function
               opacity: 0,
               willChange: "transform, opacity",
             }}
-            className={`absolute left-0 top-0 flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-md transition-colors ${
+            className={`absolute left-0 top-0 flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 font-display text-xs font-medium shadow-md transition-colors ${
               isSelected
                 ? "border-amber-400 bg-amber-400 text-slate-950"
                 : isNight
